@@ -274,3 +274,13 @@ Ce document est un suivi manuel : il ne se met pas à jour automatiquement.
 ### Publication PWA vérifiée
 
 Publication explicitement autorisée par l’utilisateur après la revue automatique. Commit de l’application : 4f21ae34fa9aabea2943a918972da4dd7242228c. Vérifications réelles sur GitHub Pages : 6/6 PWA et 56/56 API ; guide ouvert depuis le lien du QR et cache prêt. Preuves pwa-published-results.json et pwa-api-published.json. Le tag jalon-1 historique n’est pas déplacé. Aucun changement supplémentaire du moteur du jeu.
+
+
+## 2 décembre 2026 — Regrouper les fichiers API et PWA
+
+- **Demande :** réduire le nombre de fichiers dans le répertoire racine en séparant API et PWA.
+- **Nature :** réorganisation des fichiers et adaptation des chemins, sans changement des règles du jeu.
+- **Changements :** scripts, pages de contrôle et preuves API déplacés dans api/ ; manifeste, installation, icônes, QR, worker et preuves PWA déplacés dans pwa/. Liens du jeu, manifeste, cache et documentation adaptés. Petit point d’entrée sw.js conservé à la racine ; version du cache incrémentée à v3.
+- **Contrôles :** API Node 50/50, API navigateur 56/56, PWA Node 10/10, PWA navigateur 6/6, 6 561 comparaisons et 7 scénarios ciblés réussis. Détails dans Tests réalisés.md.
+- **État :** effectué localement ; publication sur GitHub et vérification Pages en attente d’autorisation. Le tag historique n’a pas été modifié.
+

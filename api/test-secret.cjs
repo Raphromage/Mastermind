@@ -1,6 +1,6 @@
 'use strict';
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),assert=require('node:assert/strict'),crypto=require('node:crypto');
-const html=fs.readFileSync(path.join(__dirname,'jalon-1.html'));
+const html=fs.readFileSync(path.join(__dirname,'../jalon-1.html'));
 const source=html.toString('utf8').match(/<script id="engine">([\s\S]*?)<\/script>/)[1];
 const context={};vm.createContext(context);vm.runInContext(source+'\nthis.make=createGame;',context);
 const secret=['rouge','rouge','bleu','vert'];

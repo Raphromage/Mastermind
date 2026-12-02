@@ -27,7 +27,7 @@
     const frame=document.querySelector('#game'), summary=document.querySelector('#summary');
     const equal=(a,b,message)=>{if(JSON.stringify(a)!==JSON.stringify(b))throw Error(message);};
     const ok=(v,message)=>{if(!v)throw Error(message);};
-    async function load(search, file='jalon-1.html') {
+    async function load(search, file='../jalon-1.html') {
       await new Promise((resolve,reject)=>{
         const timer=setTimeout(()=>reject(Error('Chargement du jeu trop long')),10000);
         frame.onload=()=>{clearTimeout(timer);resolve();};
@@ -93,7 +93,7 @@
           verifyUI(reloaded.codeSecretTest.getState());
         });
         await test('Redirection index : conservation des paramètres et de l’ancre',async()=>{
-          await load('?source=controle&test=1#essai','index.html');
+          await load('?source=controle&test=1#essai','../index.html');
           // The redirect can trigger an intermediate load event; wait for its destination.
           const deadline=Date.now()+5000;
           while(!frame.contentWindow.codeSecretTest&&Date.now()<deadline) await new Promise(resolve=>setTimeout(resolve,20));

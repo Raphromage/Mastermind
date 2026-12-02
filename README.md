@@ -52,7 +52,7 @@ Chaque ligne de proposition ci-dessous correspond à une partie indépendante ut
 | Neuf erreurs puis le code exact au dixième essai | Victoire au dixième essai | Victoire ; historique de dix essais | Réussi |
 | Nouvelle proposition après cette victoire | Refus sans ajout à l’historique | Refus ; historique toujours de dix essais | Réussi |
 
-**Portée :** tests automatisés du moteur, exécutés avec `node test-secret.cjs` en local. Il ne s’agit pas d’une partie jouée dans le navigateur. Le code secret du site GitHub Pages n’a pas été modifié.
+**Portée :** tests automatisés du moteur, exécutés avec `node api/test-secret.cjs` en local. Il ne s’agit pas d’une partie jouée dans le navigateur. Le code secret du site GitHub Pages n’a pas été modifié.
 
 
 ## API commune de test — contrat 0.2
@@ -97,18 +97,18 @@ const state = await api.submitGuess(["rouge", "bleu", "rouge", "vert"]);
 
 | Contrôle | Résultat |
 | --- | --- |
-| `node test-api.cjs` | 50/50 contrôles du moteur réussis. |
-| `tests-api.html` servi localement, bouton « Lancer les vérifications » | 56/56 contrôles navigateur réussis, avec comparaison de l’écran après les mutations. |
-| `node check-rules.cjs` | Régressions réussies, dont 6 561 comparaisons indépendantes des indices. |
-| `node test-secret.cjs` | 7/7 scénarios réussis avec le secret rouge–rouge–bleu–vert. |
+| `node api/test-api.cjs` | 50/50 contrôles du moteur réussis. |
+| `api/tests-api.html` servi localement, bouton « Lancer les vérifications » | 56/56 contrôles navigateur réussis, avec comparaison de l’écran après les mutations. |
+| `node api/check-rules.cjs` | Régressions réussies, dont 6 561 comparaisons indépendantes des indices. |
+| `node api/test-secret.cjs` | 7/7 scénarios réussis avec le secret rouge–rouge–bleu–vert. |
 
 Les 50 et 56 contrôles partagent une suite : ils ne représentent pas 106 scénarios fonctionnels distincts. Le navigateur ajoute l’exposition conditionnelle, la redirection, le rechargement et les actions de l’interface. Les 6 561 comparaisons explorent les couples de codes de quatre positions sur trois couleurs, pas tous les couples sur six couleurs.
 
-Preuves : [moteur](api-node-results.json), [sortie Node](preuves-api-node.txt), [navigateur](api-browser-results.json), [régressions](preuves-regression.txt) et [journal des tests](Tests%20r%C3%A9alis%C3%A9s.md).
+Preuves : [moteur](api/api-node-results.json), [sortie Node](api/preuves-api-node.txt), [navigateur](api/api-browser-results.json), [régressions](api/preuves-regression.txt) et [journal des tests](Tests%20r%C3%A9alis%C3%A9s.md).
 
 ### Rejouer les contrôles
 
-Depuis le dossier du projet : `node test-api.cjs`, `node check-rules.cjs`, `node test-secret.cjs`. Pour les contrôles de navigateur, servir le dossier avec un serveur statique local, ouvrir `tests-api.html` et cliquer sur le bouton. Le jeu seul reste autonome, sans installation et sans serveur obligatoire pour jouer.
+Depuis le dossier du projet : `node api/test-api.cjs`, `node api/check-rules.cjs`, `node api/test-secret.cjs`. Pour les contrôles de navigateur, servir le dossier avec un serveur statique local, ouvrir `api/tests-api.html` et cliquer sur le bouton. Le jeu seul reste autonome, sans installation et sans serveur obligatoire pour jouer.
 
 ### Points restant à vérifier après publication
 
@@ -121,11 +121,11 @@ Depuis le dossier du projet : `node test-api.cjs`, `node check-rules.cjs`, `node
 
 - **Code publié et testé :** [commit b7228f0](https://github.com/Raphromage/Mastermind/commit/b7228f0ce432f55cec365e260f03de1979494827).
 - **Jeu :** [jalon-1.html?test=1](https://raphromage.github.io/Mastermind/jalon-1.html?test=1).
-- **Page de contrôle :** [tests-api.html](https://raphromage.github.io/Mastermind/tests-api.html).
+- **Page de contrôle :** [api/tests-api.html](https://raphromage.github.io/Mastermind/api/tests-api.html).
 - **Résultat effectivement obtenu :** **56/56 contrôles navigateur réussis, zéro échec**, le 2 décembre 2026 à 10:41:12 Europe/Zurich (09:41:12 UTC).
 - **Accord API/interface :** vérifié après les opérations de mutation, y compris l’action utilisateur dans les sélecteurs et le bouton « Nouvelle partie ».
 - **Intégrité :** le fichier servi par GitHub Pages a la même empreinte SHA-256 que celui testé localement : `8073e5403ffbf14ff9fa628463af6d463e17dfcabbcc2d31112b28556a2427f4`.
-- **Preuve :** [api-published-results.json](api-published-results.json), qui conserve chaque contrôle et son statut.
+- **Preuve :** [api/api-published-results.json](api/api-published-results.json), qui conserve chaque contrôle et son statut.
 - Les 56 contrôles en ligne reprennent la suite locale ; ils ne constituent pas 56 nouveaux scénarios distincts. L’outil officiel enseignant et deux architectures ne sont pas disponibles.
 - Le tag historique `jalon-1` conserve le commit `b9c847973197d4c10ad5d805760d2b6a2639661f` ; il ne désigne pas cette nouvelle API.
 
@@ -134,23 +134,23 @@ Depuis le dossier du projet : `node test-api.cjs`, `node check-rules.cjs`, `node
 
 [Ouvrir le jeu et le guide d’installation](https://raphromage.github.io/Mastermind/?installer=1).
 
-![QR code vers Mastermind et son guide](qr-mastermind.png)
+![QR code vers Mastermind et son guide](pwa/qr-mastermind.png)
 
 - **Nom de l’application :** Mastermind Couleurs ; nom court sur l’icône : Mastermind.
-- **Icône personnalisée :** quatre pions colorés, source vectorielle dans `icons/mastermind.svg`, PNG 192 et 512 pixels, variante maskable et icône Apple 180 pixels.
+- **Icône personnalisée :** quatre pions colorés, source vectorielle dans `pwa/icons/mastermind.svg`, PNG 192 et 512 pixels, variante maskable et icône Apple 180 pixels.
 - **Android / ordinateur :** utiliser « Installer l’application » lorsque le navigateur le propose, ou son menu d’installation.
 - **iPhone / iPad :** ouvrir dans Safari, Partager, Sur l’écran d’accueil, puis Ajouter. Si l’option « Ouvrir comme app web » apparaît, l’activer.
-- Le QR pointe exactement vers `https://raphromage.github.io/Mastermind/?installer=1` ; le guide s’ouvre automatiquement. [Télécharger le PNG](qr-mastermind.png) ou [le SVG pour impression](qr-mastermind.svg).
+- Le QR pointe exactement vers `https://raphromage.github.io/Mastermind/?installer=1` ; le guide s’ouvre automatiquement. [Télécharger le PNG](pwa/qr-mastermind.png) ou [le SVG pour impression](pwa/qr-mastermind.svg).
 - Une première ouverture en ligne prépare le jeu hors connexion. Le statut du guide indique quand cette préparation est terminée.
 - Une nouvelle ouverture démarre une nouvelle partie ; la PWA ne sauvegarde pas la partie en cours. L’installation ne nécessite ni compte ni boutique.
 
 ### Fonctionnement technique et entretien
 
-`manifest.webmanifest` définit le nom, l’identité `/Mastermind/`, la portée relative au dossier du dépôt, le lancement et l’affichage autonome. `pwa.js` propose l’installation seulement si le navigateur la prend en charge et laisse toujours un guide manuel. `sw.js` précache le jeu et ses actifs ; il essaie le réseau puis utilise sa copie locale en cas d’échec. Son nettoyage ne touche que les caches de cette application.
+`pwa/manifest.webmanifest` définit le nom, l’identité `/Mastermind/`, la portée relative au dossier du dépôt, le lancement et l’affichage autonome. `pwa/pwa.js` propose l’installation seulement si le navigateur la prend en charge et laisse toujours un guide manuel. `pwa/sw.js` précache le jeu et ses actifs ; il essaie le réseau puis utilise sa copie locale en cas d’échec. Son nettoyage ne touche que les caches de cette application.
 
 **API :** aucune nouvelle inscription du service worker en mode `?test=1`. Si un worker est déjà actif, les pages de test et `test=1` utilisent le réseau sans repli sur une ancienne page cachée. Le moteur du jeu et l’API 0.2 sont conservés. Le tag historique `jalon-1` n’est pas déplacé.
 
-Lors d’une prochaine modification des fichiers hors connexion, incrémenter la version de cache dans `sw.js`. Les chemins des actifs restent relatifs afin de fonctionner sous `/Mastermind/`. Le serveur de production est GitHub Pages en HTTPS ; le jeu reste aussi jouable comme fichier HTML sans installation, mais l’installation PWA et le service worker nécessitent HTTPS ou localhost.
+Lors d’une prochaine modification des fichiers hors connexion, incrémenter la version de cache dans `pwa/sw.js`. Les chemins des actifs restent relatifs afin de fonctionner sous `/Mastermind/`. Le serveur de production est GitHub Pages en HTTPS ; le jeu reste aussi jouable comme fichier HTML sans installation, mais l’installation PWA et le service worker nécessitent HTTPS ou localhost.
 
 ### Vérifications PWA du 2 décembre 2026
 
@@ -162,7 +162,7 @@ Lors d’une prochaine modification des fichiers hors connexion, incrémenter la
 - Non-régression : API moteur 50/50, API navigateur 56/56 avec worker actif, 6 561 comparaisons des indices et sept scénarios ciblés réussis.
 - L’installation finale dans les lanceurs Android, iOS, Windows et macOS reste à essayer sur appareils réels ; les navigateurs ne proposent pas tous le même parcours.
 
-Preuves : [pwa-node-results.json](pwa-node-results.json), [pwa-browser-local.json](pwa-browser-local.json), [pwa-api-local.json](pwa-api-local.json), [pwa-offline-local.json](pwa-offline-local.json), [qr-verification.json](qr-verification.json).
+Preuves : [pwa/pwa-node-results.json](pwa/pwa-node-results.json), [pwa/pwa-browser-local.json](pwa/pwa-browser-local.json), [pwa/pwa-api-local.json](pwa/pwa-api-local.json), [pwa/pwa-offline-local.json](pwa/pwa-offline-local.json), [pwa/qr-verification.json](pwa/qr-verification.json).
 
 Références techniques : [installation PWA, MDN](https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Guides/Making_PWAs_installable), [service workers, MDN](https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API/Using_Service_Workers), [écran d’accueil iPhone, Apple](https://support.apple.com/guide/iphone/bookmark-a-website-iph42ab2f3a7/ios).
 
@@ -172,5 +172,16 @@ Références techniques : [installation PWA, MDN](https://developer.mozilla.org/
 - **Version publiée :** [4f21ae3](https://github.com/Raphromage/Mastermind/commit/4f21ae34fa9aabea2943a918972da4dd7242228c).
 - **Résultats du 2 décembre 2026 :** 6/6 contrôles PWA publics et 56/56 contrôles API publics réussis, avec service worker actif.
 - **Parcours du QR :** l’adresse publique avec installer=1 redirige vers le jeu, ouvre le guide et affiche le statut hors connexion prêt.
-- **Preuves publiques :** [pwa-published-results.json](pwa-published-results.json) et [pwa-api-published.json](pwa-api-published.json).
+- **Preuves publiques :** [pwa/pwa-published-results.json](pwa/pwa-published-results.json) et [pwa/pwa-api-published.json](pwa/pwa-api-published.json).
 - **Installation sur appareils réels :** non exécutée pendant ce contrôle. Vérifier la confirmation système, le nom, l’icône et le lancement autonome sur les appareils cibles.
+
+
+## Organisation des fichiers — 2 décembre 2026
+
+- api/ : scripts de contrôle, page de test et preuves de vérification de l’API.
+- pwa/ : manifeste, installation, icônes, QR code, service worker et contrôles PWA.
+- Le jeu jalon-1.html et sa redirection index.html restent à la racine.
+- Le petit fichier sw.js de la racine charge pwa/sw.js pour conserver la portée du service worker sur tout le jeu. L’identité de l’application et l’adresse publique restent identiques ; le cache passe à v3.
+- Contrôles depuis la racine du projet : node api/test-api.cjs, node api/check-rules.cjs, node api/test-secret.cjs et node pwa/test-pwa.cjs. Pages de vérification : api/tests-api.html et pwa/tests-pwa.html, à ouvrir via un serveur local ou HTTPS.
+- Cette réorganisation a été vérifiée localement. Sa publication sur GitHub et la vérification du déploiement restent à effectuer après autorisation.
+

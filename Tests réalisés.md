@@ -206,11 +206,11 @@ SHA-256 de jalon-1.html : 8073e5403ffbf14ff9fa628463af6d463e17dfcabbcc2d31112b28
 
 - **Code publié et testé :** [commit b7228f0](https://github.com/Raphromage/Mastermind/commit/b7228f0ce432f55cec365e260f03de1979494827).
 - **Jeu :** [jalon-1.html?test=1](https://raphromage.github.io/Mastermind/jalon-1.html?test=1).
-- **Page de contrôle :** [tests-api.html](https://raphromage.github.io/Mastermind/tests-api.html).
+- **Page de contrôle :** [tests-api.html](https://raphromage.github.io/Mastermind/api/tests-api.html).
 - **Résultat effectivement obtenu :** **56/56 contrôles navigateur réussis, zéro échec**, le 2 décembre 2026 à 10:41:12 Europe/Zurich (09:41:12 UTC).
 - **Accord API/interface :** vérifié après les opérations de mutation, y compris l’action utilisateur dans les sélecteurs et le bouton « Nouvelle partie ».
 - **Intégrité :** le fichier servi par GitHub Pages a la même empreinte SHA-256 que celui testé localement : `8073e5403ffbf14ff9fa628463af6d463e17dfcabbcc2d31112b28556a2427f4`.
-- **Preuve :** [api-published-results.json](api-published-results.json), qui conserve chaque contrôle et son statut.
+- **Preuve :** [api-published-results.json](api/api-published-results.json), qui conserve chaque contrôle et son statut.
 - Les 56 contrôles en ligne reprennent la suite locale ; ils ne constituent pas 56 nouveaux scénarios distincts. L’outil officiel enseignant et deux architectures ne sont pas disponibles.
 - Le tag historique `jalon-1` conserve le commit `b9c847973197d4c10ad5d805760d2b6a2639661f` ; il ne désigne pas cette nouvelle API.
 
@@ -260,5 +260,24 @@ Les compteurs des suites API se recouvrent et ne s’additionnent pas en scénar
 - **Version publiée :** [4f21ae3](https://github.com/Raphromage/Mastermind/commit/4f21ae34fa9aabea2943a918972da4dd7242228c).
 - **Résultats du 2 décembre 2026 :** 6/6 contrôles PWA publics et 56/56 contrôles API publics réussis, avec service worker actif.
 - **Parcours du QR :** l’adresse publique avec installer=1 redirige vers le jeu, ouvre le guide et affiche le statut hors connexion prêt.
-- **Preuves publiques :** [pwa-published-results.json](pwa-published-results.json) et [pwa-api-published.json](pwa-api-published.json).
+- **Preuves publiques :** [pwa-published-results.json](pwa/pwa-published-results.json) et [pwa-api-published.json](pwa/pwa-api-published.json).
 - **Installation sur appareils réels :** non exécutée pendant ce contrôle. Vérifier la confirmation système, le nom, l’icône et le lancement autonome sur les appareils cibles.
+
+
+## Réorganisation API/PWA — 2 décembre 2026
+
+Demande : regrouper les fichiers API et PWA dans deux répertoires distincts. Version locale : SHA-256 de jalon-1.html b6ae469c5b299170b20d0dfe88535a874c9e5547c300f1611f339053d0ad9b2e. Environnement : Node.js et navigateur Chromium, serveur local 127.0.0.1:8765. Les preuves antérieures sont conservées ; leurs anciens noms et commandes décrivent l’organisation de l’époque.
+
+| Vérification | Type | Résultat attendu | Résultat observé | Statut |
+|---|---|---|---|---|
+| API moteur depuis api/test-api.cjs | Automatisé Node.js | Tous les contrôles restent conformes | 50/50 | Réussi |
+| Calcul des indices et règles depuis api/check-rules.cjs | Automatisé Node.js | Exemples, refus, fin et redémarrage conformes ; indices identiques au calcul indépendant | Contrôles conformes et 6 561 comparaisons réussies | Réussi |
+| Secret rouge–rouge–bleu–vert depuis api/test-secret.cjs | Automatisé Node.js | Indices attendus, victoire au dixième et blocage final | 7/7 scénarios | Réussi |
+| Manifeste, chemins, icônes, cache et réseau simulé depuis pwa/test-pwa.cjs | Automatisé Node.js | Tous les chemins déplacés restent utilisables | 10/10 | Réussi |
+| API et interface depuis api/tests-api.html | Automatisé navigateur | Chargement du jeu et accord API/interface préservés | 56/56, zéro échec | Réussi |
+| Ressources et cache depuis pwa/tests-pwa.html | Automatisé navigateur | Manifeste, images, guide, jeu et précache accessibles | 6/6, zéro échec | Réussi |
+
+Preuves : [API Node](api/reorganisation-node.json), [PWA Node](pwa/reorganisation-node.json), [API navigateur](api/reorganisation-navigateur.json), [PWA navigateur](pwa/reorganisation-navigateur.json) et [sortie des commandes](api/reorganisation-commandes.txt).
+
+Limites : pas de nouvelle installation sur appareil réel ni de coupure réelle du réseau pour cette réorganisation ; le repli hors connexion a été vérifié en réseau simulé et le précache réel dans le navigateur. GitHub Pages n’a pas encore été contrôlé pour cette version locale.
+

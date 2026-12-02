@@ -1,6 +1,6 @@
 'use strict';
 const fs=require('node:fs'),vm=require('node:vm'),path=require('node:path'),assert=require('node:assert/strict');
-const html=fs.readFileSync(path.join(__dirname,'jalon-1.html'),'utf8');
+const html=fs.readFileSync(path.join(__dirname,'../jalon-1.html'),'utf8');
 const engine=html.match(/<script id="engine">([\s\S]*?)<\/script>/)[1];
 vm.runInNewContext(engine + `
   const a=['rouge','bleu','vert','jaune'];

@@ -9,9 +9,9 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Mastermind">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <link rel="manifest" href="./manifest.webmanifest">
-  <link rel="icon" href="./icons/mastermind.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" sizes="180x180">
+  <link rel="manifest" href="./pwa/manifest.webmanifest">
+  <link rel="icon" href="./pwa/icons/mastermind.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./pwa/icons/apple-touch-icon.png" sizes="180x180">
   <style>
     :root { color-scheme: dark; font-family: system-ui, sans-serif; background: #101522; color: #edf1fa; }
     * { box-sizing: border-box; }
@@ -86,7 +86,7 @@
     <details id="install-guide">
       <summary>Installer Mastermind sur cet appareil</summary>
       <div class="install-intro">
-        <img src="./icons/icon-192.png" width="64" height="64" alt="Icône Mastermind Couleurs : quatre pions colorés">
+        <img src="./pwa/icons/icon-192.png" width="64" height="64" alt="Icône Mastermind Couleurs : quatre pions colorés">
         <p><strong>Mastermind Couleurs</strong><br>Une icône sur votre écran d’accueil, pour retrouver le jeu et jouer hors connexion après une première ouverture en ligne.</p>
       </div>
       <button id="install-app" type="button" hidden>Installer l’application</button>
@@ -102,8 +102,8 @@
           <p>Après installation, ouvrez l’icône <strong>Mastermind</strong> depuis l’écran d’accueil ou les applications de votre ordinateur.</p>
         </div>
         <figure class="install-share">
-          <img class="install-qr" src="./qr-mastermind.png" width="210" height="210" alt="QR code pour ouvrir Mastermind et son guide d’installation sur votre téléphone">
-          <figcaption>Scannez avec l’appareil photo du téléphone.<br><a href="./qr-mastermind.png" download="QR-Mastermind.png">Télécharger le QR code</a></figcaption>
+          <img class="install-qr" src="./pwa/qr-mastermind.png" width="210" height="210" alt="QR code pour ouvrir Mastermind et son guide d’installation sur votre téléphone">
+          <figcaption>Scannez avec l’appareil photo du téléphone.<br><a href="./pwa/qr-mastermind.png" download="QR-Mastermind.png">Télécharger le QR code</a></figcaption>
         </figure>
       </div>
       <p id="offline-status" role="status">Première ouverture : connectez-vous à Internet pour préparer le mode hors connexion.</p>
@@ -326,6 +326,6 @@ function createGame(random = Math.random) {
   } else startGame();
 })();
 </script>
-<script src="./pwa.js" defer></script>
+<script src="./pwa/pwa.js" defer></script>
 </body>
 </html>

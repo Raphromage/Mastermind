@@ -4,7 +4,7 @@ const path=require('node:path');
 const vm=require('node:vm');
 const crypto=require('node:crypto');
 const run=require('./api-contract-checks.js');
-const bytes=fs.readFileSync(path.join(__dirname,'jalon-1.html'));
+const bytes=fs.readFileSync(path.join(__dirname,'../jalon-1.html'));
 const source=bytes.toString('utf8').match(/<script id="engine">([\s\S]*?)<\/script>/)[1];
 const context={}; vm.createContext(context); vm.runInContext(source+'\nthis.create=createGame;',context);
 const game=context.create();

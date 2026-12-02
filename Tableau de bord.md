@@ -291,5 +291,5 @@ Publication explicitement autorisée par l’utilisateur après la revue automat
 - **Nature :** amélioration du message de validation.
 - **Fichiers :** jalon-1.html distingue une position vide et affiche « Choisissez une couleur dans chacune des quatre positions avant de valider. » ; pwa/sw.js passe au cache v4 pour préparer la mise à jour hors connexion. Le code d’erreur API et les règles restent identiques.
 - **Contrôles :** propositions vide, partielle et complète puis nouvelle partie vérifiées dans le navigateur ; API Node 50/50, PWA Node 10/10 et 6 561 comparaisons des indices réussies. Détails dans Tests réalisés.md.
-- **État :** correction locale, publication non effectuée pour cette demande.
+- **État :** correction publiée avec autorisation le 2 décembre 2026 ; déploiement GitHub Pages réussi. Propositions vide et partielle vérifiées en ligne : message précis, compteur à 0/10 et historique vide. Résultats consignés dans Tests réalisés.md.
 

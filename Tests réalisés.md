@@ -308,4 +308,9 @@ Demande : préciser qu’il faut remplir les quatre positions lorsqu’une propo
 | Règles : node api/check-rules.cjs | Automatisé Node.js | Règles et calcul des indices préservés | Contrôles réussis et 6 561 comparaisons conformes | Réussi |
 | Suite PWA : node pwa/test-pwa.cjs | Automatisé Node.js | Ressources et cache conformes | 10/10 contrôles réussis | Réussi |
 
-Limites : correction locale, non publiée sur GitHub Pages. Aucune nouvelle installation sur appareil réel ni nouvelle suite API complète dans le navigateur pour cette correction.
+Limites des contrôles locaux : aucune nouvelle installation sur appareil réel ni nouvelle suite API complète dans le navigateur pour cette correction. La publication a ensuite été vérifiée ci-dessous.
+
+
+### Publication du message corrigé — 2 décembre 2026
+
+Correction publiée avec autorisation : [commit aebe4d8](https://github.com/Raphromage/Mastermind/commit/aebe4d88fd4307f25cd604be69d539e81f33030c). Déploiement GitHub Pages réussi (exécution 46863500697). Contrôle manuel dans le navigateur sur le site public HTTPS : validation avec quatre positions vides, puis avec seulement rouge en position 1. Attendu et observé pour les deux cas : « Choisissez une couleur dans chacune des quatre positions avant de valider. », compteur 0/10, historique vide. **Statut : réussi pour les deux cas.** Les contrôles locaux précédents restent valables ; aucune nouvelle installation sur appareil physique n’a été exécutée.

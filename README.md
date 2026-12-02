@@ -128,3 +128,40 @@ Depuis le dossier du projet : `node test-api.cjs`, `node check-rules.cjs`, `node
 - **Preuve :** [api-published-results.json](api-published-results.json), qui conserve chaque contrôle et son statut.
 - Les 56 contrôles en ligne reprennent la suite locale ; ils ne constituent pas 56 nouveaux scénarios distincts. L’outil officiel enseignant et deux architectures ne sont pas disponibles.
 - Le tag historique `jalon-1` conserve le commit `b9c847973197d4c10ad5d805760d2b6a2639661f` ; il ne désigne pas cette nouvelle API.
+
+
+## Installer Mastermind Couleurs sur téléphone ou ordinateur
+
+[Ouvrir le jeu et le guide d’installation](https://raphromage.github.io/Mastermind/?installer=1).
+
+![QR code vers Mastermind et son guide](qr-mastermind.png)
+
+- **Nom de l’application :** Mastermind Couleurs ; nom court sur l’icône : Mastermind.
+- **Icône personnalisée :** quatre pions colorés, source vectorielle dans `icons/mastermind.svg`, PNG 192 et 512 pixels, variante maskable et icône Apple 180 pixels.
+- **Android / ordinateur :** utiliser « Installer l’application » lorsque le navigateur le propose, ou son menu d’installation.
+- **iPhone / iPad :** ouvrir dans Safari, Partager, Sur l’écran d’accueil, puis Ajouter. Si l’option « Ouvrir comme app web » apparaît, l’activer.
+- Le QR pointe exactement vers `https://raphromage.github.io/Mastermind/?installer=1` ; le guide s’ouvre automatiquement. [Télécharger le PNG](qr-mastermind.png) ou [le SVG pour impression](qr-mastermind.svg).
+- Une première ouverture en ligne prépare le jeu hors connexion. Le statut du guide indique quand cette préparation est terminée.
+- Une nouvelle ouverture démarre une nouvelle partie ; la PWA ne sauvegarde pas la partie en cours. L’installation ne nécessite ni compte ni boutique.
+
+### Fonctionnement technique et entretien
+
+`manifest.webmanifest` définit le nom, l’identité `/Mastermind/`, la portée relative au dossier du dépôt, le lancement et l’affichage autonome. `pwa.js` propose l’installation seulement si le navigateur la prend en charge et laisse toujours un guide manuel. `sw.js` précache le jeu et ses actifs ; il essaie le réseau puis utilise sa copie locale en cas d’échec. Son nettoyage ne touche que les caches de cette application.
+
+**API :** aucune nouvelle inscription du service worker en mode `?test=1`. Si un worker est déjà actif, les pages de test et `test=1` utilisent le réseau sans repli sur une ancienne page cachée. Le moteur du jeu et l’API 0.2 sont conservés. Le tag historique `jalon-1` n’est pas déplacé.
+
+Lors d’une prochaine modification des fichiers hors connexion, incrémenter la version de cache dans `sw.js`. Les chemins des actifs restent relatifs afin de fonctionner sous `/Mastermind/`. Le serveur de production est GitHub Pages en HTTPS ; le jeu reste aussi jouable comme fichier HTML sans installation, mais l’installation PWA et le service worker nécessitent HTTPS ou localhost.
+
+### Vérifications PWA du 2 décembre 2026
+
+- 10/10 contrôles Node du manifeste, des dimensions des icônes et du worker en réseau simulé réussis.
+- 6/6 contrôles navigateur locaux du manifeste, des images, du guide et du précache réel réussis.
+- Serveur local arrêté, page du jeu rechargée depuis le cache, puis proposition validée : compteur 1/10 et une entrée historique.
+- Contrôle mobile : guide et QR lisibles, aucun débordement horizontal observé.
+- QR généré par qrcode et décodé indépendamment par zxing-cpp : adresse exacte confirmée.
+- Non-régression : API moteur 50/50, API navigateur 56/56 avec worker actif, 6 561 comparaisons des indices et sept scénarios ciblés réussis.
+- L’installation finale dans les lanceurs Android, iOS, Windows et macOS reste à essayer sur appareils réels ; les navigateurs ne proposent pas tous le même parcours.
+
+Preuves : [pwa-node-results.json](pwa-node-results.json), [pwa-browser-local.json](pwa-browser-local.json), [pwa-api-local.json](pwa-api-local.json), [pwa-offline-local.json](pwa-offline-local.json), [qr-verification.json](qr-verification.json).
+
+Références techniques : [installation PWA, MDN](https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Guides/Making_PWAs_installable), [service workers, MDN](https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API/Using_Service_Workers), [écran d’accueil iPhone, Apple](https://support.apple.com/guide/iphone/bookmark-a-website-iph42ab2f3a7/ios).

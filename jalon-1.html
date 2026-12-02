@@ -4,6 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Mastermind — Code couleurs</title>
+  <meta name="theme-color" content="#101522">
+  <meta name="application-name" content="Mastermind Couleurs">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Mastermind">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/mastermind.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" sizes="180x180">
   <style>
     :root { color-scheme: dark; font-family: system-ui, sans-serif; background: #101522; color: #edf1fa; }
     * { box-sizing: border-box; }
@@ -54,6 +62,17 @@
     details li { margin-bottom: 10px; }
     a { color: #c4b5fd; }
     footer { text-align: center; color: #8e9ab3; font-size: .75rem; margin: 28px 0 0; }
+    [hidden] { display: none !important; }
+    .install-intro { display:flex; gap:14px; align-items:center; margin:18px 0; }
+    .install-intro img { border-radius:16px; flex:none; }
+    .install-intro p { margin:0; }
+    .install-columns { display:grid; grid-template-columns:minmax(0,1fr) 210px; gap:24px; }
+    .install-columns h3 { margin-bottom:6px; font-size:1rem; }
+    .install-qr { width:100%; max-width:210px; height:auto; background:white; border-radius:12px; }
+    .install-share { margin:0; text-align:center; }
+    .install-share figcaption { font-size:.8rem; margin-top:8px; }
+    #install-status, #offline-status { font-size:.85rem; }
+    @media (max-width:600px) { .install-columns { grid-template-columns:1fr; } .install-share { max-width:210px; margin:auto; } }
     @media (max-width: 520px) { header { align-items: flex-start; flex-direction: column; } .choices { gap: 7px; } .feedback { width: 100%; margin-left: 38px; } .peg { width: 36px; height: 36px; } }
   </style>
 </head>
@@ -63,6 +82,34 @@
     <div><span class="eyebrow">Le défi des couleurs</span><h1>Mastermind</h1><p class="subtitle">4 couleurs secrètes. 10 essais pour les trouver.</p></div>
     <button id="new-game" type="button">Nouvelle partie</button>
   </header>
+  <section class="card" id="install-card" aria-label="Installation et partage">
+    <details id="install-guide">
+      <summary>Installer Mastermind sur cet appareil</summary>
+      <div class="install-intro">
+        <img src="./icons/icon-192.png" width="64" height="64" alt="Icône Mastermind Couleurs : quatre pions colorés">
+        <p><strong>Mastermind Couleurs</strong><br>Une icône sur votre écran d’accueil, pour retrouver le jeu et jouer hors connexion après une première ouverture en ligne.</p>
+      </div>
+      <button id="install-app" type="button" hidden>Installer l’application</button>
+      <p id="install-status" role="status">L’installation dépend de votre navigateur. Suivez le guide ci-dessous si aucun bouton n’est proposé.</p>
+      <div class="install-columns">
+        <div>
+          <h3>Android</h3>
+          <p>Ouvrez cette page dans Chrome ou Edge. Touchez « Installer l’application » si le bouton apparaît, ou le menu du navigateur puis « Installer l’application » ou « Ajouter à l’écran d’accueil ».</p>
+          <h3>iPhone et iPad</h3>
+          <p>Ouvrez cette page dans Safari. Touchez <strong>Partager</strong>, puis <strong>Sur l’écran d’accueil</strong> ou <strong>Ajouter à l’écran d’accueil</strong>. Activez « Ouvrir comme app web » si cette option apparaît, puis touchez <strong>Ajouter</strong>.</p>
+          <h3>Ordinateur</h3>
+          <p>Dans Chrome ou Edge, utilisez le bouton d’installation de la barre d’adresse ou le menu du navigateur. Sur Mac, Safari peut proposer « Ajouter au Dock ». Si votre navigateur ne propose pas l’installation, le jeu reste accessible comme un site.</p>
+          <p>Après installation, ouvrez l’icône <strong>Mastermind</strong> depuis l’écran d’accueil ou les applications de votre ordinateur.</p>
+        </div>
+        <figure class="install-share">
+          <img class="install-qr" src="./qr-mastermind.png" width="210" height="210" alt="QR code pour ouvrir Mastermind et son guide d’installation sur votre téléphone">
+          <figcaption>Scannez avec l’appareil photo du téléphone.<br><a href="./qr-mastermind.png" download="QR-Mastermind.png">Télécharger le QR code</a></figcaption>
+        </figure>
+      </div>
+      <p id="offline-status" role="status">Première ouverture : connectez-vous à Internet pour préparer le mode hors connexion.</p>
+      <p class="hint">L’installation ajoute l’application sur l’appareil ; elle ne sauvegarde pas la partie en cours. Une nouvelle ouverture démarre une nouvelle partie.</p>
+    </details>
+  </section>
   <section class="card" aria-labelledby="play-title">
     <div class="topline"><h2 id="play-title">Déchiffrez le code</h2><span id="counter"></span></div>
     <div id="secret" class="secret" aria-label="Code secret caché"></div>
@@ -279,5 +326,6 @@ function createGame(random = Math.random) {
   } else startGame();
 })();
 </script>
+<script src="./pwa.js" defer></script>
 </body>
 </html>

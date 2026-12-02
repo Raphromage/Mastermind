@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-02T10:03:22.489Z",
+  "type": "manuel navigateur — serveur local arrêté",
+  "reloadedWithoutServer": true,
+  "playedGuess": [
+    "rouge",
+    "rouge",
+    "rouge",
+    "rouge"
+  ],
+  "observedAttempts": 1,
+  "observedHistoryRows": 1,
+  "mobileViewport": {
+    "width": 390,
+    "height": 844
+  },
+  "horizontalOverflow": false,
+  "effectiveViewportWidth": 375
+}

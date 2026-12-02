@@ -213,3 +213,43 @@ SHA-256 de jalon-1.html : 8073e5403ffbf14ff9fa628463af6d463e17dfcabbcc2d31112b28
 - **Preuve :** [api-published-results.json](api-published-results.json), qui conserve chaque contrôle et son statut.
 - Les 56 contrôles en ligne reprennent la suite locale ; ils ne constituent pas 56 nouveaux scénarios distincts. L’outil officiel enseignant et deux architectures ne sont pas disponibles.
 - Le tag historique `jalon-1` conserve le commit `b9c847973197d4c10ad5d805760d2b6a2639661f` ; il ne désigne pas cette nouvelle API.
+
+
+## 2 décembre 2026 — PWA installable et QR code
+
+**Demande :** rendre l’application installable sur smartphone et ordinateur avec un nom et une icône personnalisée, et fournir un QR vers l’adresse publique avec un guide d’installation.
+
+**Version locale testée :** SHA-256 du jeu `a8547ac634cb83c8f89f63095a3fcf0ddb2bda7cd42acc3410281fb8129222be`. L’évolution porte sur l’en-tête PWA, le guide et les nouveaux actifs, sans modification du calcul des indices. Publication et contrôles publics suivis séparément.
+
+| Comportement vérifié | Type | Attendu | Observé | Statut |
+| --- | --- | --- | --- | --- |
+| Manifeste : identité, affichage autonome et chemins du dépôt | Automatisé Node.js | Assertions de test-pwa.cjs ; chemin et cache limités à l’application. | Toutes les assertions de ce cas passent. | Réussi |
+| Icônes PNG 192, 512 et maskable présentes aux bonnes dimensions | Automatisé Node.js | Assertions de test-pwa.cjs ; chemin et cache limités à l’application. | Toutes les assertions de ce cas passent. | Réussi |
+| QR généré et décodé par deux bibliothèques distinctes | Automatisé Node.js | Assertions de test-pwa.cjs ; chemin et cache limités à l’application. | Toutes les assertions de ce cas passent. | Réussi |
+| Jeu : manifeste, icône Apple, guide et script PWA | Automatisé Node.js | Assertions de test-pwa.cjs ; chemin et cache limités à l’application. | Toutes les assertions de ce cas passent. | Réussi |
+| Service worker : précache complet avant activation | Automatisé Node.js | Assertions de test-pwa.cjs ; chemin et cache limités à l’application. | Toutes les assertions de ce cas passent. | Réussi |
+| Activation : nettoyage limité aux anciennes versions de cette application | Automatisé Node.js | Assertions de test-pwa.cjs ; chemin et cache limités à l’application. | Toutes les assertions de ce cas passent. | Réussi |
+| Jeu et icônes disponibles depuis le cache après coupure réseau | Automatisé Node.js | Assertions de test-pwa.cjs ; chemin et cache limités à l’application. | Toutes les assertions de ce cas passent. | Réussi |
+| API test=1 : échec réseau sans repli vers une ancienne page cachée | Automatisé Node.js | Assertions de test-pwa.cjs ; chemin et cache limités à l’application. | Toutes les assertions de ce cas passent. | Réussi |
+| Ressources des tests : aucun cache hors ligne | Automatisé Node.js | Assertions de test-pwa.cjs ; chemin et cache limités à l’application. | Toutes les assertions de ce cas passent. | Réussi |
+| Réseau revenu : version actuelle reçue et requêtes hors périmètre ignorées | Automatisé Node.js | Assertions de test-pwa.cjs ; chemin et cache limités à l’application. | Toutes les assertions de ce cas passent. | Réussi |
+| Manifeste, icônes et guide dans le navigateur | Automatisé navigateur | Manifest et images valides, guide ouvert depuis installer=1, worker actif et précache disponible. | 6/6 contrôles réussis. | Réussi |
+| API avec service worker actif | Automatisé navigateur | Même contrat 0.2 et même partie ; aucune ancienne page servie aux tests. | 56/56 contrôles réussis. | Réussi |
+| API du moteur après ajout PWA | Automatisé Node.js | Contrat inchangé. | 50/50 contrôles réussis. | Réussi |
+| Non-régression des règles et du secret imposé | Automatisé Node.js | Indices conformes et cycle de vie correct. | 6 561 comparaisons et sept scénarios réussis. | Réussi |
+| Page rechargée avec serveur local arrêté | Manuel navigateur | Jeu accessible depuis le cache et proposition utilisable. | Page rechargée, quatre rouges validés, compteur 1/10 et historique d’une entrée. | Réussi |
+| Guide et QR sur largeur mobile | Manuel et mesure du DOM | Pas de débordement horizontal ; QR et instructions lisibles. | Largeur effective 375 px ; contenu 375 px, guide ouvert et QR visible. | Réussi |
+| Décodage indépendant du QR | Automatisé Python | URL publique exacte avec installer=1. | Génération qrcode, lecture zxing-cpp : https://raphromage.github.io/Mastermind/?installer=1. | Réussi |
+
+Commandes : `node test-pwa.cjs`, `node test-api.cjs`, `node check-rules.cjs`, `node test-secret.cjs`. Sorties dans `preuves-pwa-local.txt` ; résultats navigateur dans les fichiers pwa-*.json ; contrôle QR dans qr-verification.json.
+
+### Prévu sans preuve d’exécution sur appareil réel
+
+| Contrôle | Attendu | Statut |
+| --- | --- | --- |
+| Installation complète Android / Chrome ou Edge | Application ajoutée au lanceur avec nom et icône, fenêtre autonome. | Non réalisé sur téléphone physique. |
+| Ajout à l’écran d’accueil iPhone / iPad | Nom et icône corrects, ouverture comme app web. | Non réalisé sur appareil iOS physique. |
+| Installation complète Windows / macOS | Application ajoutée, nom et icône corrects. | Non réalisé au niveau du système ; aucune installation forcée pendant les tests. |
+| Scan avec appareil photo d’un téléphone | Ouverture du site public et du guide d’installation. | Décodage logiciel vérifié ; scan caméra non réalisé. |
+
+Les compteurs des suites API se recouvrent et ne s’additionnent pas en scénarios distincts.

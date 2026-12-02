@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <title>Mastermind Couleurs — quatre pions</title>
+  <rect width="512" height="512" fill="#101522"/>
+  <rect x="96" y="88" width="320" height="336" rx="64" fill="#242e44"/>
+  <g stroke="#ffffff" stroke-opacity=".2" stroke-width="5">
+    <circle cx="188" cy="184" r="51" fill="#e94e64"/>
+    <circle cx="324" cy="184" r="51" fill="#478ce9"/>
+    <circle cx="188" cy="312" r="51" fill="#f3ce4b"/>
+    <circle cx="324" cy="312" r="51" fill="#a56be7"/>
+  </g>
+  <g fill="#fff" opacity=".25"><ellipse cx="176" cy="168" rx="17" ry="10"/><ellipse cx="312" cy="168" rx="17" ry="10"/><ellipse cx="176" cy="296" rx="17" ry="10"/><ellipse cx="312" cy="296" rx="17" ry="10"/></g>
+  <g fill="#c4b5fd"><circle cx="222" cy="389" r="8"/><circle cx="256" cy="389" r="8"/><circle cx="290" cy="389" r="8"/></g>
+</svg>

@@ -258,3 +258,15 @@ Ce document est un suivi manuel : il ne se met pas à jour automatiquement.
 - **Documents complétés :** README.md, Tests réalisés.md et api-published-results.json, avec les résultats réels et la version concernée.
 - **Tag historique :** jalon-1 reste sur b9c847973197d4c10ad5d805760d2b6a2639661f, sans déplacement.
 - **Restant :** outil officiel enseignant, essais sur deux architectures et contrôle avec caches purgés dans un profil neuf ; aucun résultat inventé pour ces points.
+
+
+## 2 décembre 2026 — Préparation de la PWA Mastermind Couleurs
+
+- **Demande :** application installable sur smartphone et ordinateur avec nom, icône et QR vers le site public, guidant l’installation.
+- **Changements :** manifeste web, icônes SVG/PNG, script d’installation, service worker à cache limité au projet, guide en français dans le jeu et QR PNG/SVG.
+- **Compatibilité :** nom complet Mastermind Couleurs, nom court Mastermind ; écrans et règles du jeu conservés. Le mode test=1 contourne le cache et n’inscrit pas de nouveau worker.
+- **QR :** https://raphromage.github.io/Mastermind/?installer=1 ; généré localement et décodé par une bibliothèque indépendante.
+- **Contrôles locaux :** 10/10 PWA Node, 6/6 PWA navigateur, 56/56 API navigateur avec worker, 50/50 API moteur, régressions et recharge réelle sans serveur réussies.
+- **Documents :** README et Tests réalisés.md complétés, preuves JSON et texte conservées.
+- **Limites :** installation finale dans les lanceurs des appareils physiques et scan caméra à confirmer. Aucun test non exécuté n’est présenté comme réussi.
+- **Publication :** version publique et validations après déploiement consignées à la suite. Le tag jalon-1 historique reste inchangé.

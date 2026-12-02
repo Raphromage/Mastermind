@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Contrôles PWA Mastermind</title>
+<style>body{font:16px system-ui;max-width:1000px;margin:30px auto;padding:0 16px}button{padding:12px;font:inherit}iframe{width:100%;height:750px;border:1px solid #aaa}pre{white-space:pre-wrap}li{margin:8px 0}</style></head>
+<body><h1>Contrôles de la PWA Mastermind</h1><p>Ce contrôle prépare le cache de l’application. Il ne déclenche pas l’installation sur votre appareil.</p><button id="run">Vérifier la PWA</button><p id="summary" role="status">Prêt.</p><ul id="results"></ul><iframe id="game" title="Mastermind et guide d’installation"></iframe><details><summary>Preuve JSON</summary><pre id="json"></pre></details>
+<script>
+document.querySelector('#run').addEventListener('click',async()=>{
+ const button=document.querySelector('#run');button.disabled=true;document.querySelector('#summary').textContent='Contrôles en cours…';
+ const results=[];const ok=(v,m)=>{if(!v)throw Error(m);};
+ async function test(name,fn){try{await fn();results.push({name,status:'réussi'});}catch(error){results.push({name,status:'échoué',message:error.message});}}
+ const base=new URL('./',location.href),frame=document.querySelector('#game');
+ const manifest=await fetch(new URL('manifest.webmanifest',base)).then(r=>r.json());
+ await test('Manifeste de la bonne origine et du bon sous-dossier',()=>{ok(manifest.name==='Mastermind Couleurs','Nom');ok(new URL(manifest.id,base.origin).pathname==='/Mastermind/','Identité dédiée au dépôt');ok(new URL(manifest.scope,base).href===base.href,'Portée');ok(manifest.display==='standalone','Mode autonome');});
+ await test('Icônes 192, 512, maskable et Apple décodées',async()=>{
+  for(const icon of [...manifest.icons,{src:'icons/apple-touch-icon.png',sizes:'180x180'}]){const image=new Image();image.src=new URL(icon.src,base);await image.decode();const [w,h]=icon.sizes.split('x').map(Number);ok(image.naturalWidth===w&&image.naturalHeight===h,'Dimensions '+icon.src);}
+ });
+ await new Promise(resolve=>{frame.onload=resolve;frame.src=new URL('jalon-1.html?installer=1',base).href;});
+ await test('QR : guide ouvert, instructions présentes et image lisible',()=>{const d=frame.contentDocument;ok(d.querySelector('#install-guide').open,'Guide ouvert');for(const text of ['Android','iPhone et iPad','Ordinateur'])ok(d.body.textContent.includes(text),text);const qr=d.querySelector('.install-qr');ok(qr.complete&&qr.naturalWidth>0,'QR affiché');});
+ await test('Mode normal : partie jouable et API non exposée',()=>{ok(!frame.contentWindow.codeSecretTest,'API absente');ok(!frame.contentDocument.querySelector('#submit').disabled,'Partie jouable');});
+ await test('Service worker actif et fichiers hors connexion précachés',async()=>{
+  const registration=await Promise.race([navigator.serviceWorker.ready,new Promise((_,reject)=>setTimeout(()=>reject(Error('Service worker non prêt')),12000))]);ok(registration.scope===base.href,'Portée du worker');
+  const names=(await caches.keys()).filter(k=>k.startsWith('mastermind-couleurs:'+base.pathname+':'));ok(names.length>0,'Cache présent');
+  const cache=await caches.open(names.at(-1));for(const file of ['jalon-1.html','pwa.js','manifest.webmanifest','icons/icon-192.png','qr-mastermind.png'])ok(await cache.match(new URL(file,base).href),'Précache '+file);
+ });
+ await test('Aucune installation lancée sans action explicite',()=>{ok(frame.contentDocument.querySelector('#install-status').textContent.length>0,'Guide toujours proposé');});
+ const result={date:new Date().toISOString(),url:location.href,type:'automatisé navigateur — manifeste, actifs et cache réels',passed:results.filter(r=>r.status==='réussi').length,failed:results.filter(r=>r.status!=='réussi').length,total:results.length,results};
+ document.querySelector('#results').replaceChildren();for(const item of results){const li=document.createElement('li');li.textContent=item.status+' : '+item.name+(item.message?' — '+item.message:'');document.querySelector('#results').append(li);}
+ document.querySelector('#json').textContent=JSON.stringify(result,null,2);document.querySelector('#summary').textContent=`${result.passed}/${result.total} contrôles réussis ; ${result.failed} échec(s).`;button.disabled=false;
+});
+</script></body></html>

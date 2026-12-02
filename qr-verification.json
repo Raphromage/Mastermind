@@ -1,0 +1,13 @@
+{
+  "url": "https://raphromage.github.io/Mastermind/?installer=1",
+  "decoded": "https://raphromage.github.io/Mastermind/?installer=1",
+  "verified": true,
+  "size": [
+    492,
+    492
+  ],
+  "errorCorrection": "M",
+  "quietZoneModules": 4,
+  "generator": "qrcode 8.2",
+  "decoder": "zxing-cpp 3.2.0.post1"
+}

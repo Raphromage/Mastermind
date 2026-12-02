@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-02T10:04:12.841Z",
+  "type": "automatisé Node.js — manifeste, actifs et service worker en réseau simulé",
+  "passed": 10,
+  "failed": 0,
+  "total": 10,
+  "results": [
+    {
+      "name": "Manifeste : identité, affichage autonome et chemins du dépôt",
+      "status": "réussi"
+    },
+    {
+      "name": "Icônes PNG 192, 512 et maskable présentes aux bonnes dimensions",
+      "status": "réussi"
+    },
+    {
+      "name": "QR généré et décodé par deux bibliothèques distinctes",
+      "status": "réussi"
+    },
+    {
+      "name": "Jeu : manifeste, icône Apple, guide et script PWA",
+      "status": "réussi"
+    },
+    {
+      "name": "Service worker : précache complet avant activation",
+      "status": "réussi"
+    },
+    {
+      "name": "Activation : nettoyage limité aux anciennes versions de cette application",
+      "status": "réussi"
+    },
+    {
+      "name": "Jeu et icônes disponibles depuis le cache après coupure réseau",
+      "status": "réussi"
+    },
+    {
+      "name": "API test=1 : échec réseau sans repli vers une ancienne page cachée",
+      "status": "réussi"
+    },
+    {
+      "name": "Ressources des tests : aucun cache hors ligne",
+      "status": "réussi"
+    },
+    {
+      "name": "Réseau revenu : version actuelle reçue et requêtes hors périmètre ignorées",
+      "status": "réussi"
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+Commandes : node test-pwa.cjs ; node test-api.cjs ; node check-rules.cjs ; node test-secret.cjs
+
+réussi | Manifeste : identité, affichage autonome et chemins du dépôt
+réussi | Icônes PNG 192, 512 et maskable présentes aux bonnes dimensions
+réussi | QR généré et décodé par deux bibliothèques distinctes
+réussi | Jeu : manifeste, icône Apple, guide et script PWA
+réussi | Service worker : précache complet avant activation
+réussi | Activation : nettoyage limité aux anciennes versions de cette application
+réussi | Jeu et icônes disponibles depuis le cache après coupure réseau
+réussi | API test=1 : échec réseau sans repli vers une ancienne page cachée
+réussi | Ressources des tests : aucun cache hors ligne
+réussi | Réseau revenu : version actuelle reçue et requêtes hors périmètre ignorées
+BILAN PWA : 10/10
+RESULTATS_JSON={"date":"2026-12-02T10:02:12.406Z","type":"automatisé Node.js — manifeste, actifs et service worker en réseau simulé","passed":10,"failed":0,"total":10,"results":[{"name":"Manifeste : identité, affichage autonome et chemins du dépôt","status":"réussi"},{"name":"Icônes PNG 192, 512 et maskable présentes aux bonnes dimensions","status":"réussi"},{"name":"QR généré et décodé par deux bibliothèques distinctes","status":"réussi"},{"name":"Jeu : manifeste, icône Apple, guide et script PWA","status":"réussi"},{"name":"Service worker : précache complet avant activation","status":"réussi"},{"name":"Activation : nettoyage limité aux anciennes versions de cette application","status":"réussi"},{"name":"Jeu et icônes disponibles depuis le cache après coupure réseau","status":"réussi"},{"name":"API test=1 : échec réseau sans repli vers une ancienne page cachée","status":"réussi"},{"name":"Ressources des tests : aucun cache hors ligne","status":"réussi"},{"name":"Réseau revenu : version actuelle reçue et requêtes hors périmètre ignorées","status":"réussi"}]}
+réussi | Chargement : version 0.2 et état not-started
+réussi | Configuration commune exacte et copies indépendantes
+réussi | Priorité game-not-started et lecture sans effets
+réussi | startGame sans options
+réussi | startGame undefined
+réussi | startGame objet vide
+réussi | T01 : indices, compteur et historique
+réussi | T02 : indices, compteur et historique
+réussi | T03 : indices, compteur et historique
+réussi | T04 : indices, compteur et historique
+réussi | T05 : indices, compteur et historique
+réussi | T06 : indices, compteur et historique
+réussi | T07 : indices, compteur et historique
+réussi | T08 : indices, compteur et historique
+réussi | T09 : indices, compteur et historique
+réussi | submitGuess null → invalid-type
+réussi | submitGuess objet → invalid-type
+réussi | submitGuess chaîne → invalid-type
+réussi | submitGuess élément null prioritaire → invalid-type
+réussi | submitGuess élément numérique → invalid-type
+réussi | submitGuess tableau creux → invalid-type
+réussi | submitGuess cinq éléments dont undefined → invalid-type
+réussi | submitGuess vide → invalid-length
+réussi | submitGuess une couleur → invalid-length
+réussi | submitGuess trois couleurs → invalid-length
+réussi | submitGuess cinq chaînes → invalid-length
+réussi | submitGuess Violet → invalid-color
+réussi | submitGuess violet avec espace → invalid-color
+réussi | submitGuess purple → invalid-color
+réussi | submitGuess position vide → invalid-color
+réussi | startGame null rejette sans changement
+réussi | startGame tableau rejette sans changement
+réussi | startGame chaîne rejette sans changement
+réussi | startGame nombre rejette sans changement
+réussi | startGame fonction rejette sans changement
+réussi | startGame date rejette sans changement
+réussi | startGame clé inconnue prioritaire rejette sans changement
+réussi | startGame secret undefined rejette sans changement
+réussi | startGame secret null rejette sans changement
+réussi | startGame secret non tableau rejette sans changement
+réussi | startGame secret creux rejette sans changement
+réussi | startGame secret élément invalide rejette sans changement
+réussi | startGame secret trois couleurs rejette sans changement
+réussi | startGame secret couleur invalide rejette sans changement
+réussi | Secret, propositions et résultats indépendants des objets fournis ou retournés
+réussi | Une proposition valide et un redémarrage effacent lastError
+réussi | Violet est autorisé et quatre couleurs identiques sont valides
+réussi | Victoire au dixième avec refus à neuf essais
+réussi | Défaite à dix, blocage et redémarrage
+réussi | Getters sans modification de l’état ou de l’écran
+BILAN : 50/50 réussis
+RESULTATS_JSON={"date":"2026-12-02T10:02:12.488Z","type":"automatisé Node.js — moteur","file":"jalon-1.html","sha256":"a8547ac634cb83c8f89f63095a3fcf0ddb2bda7cd42acc3410281fb8129222be","passed":50,"failed":0,"total":50,"results":[{"name":"Chargement : version 0.2 et état not-started","status":"réussi"},{"name":"Configuration commune exacte et copies indépendantes","status":"réussi"},{"name":"Priorité game-not-started et lecture sans effets","status":"réussi"},{"name":"startGame sans options","status":"réussi"},{"name":"startGame undefined","status":"réussi"},{"name":"startGame objet vide","status":"réussi"},{"name":"T01 : indices, compteur et historique","status":"réussi"},{"name":"T02 : indices, compteur et historique","status":"réussi"},{"name":"T03 : indices, compteur et historique","status":"réussi"},{"name":"T04 : indices, compteur et historique","status":"réussi"},{"name":"T05 : indices, compteur et historique","status":"réussi"},{"name":"T06 : indices, compteur et historique","status":"réussi"},{"name":"T07 : indices, compteur et historique","status":"réussi"},{"name":"T08 : indices, compteur et historique","status":"réussi"},{"name":"T09 : indices, compteur et historique","status":"réussi"},{"name":"submitGuess null → invalid-type","status":"réussi"},{"name":"submitGuess objet → invalid-type","status":"réussi"},{"name":"submitGuess chaîne → invalid-type","status":"réussi"},{"name":"submitGuess élément null prioritaire → invalid-type","status":"réussi"},{"name":"submitGuess élément numérique → invalid-type","status":"réussi"},{"name":"submitGuess tableau creux → invalid-type","status":"réussi"},{"name":"submitGuess cinq éléments dont undefined → invalid-type","status":"réussi"},{"name":"submitGuess vide → invalid-length","status":"réussi"},{"name":"submitGuess une couleur → invalid-length","status":"réussi"},{"name":"submitGuess trois couleurs → invalid-length","status":"réussi"},{"name":"submitGuess cinq chaînes → invalid-length","status":"réussi"},{"name":"submitGuess Violet → invalid-color","status":"réussi"},{"name":"submitGuess violet avec espace → invalid-color","status":"réussi"},{"name":"submitGuess purple → invalid-color","status":"réussi"},{"name":"submitGuess position vide → invalid-color","status":"réussi"},{"name":"startGame null rejette sans changement","status":"réussi"},{"name":"startGame tableau rejette sans changement","status":"réussi"},{"name":"startGame chaîne rejette sans changement","status":"réussi"},{"name":"startGame nombre rejette sans changement","status":"réussi"},{"name":"startGame fonction rejette sans changement","status":"réussi"},{"name":"startGame date rejette sans changement","status":"réussi"},{"name":"startGame clé inconnue prioritaire rejette sans changement","status":"réussi"},{"name":"startGame secret undefined rejette sans changement","status":"réussi"},{"name":"startGame secret null rejette sans changement","status":"réussi"},{"name":"startGame secret non tableau rejette sans changement","status":"réussi"},{"name":"startGame secret creux rejette sans changement","status":"réussi"},{"name":"startGame secret élément invalide rejette sans changement","status":"réussi"},{"name":"startGame secret trois couleurs rejette sans changement","status":"réussi"},{"name":"startGame secret couleur invalide rejette sans changement","status":"réussi"},{"name":"Secret, propositions et résultats indépendants des objets fournis ou retournés","status":"réussi"},{"name":"Une proposition valide et un redémarrage effacent lastError","status":"réussi"},{"name":"Violet est autorisé et quatre couleurs identiques sont valides","status":"réussi"},{"name":"Victoire au dixième avec refus à neuf essais","status":"réussi"},{"name":"Défaite à dix, blocage et redémarrage","status":"réussi"},{"name":"Getters sans modification de l’état ou de l’écran","status":"réussi"}]}
+OK : exemples, refus, victoire au dixième essai, défaite, blocage, nouvelle partie et 6561 comparaisons indépendantes des indices.
+┌─────────┬─────────────────────────────┬──────┬─────┬──────────┐
+│ (index) │ proposition                 │ bien │ mal │ statut   │
+├─────────┼─────────────────────────────┼──────┼─────┼──────────┤
+│ 0       │ 'rouge–rouge–rouge–rouge'   │ 2    │ 0   │ 'réussi' │
+│ 1       │ 'bleu–vert–rouge–rouge'     │ 0    │ 4   │ 'réussi' │
+│ 2       │ 'rouge–bleu–rouge–vert'     │ 2    │ 2   │ 'réussi' │
+│ 3       │ 'rouge–rouge–bleu–bleu'     │ 3    │ 0   │ 'réussi' │
+│ 4       │ 'jaune–orange–violet–jaune' │ 0    │ 0   │ 'réussi' │
+│ 5       │ 'rouge–rouge–bleu–vert'     │ 4    │ 0   │ 'réussi' │
+└─────────┴─────────────────────────────┴──────┴─────┴──────────┘
+7/7 scénarios réussis (six propositions et victoire au dixième suivie du blocage).
+Version SHA-256 du jeu : a8547ac634cb83c8f89f63095a3fcf0ddb2bda7cd42acc3410281fb8129222be
+Les résultats de cette commande sont à consigner dans Tests réalisés.md avec leur date réelle.
+
+Contrôle final du manifeste et du worker :
+réussi | Manifeste : identité, affichage autonome et chemins du dépôt
+réussi | Icônes PNG 192, 512 et maskable présentes aux bonnes dimensions
+réussi | QR généré et décodé par deux bibliothèques distinctes
+réussi | Jeu : manifeste, icône Apple, guide et script PWA
+réussi | Service worker : précache complet avant activation
+réussi | Activation : nettoyage limité aux anciennes versions de cette application
+réussi | Jeu et icônes disponibles depuis le cache après coupure réseau
+réussi | API test=1 : échec réseau sans repli vers une ancienne page cachée
+réussi | Ressources des tests : aucun cache hors ligne
+réussi | Réseau revenu : version actuelle reçue et requêtes hors périmètre ignorées
+BILAN PWA : 10/10
+RESULTATS_JSON={"date":"2026-12-02T10:04:12.841Z","type":"automatisé Node.js — manifeste, actifs et service worker en réseau simulé","passed":10,"failed":0,"total":10,"results":[{"name":"Manifeste : identité, affichage autonome et chemins du dépôt","status":"réussi"},{"name":"Icônes PNG 192, 512 et maskable présentes aux bonnes dimensions","status":"réussi"},{"name":"QR généré et décodé par deux bibliothèques distinctes","status":"réussi"},{"name":"Jeu : manifeste, icône Apple, guide et script PWA","status":"réussi"},{"name":"Service worker : précache complet avant activation","status":"réussi"},{"name":"Activation : nettoyage limité aux anciennes versions de cette application","status":"réussi"},{"name":"Jeu et icônes disponibles depuis le cache après coupure réseau","status":"réussi"},{"name":"API test=1 : échec réseau sans repli vers une ancienne page cachée","status":"réussi"},{"name":"Ressources des tests : aucun cache hors ligne","status":"réussi"},{"name":"Réseau revenu : version actuelle reçue et requêtes hors périmètre ignorées","status":"réussi"}]}

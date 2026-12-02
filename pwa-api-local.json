@@ -1,0 +1,233 @@
+{
+  "date": "2026-12-02T10:02:59.971Z",
+  "type": "automatisé navigateur — API et interface réelles",
+  "total": 56,
+  "passed": 56,
+  "failed": 0,
+  "results": [
+    {
+      "name": "API absente sans paramètre",
+      "status": "réussi"
+    },
+    {
+      "name": "API absente ?test=0",
+      "status": "réussi"
+    },
+    {
+      "name": "API absente ?test=true",
+      "status": "réussi"
+    },
+    {
+      "name": "Chargement : version 0.2 et état not-started",
+      "status": "réussi"
+    },
+    {
+      "name": "Configuration commune exacte et copies indépendantes",
+      "status": "réussi"
+    },
+    {
+      "name": "Priorité game-not-started et lecture sans effets",
+      "status": "réussi"
+    },
+    {
+      "name": "startGame sans options",
+      "status": "réussi"
+    },
+    {
+      "name": "startGame undefined",
+      "status": "réussi"
+    },
+    {
+      "name": "startGame objet vide",
+      "status": "réussi"
+    },
+    {
+      "name": "T01 : indices, compteur et historique",
+      "status": "réussi"
+    },
+    {
+      "name": "T02 : indices, compteur et historique",
+      "status": "réussi"
+    },
+    {
+      "name": "T03 : indices, compteur et historique",
+      "status": "réussi"
+    },
+    {
+      "name": "T04 : indices, compteur et historique",
+      "status": "réussi"
+    },
+    {
+      "name": "T05 : indices, compteur et historique",
+      "status": "réussi"
+    },
+    {
+      "name": "T06 : indices, compteur et historique",
+      "status": "réussi"
+    },
+    {
+      "name": "T07 : indices, compteur et historique",
+      "status": "réussi"
+    },
+    {
+      "name": "T08 : indices, compteur et historique",
+      "status": "réussi"
+    },
+    {
+      "name": "T09 : indices, compteur et historique",
+      "status": "réussi"
+    },
+    {
+      "name": "submitGuess null → invalid-type",
+      "status": "réussi"
+    },
+    {
+      "name": "submitGuess objet → invalid-type",
+      "status": "réussi"
+    },
+    {
+      "name": "submitGuess chaîne → invalid-type",
+      "status": "réussi"
+    },
+    {
+      "name": "submitGuess élément null prioritaire → invalid-type",
+      "status": "réussi"
+    },
+    {
+      "name": "submitGuess élément numérique → invalid-type",
+      "status": "réussi"
+    },
+    {
+      "name": "submitGuess tableau creux → invalid-type",
+      "status": "réussi"
+    },
+    {
+      "name": "submitGuess cinq éléments dont undefined → invalid-type",
+      "status": "réussi"
+    },
+    {
+      "name": "submitGuess vide → invalid-length",
+      "status": "réussi"
+    },
+    {
+      "name": "submitGuess une couleur → invalid-length",
+      "status": "réussi"
+    },
+    {
+      "name": "submitGuess trois couleurs → invalid-length",
+      "status": "réussi"
+    },
+    {
+      "name": "submitGuess cinq chaînes → invalid-length",
+      "status": "réussi"
+    },
+    {
+      "name": "submitGuess Violet → invalid-color",
+      "status": "réussi"
+    },
+    {
+      "name": "submitGuess violet avec espace → invalid-color",
+      "status": "réussi"
+    },
+    {
+      "name": "submitGuess purple → invalid-color",
+      "status": "réussi"
+    },
+    {
+      "name": "submitGuess position vide → invalid-color",
+      "status": "réussi"
+    },
+    {
+      "name": "startGame null rejette sans changement",
+      "status": "réussi"
+    },
+    {
+      "name": "startGame tableau rejette sans changement",
+      "status": "réussi"
+    },
+    {
+      "name": "startGame chaîne rejette sans changement",
+      "status": "réussi"
+    },
+    {
+      "name": "startGame nombre rejette sans changement",
+      "status": "réussi"
+    },
+    {
+      "name": "startGame fonction rejette sans changement",
+      "status": "réussi"
+    },
+    {
+      "name": "startGame date rejette sans changement",
+      "status": "réussi"
+    },
+    {
+      "name": "startGame clé inconnue prioritaire rejette sans changement",
+      "status": "réussi"
+    },
+    {
+      "name": "startGame secret undefined rejette sans changement",
+      "status": "réussi"
+    },
+    {
+      "name": "startGame secret null rejette sans changement",
+      "status": "réussi"
+    },
+    {
+      "name": "startGame secret non tableau rejette sans changement",
+      "status": "réussi"
+    },
+    {
+      "name": "startGame secret creux rejette sans changement",
+      "status": "réussi"
+    },
+    {
+      "name": "startGame secret élément invalide rejette sans changement",
+      "status": "réussi"
+    },
+    {
+      "name": "startGame secret trois couleurs rejette sans changement",
+      "status": "réussi"
+    },
+    {
+      "name": "startGame secret couleur invalide rejette sans changement",
+      "status": "réussi"
+    },
+    {
+      "name": "Secret, propositions et résultats indépendants des objets fournis ou retournés",
+      "status": "réussi"
+    },
+    {
+      "name": "Une proposition valide et un redémarrage effacent lastError",
+      "status": "réussi"
+    },
+    {
+      "name": "Violet est autorisé et quatre couleurs identiques sont valides",
+      "status": "réussi"
+    },
+    {
+      "name": "Victoire au dixième avec refus à neuf essais",
+      "status": "réussi"
+    },
+    {
+      "name": "Défaite à dix, blocage et redémarrage",
+      "status": "réussi"
+    },
+    {
+      "name": "Getters sans modification de l’état ou de l’écran",
+      "status": "réussi"
+    },
+    {
+      "name": "Une action dans l’interface est visible dans getState",
+      "status": "réussi"
+    },
+    {
+      "name": "Rechargement test=1 : not-started sans code imposé conservé",
+      "status": "réussi"
+    },
+    {
+      "name": "Redirection index : conservation des paramètres et de l’ancre",
+      "status": "réussi"
+    }
+  ]
+}

@@ -53,3 +53,66 @@ Chaque ligne de proposition ci-dessous correspond à une partie indépendante ut
 | Nouvelle proposition après cette victoire | Refus sans ajout à l’historique | Refus ; historique toujours de dix essais | Réussi |
 
 **Portée :** tests automatisés du moteur, exécutés avec `node test-secret.cjs` en local. Il ne s’agit pas d’une partie jouée dans le navigateur. Le code secret du site GitHub Pages n’a pas été modifié.
+
+
+## API commune de test — contrat 0.2
+
+Implémentation locale préparée le **2 décembre 2026**, à partir du document fourni « API commune de test — Code secret en couleurs », contrat 0.2 (édition Google 1.5). L’API ne crée aucun serveur ni service d’IA.
+
+### État du projet avant cet ajout
+
+| Élément | Ce qui existait | Ce qui manquait et a été ajouté |
+| --- | --- | --- |
+| Moteur du jeu | Calcul des indices avec répétitions, dix essais, victoire/défaite, historique. | État not-started et opérations métier centralisées selon le contrat. |
+| Interface | Quatre sélecteurs, compteur, historique, messages, nouvelle partie. | Accord systématique avec les opérations de l’API sur une seule instance de partie. |
+| API commune | Aucun objet public codeSecretTest. | version, getConfig, startGame, submitGuess et getState. |
+| Validation | Refus élémentaires, messages sans codes normalisés. | Priorités de refus, tableaux denses de chaînes, options strictes, Error de démarrage et lastError de proposition. |
+| Encapsulation | Historique copié partiellement par l’ancien moteur. | Copies indépendantes des arguments et des résultats ; aucun secret ni solution dans State. |
+| Ouverture via index.html | Redirection qui perdait les paramètres. | Conservation de la query string et de l’ancre, notamment test=1. |
+
+### Utilisation
+
+Ouvrir le **fichier local mis à jour** avec `?test=1`. Après publication autorisée, l’adresse prévue sera `https://raphromage.github.io/Mastermind/jalon-1.html?test=1`.
+
+```javascript
+const api = window.codeSecretTest;
+api.version; // "0.2"
+api.getConfig(); // synchrone
+api.getState();  // synchrone, not-started au chargement du mode test
+await api.startGame({ secret: ["rouge", "rouge", "bleu", "vert"] });
+const state = await api.submitGuess(["rouge", "bleu", "rouge", "vert"]);
+// state.lastResult : { wellPlaced: 2, misplaced: 2 }
+// state.attempts : 1 ; l’historique visible affiche la même proposition
+```
+
+- `getConfig()` retourne apiVersion, rulesVersion, secretLength, maxAttempts, allowDuplicates et les six couleurs dans l’ordre du contrat.
+- `startGame()`, `startGame(undefined)` et `startGame({})` tirent un code aléatoire. Un secret fourni doit être un tableau de quatre identifiants exacts. Un démarrage invalide rejette sa promesse avec une Error portant code et message, sans toucher l’état ni l’écran précédents.
+- `submitGuess()` résout sa promesse vers le nouvel état. Un refus attendu ne consomme aucun essai et ne remplace que lastError. Priorités : game-not-started, game-finished, invalid-type, invalid-length, invalid-color.
+- `getState()` retourne status, attempts, history, lastGuess, lastResult et lastError. Le code secret reste privé ; la révélation déjà prévue par l’interface en fin de partie n’est pas ajoutée aux réponses de l’API.
+- En mode normal, l’API n’est pas exposée et une partie aléatoire commence comme auparavant. En mode test, aucune partie n’est lancée avant un appel ou un clic sur « Nouvelle partie ».
+- Les boutons et l’API utilisent exactement la même instance du moteur. Les promesses se résolvent après mise à jour du DOM.
+- Le tag `jalon-1` reste la version historique de J1. Il n’est pas déplacé pour cet ajout d’API.
+
+### Vérifications locales exécutées le 2 décembre 2026
+
+| Contrôle | Résultat |
+| --- | --- |
+| `node test-api.cjs` | 50/50 contrôles du moteur réussis. |
+| `tests-api.html` servi localement, bouton « Lancer les vérifications » | 56/56 contrôles navigateur réussis, avec comparaison de l’écran après les mutations. |
+| `node check-rules.cjs` | Régressions réussies, dont 6 561 comparaisons indépendantes des indices. |
+| `node test-secret.cjs` | 7/7 scénarios réussis avec le secret rouge–rouge–bleu–vert. |
+
+Les 50 et 56 contrôles partagent une suite : ils ne représentent pas 106 scénarios fonctionnels distincts. Le navigateur ajoute l’exposition conditionnelle, la redirection, le rechargement et les actions de l’interface. Les 6 561 comparaisons explorent les couples de codes de quatre positions sur trois couleurs, pas tous les couples sur six couleurs.
+
+Preuves : [moteur](api-node-results.json), [sortie Node](preuves-api-node.txt), [navigateur](api-browser-results.json), [régressions](preuves-regression.txt) et [journal des tests](Tests%20r%C3%A9alis%C3%A9s.md).
+
+### Rejouer les contrôles
+
+Depuis le dossier du projet : `node test-api.cjs`, `node check-rules.cjs`, `node test-secret.cjs`. Pour les contrôles de navigateur, servir le dossier avec un serveur statique local, ouvrir `tests-api.html` et cliquer sur le bouton. Le jeu seul reste autonome, sans installation et sans serveur obligatoire pour jouer.
+
+### Points restant à vérifier
+
+- Publication de cette implémentation sur GitHub Pages, puis réexécution de la suite depuis l’URL publiée avec test=1. Les résultats ci-dessus concernent la copie locale.
+- Contexte de navigateur neuf et contrôle de caches lors de la publication.
+- Outil enseignant officiel et essais pilotes sur deux architectures, non disponibles dans les fichiers fournis.
+- Tests comparatifs sur d’autres navigateurs et audit complet d’accessibilité.

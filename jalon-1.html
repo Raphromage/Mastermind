@@ -99,6 +99,15 @@
 <script id="engine">
 'use strict';
 const PALETTE = Object.freeze(['rouge', 'bleu', 'vert', 'jaune', 'orange', 'violet']);
+const CONFIG = Object.freeze({ apiVersion: '0.2', rulesVersion: 'code-couleurs-1.0', secretLength: 4, maxAttempts: 10, allowDuplicates: true });
+const ERROR_MESSAGES = Object.freeze({
+  'invalid-options': 'Les options doivent être un objet contenant uniquement la clé secret, si nécessaire.',
+  'invalid-type': 'La proposition ou le code doit être un tableau complet de chaînes de caractères.',
+  'invalid-length': 'Choisissez exactement quatre couleurs avant de valider.',
+  'invalid-color': 'Une couleur est invalide. Utilisez les six noms exacts en minuscules : rouge, bleu, vert, jaune, orange, violet.',
+  'game-not-started': 'Commencez une nouvelle partie avant de proposer des couleurs.',
+  'game-finished': 'La partie est terminée. Lancez une nouvelle partie pour rejouer.'
+});
 function score(secret, guess) {
   let wellPlaced = 0;
   const remainingSecret = [], remainingGuess = [];
@@ -113,88 +122,162 @@ function score(secret, guess) {
   }
   return { wellPlaced, misplaced };
 }
+function validateColors(value) {
+  if (!Array.isArray(value)) return 'invalid-type';
+  // Validate every element before the length, including holes in sparse arrays.
+  for (let i = 0; i < value.length; i++) {
+    if (!Object.prototype.hasOwnProperty.call(value, i) || typeof value[i] !== 'string') return 'invalid-type';
+  }
+  if (value.length !== 4) return 'invalid-length';
+  if (value.some(color => !PALETTE.includes(color))) return 'invalid-color';
+  return null;
+}
 function createGame(random = Math.random) {
-  const secret = Array.from({ length: 4 }, () => PALETTE[Math.floor(random() * PALETTE.length)]);
-  const history = [];
-  let state = 'playing';
+  let secret = null;
+  let status = 'not-started';
+  let history = [];
+  let lastError = null;
+  function getState() {
+    const entries = history.map(entry => ({ guess: [...entry.guess], result: { ...entry.result } }));
+    const last = history[history.length - 1];
+    return {
+      status, attempts: history.length, history: entries,
+      lastGuess: last ? [...last.guess] : null,
+      lastResult: last ? { ...last.result } : null,
+      lastError: lastError ? { ...lastError } : null
+    };
+  }
+  function rejectStart(code) {
+    const error = new Error(ERROR_MESSAGES[code]);
+    error.code = code;
+    throw error;
+  }
   return {
-    submit(guess) {
-      if (state !== 'playing') return { error: 'La partie est terminée. Lancez une nouvelle partie pour rejouer.' };
-      if (!Array.isArray(guess) || guess.length !== 4 || Array.from(guess).some(color => !color))
-        return { error: 'Proposition incomplète : choisissez les quatre couleurs avant de valider.' };
-      if (guess.some(color => !PALETTE.includes(color)))
-        return { error: 'Couleur non autorisée. Utilisez rouge, bleu, vert, jaune, orange ou violet.' };
-      const result = score(secret, guess);
-      history.push({ guess: [...guess], ...result });
-      if (result.wellPlaced === 4) state = 'won';
-      else if (history.length === 10) state = 'lost';
-      return { ...result, state, attempt: history.length };
+    getConfig() { return { ...CONFIG, colors: [...PALETTE] }; },
+    getState,
+    startGame(options = {}) {
+      if (options === null || typeof options !== 'object' || Array.isArray(options)) rejectStart('invalid-options');
+      const proto = Object.getPrototypeOf(options);
+      // Accept plain objects from this window or another window, and null-prototype objects.
+      if (proto !== null && Object.getPrototypeOf(proto) !== null) rejectStart('invalid-options');
+      if (Reflect.ownKeys(options).some(key => key !== 'secret')) rejectStart('invalid-options');
+      const imposed = Object.prototype.hasOwnProperty.call(options, 'secret');
+      if (imposed) {
+        const code = validateColors(options.secret);
+        if (code) rejectStart(code);
+      }
+      // Complete validation before touching the previous game, including lastError.
+      const nextSecret = imposed ? [...options.secret] : Array.from({ length: 4 }, () => PALETTE[Math.floor(random() * PALETTE.length)]);
+      secret = nextSecret;
+      status = 'playing'; history = []; lastError = null;
+      return getState();
     },
-    get state() { return state; },
-    get history() { return history.map(row => ({ ...row, guess: [...row.guess] })); },
-    get revealedSecret() { return state === 'playing' ? null : [...secret]; }
+    submitGuess(guess) {
+      const code = status === 'not-started' ? 'game-not-started'
+        : status === 'won' || status === 'lost' ? 'game-finished'
+        : validateColors(guess);
+      if (code) {
+        lastError = { code, message: ERROR_MESSAGES[code] };
+        return getState();
+      }
+      const result = score(secret, guess);
+      history.push({ guess: [...guess], result });
+      lastError = null;
+      if (result.wellPlaced === 4) status = 'won';
+      else if (history.length === 10) status = 'lost';
+      return getState();
+    },
+    // Existing end-of-game reveal is only for the UI; never included in the test API state.
+    revealForUI() { return status === 'won' || status === 'lost' ? [...secret] : null; }
   };
 }
 </script>
-<script>
-const $ = selector => document.querySelector(selector);
-const initials = { rouge: 'R', bleu: 'B', vert: 'Ve', jaune: 'J', orange: 'O', violet: 'Vi' };
-let game;
-const selects = [];
-function peg(color) {
-  const element = document.createElement('span');
-  element.className = 'peg'; element.dataset.color = color;
-  element.textContent = initials[color] || '?';
-  element.setAttribute('aria-label', color || 'Aucune couleur');
-  element.title = color || 'Aucune couleur';
-  return element;
-}
-for (let i = 0; i < 4; i++) {
-  const label = document.createElement('label');
-  label.append(`Position ${i + 1}`);
-  const preview = peg(''); preview.setAttribute('aria-hidden', 'true'); label.append(preview);
-  const select = document.createElement('select');
-  select.setAttribute('aria-label', `Couleur en position ${i + 1}`);
-  const placeholder = new Option('Choisir…', ''); select.add(placeholder);
-  for (const color of PALETTE) select.add(new Option(color[0].toUpperCase() + color.slice(1), color));
-  select.addEventListener('change', () => { preview.dataset.color = select.value; preview.textContent = initials[select.value] || '?'; });
-  label.append(select); $('#choices').append(label); selects.push(select);
-}
-function updateCounter() { $('#counter').textContent = `${game.history.length} / 10 essais utilisés`; }
-function newGame() {
-  game = createGame();
-  $('#history').replaceChildren(); $('#empty').hidden = false;
-  $('#secret').replaceChildren(); $('#secret').setAttribute('aria-label', 'Code secret caché');
-  for (let i = 0; i < 4; i++) { const hidden = document.createElement('span'); hidden.className = 'hidden'; hidden.textContent = '?'; hidden.setAttribute('aria-hidden', 'true'); $('#secret').append(hidden); }
-  selects.forEach(select => { select.disabled = false; select.value = ''; select.dispatchEvent(new Event('change')); });
-  $('#submit').disabled = false;
-  $('#status').className = ''; $('#status').textContent = 'À vous de jouer : composez votre première proposition.';
-  updateCounter();
-}
-$('#guess-form').addEventListener('submit', event => {
-  event.preventDefault();
-  const guess = selects.map(select => select.value);
-  const result = game.submit(guess);
-  if (result.error) { $('#status').className = 'error'; $('#status').textContent = result.error; return; }
-  const row = document.createElement('li');
-  const number = document.createElement('span'); number.className = 'number'; number.textContent = `#${result.attempt}`;
-  const colors = document.createElement('div'); colors.className = 'guess'; guess.forEach(color => colors.append(peg(color)));
-  const feedback = document.createElement('div'); feedback.className = 'feedback';
-  const exact = document.createElement('strong'); exact.textContent = `${result.wellPlaced} bien placée${result.wellPlaced > 1 ? 's' : ''}`;
-  const other = document.createElement('span'); other.textContent = `${result.misplaced} mal placée${result.misplaced > 1 ? 's' : ''}`;
-  feedback.append(exact, other); row.append(number, colors, feedback); $('#history').append(row);
-  $('#empty').hidden = true; updateCounter();
-  $('#status').className = result.state === 'won' ? 'success' : '';
-  if (result.state !== 'playing') {
-    selects.forEach(select => { select.disabled = true; }); $('#submit').disabled = true;
-    $('#secret').replaceChildren(...game.revealedSecret.map(peg)); $('#secret').setAttribute('aria-label', 'Code secret révélé');
-    $('#status').textContent = result.state === 'won'
-      ? `Bravo ! Code trouvé en ${result.attempt} essai${result.attempt > 1 ? 's' : ''}.`
-      : 'Partie perdue : les dix essais sont utilisés. Le code secret est révélé ci-dessus.';
-  } else $('#status').textContent = `${result.wellPlaced} bien placée(s), ${result.misplaced} mal placée(s). Il reste ${10 - result.attempt} essai(s). Vous pouvez modifier votre proposition.`;
-});
-$('#new-game').addEventListener('click', () => { newGame(); selects[0].focus(); });
-newGame();
+<script id="interface">
+(() => {
+  'use strict';
+  const $ = selector => document.querySelector(selector);
+  const initials = { rouge: 'R', bleu: 'B', vert: 'Ve', jaune: 'J', orange: 'O', violet: 'Vi' };
+  const testMode = new URLSearchParams(window.location.search).get('test') === '1';
+  // This one instance is used by both the interface and every API operation.
+  const game = createGame();
+  const selects = [];
+  function peg(color) {
+    const element = document.createElement('span');
+    element.className = 'peg'; element.dataset.color = color;
+    element.textContent = initials[color] || '?';
+    element.setAttribute('aria-label', color || 'Aucune couleur');
+    element.title = color || 'Aucune couleur';
+    return element;
+  }
+  for (let i = 0; i < 4; i++) {
+    const label = document.createElement('label');
+    label.append(`Position ${i + 1}`);
+    const preview = peg(''); preview.setAttribute('aria-hidden', 'true'); label.append(preview);
+    const select = document.createElement('select');
+    select.setAttribute('aria-label', `Couleur en position ${i + 1}`);
+    select.add(new Option('Choisir…', ''));
+    for (const color of PALETTE) select.add(new Option(color[0].toUpperCase() + color.slice(1), color));
+    select.addEventListener('change', () => { preview.dataset.color = select.value; preview.textContent = initials[select.value] || '?'; });
+    label.append(select); $('#choices').append(label); selects.push(select);
+  }
+  function clearInputs() {
+    selects.forEach(select => { select.value = ''; select.dispatchEvent(new Event('change')); });
+  }
+  function render(state) {
+    $('#counter').textContent = `${state.attempts} / 10 essais utilisés`;
+    $('#history').replaceChildren();
+    for (const [index, entry] of state.history.entries()) {
+      const row = document.createElement('li');
+      const number = document.createElement('span'); number.className = 'number'; number.textContent = `#${index + 1}`;
+      const colors = document.createElement('div'); colors.className = 'guess'; entry.guess.forEach(color => colors.append(peg(color)));
+      const feedback = document.createElement('div'); feedback.className = 'feedback';
+      const exact = document.createElement('strong'); exact.textContent = `${entry.result.wellPlaced} bien placée${entry.result.wellPlaced > 1 ? 's' : ''}`;
+      const other = document.createElement('span'); other.textContent = `${entry.result.misplaced} mal placée${entry.result.misplaced > 1 ? 's' : ''}`;
+      feedback.append(exact, other); row.append(number, colors, feedback); $('#history').append(row);
+    }
+    $('#empty').hidden = state.history.length > 0;
+    const finished = state.status === 'won' || state.status === 'lost';
+    const enabled = state.status === 'playing';
+    selects.forEach(select => { select.disabled = !enabled; }); $('#submit').disabled = !enabled;
+    $('#secret').replaceChildren();
+    $('#secret').setAttribute('aria-label', finished ? 'Code secret révélé' : 'Code secret caché');
+    if (finished) $('#secret').append(...game.revealForUI().map(peg));
+    else for (let i = 0; i < 4; i++) {
+      const hidden = document.createElement('span'); hidden.className = 'hidden'; hidden.textContent = '?'; hidden.setAttribute('aria-hidden', 'true'); $('#secret').append(hidden);
+    }
+    $('#status').className = state.lastError ? 'error' : state.status === 'won' ? 'success' : '';
+    if (state.lastError) $('#status').textContent = state.lastError.message;
+    else if (state.status === 'not-started') $('#status').textContent = 'Aucune partie démarrée. Cliquez sur « Nouvelle partie » pour commencer.';
+    else if (state.status === 'won') $('#status').textContent = `Bravo ! Code trouvé en ${state.attempts} essai${state.attempts > 1 ? 's' : ''}.`;
+    else if (state.status === 'lost') $('#status').textContent = 'Partie perdue : les dix essais sont utilisés. Le code secret est révélé ci-dessus.';
+    else if (state.lastResult) $('#status').textContent = `${state.lastResult.wellPlaced} bien placée(s), ${state.lastResult.misplaced} mal placée(s). Il reste ${10 - state.attempts} essai(s). Vous pouvez modifier votre proposition.`;
+    else $('#status').textContent = 'À vous de jouer : composez votre première proposition.';
+  }
+  function startGame(options) {
+    const state = game.startGame(options); // A rejection leaves both state and DOM untouched.
+    clearInputs(); render(state);
+    return state;
+  }
+  function submitGuess(guess) {
+    const state = game.submitGuess(guess);
+    render(state);
+    return state;
+  }
+  $('#guess-form').addEventListener('submit', event => {
+    event.preventDefault(); submitGuess(selects.map(select => select.value));
+  });
+  $('#new-game').addEventListener('click', () => { startGame(); selects[0].focus(); });
+  if (testMode) {
+    render(game.getState());
+    window.codeSecretTest = Object.freeze({
+      version: '0.2',
+      getConfig: () => game.getConfig(),
+      getState: () => game.getState(),
+      async startGame(options) { return startGame(options); },
+      async submitGuess(guess) { return submitGuess(guess); }
+    });
+  } else startGame();
+})();
 </script>
 </body>
 </html>

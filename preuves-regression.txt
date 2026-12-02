@@ -1,0 +1,16 @@
+Commandes : node check-rules.cjs ; node test-secret.cjs
+Scripts de non-régression adaptés au même moteur et au nouvel état.
+OK : exemples, refus, victoire au dixième essai, défaite, blocage, nouvelle partie et 6561 comparaisons indépendantes des indices.
+┌─────────┬─────────────────────────────┬──────┬─────┬──────────┐
+│ (index) │ proposition                 │ bien │ mal │ statut   │
+├─────────┼─────────────────────────────┼──────┼─────┼──────────┤
+│ 0       │ 'rouge–rouge–rouge–rouge'   │ 2    │ 0   │ 'réussi' │
+│ 1       │ 'bleu–vert–rouge–rouge'     │ 0    │ 4   │ 'réussi' │
+│ 2       │ 'rouge–bleu–rouge–vert'     │ 2    │ 2   │ 'réussi' │
+│ 3       │ 'rouge–rouge–bleu–bleu'     │ 3    │ 0   │ 'réussi' │
+│ 4       │ 'jaune–orange–violet–jaune' │ 0    │ 0   │ 'réussi' │
+│ 5       │ 'rouge–rouge–bleu–vert'     │ 4    │ 0   │ 'réussi' │
+└─────────┴─────────────────────────────┴──────┴─────┴──────────┘
+7/7 scénarios réussis (six propositions et victoire au dixième suivie du blocage).
+Version SHA-256 du jeu : 8073e5403ffbf14ff9fa628463af6d463e17dfcabbcc2d31112b28556a2427f4
+Les résultats de cette commande sont à consigner dans Tests réalisés.md avec leur date réelle.

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Vérification API Code secret 0.2</title>
+  <style>
+    body { font: 16px system-ui,sans-serif; max-width:1100px; margin:30px auto; padding:0 18px; color:#14243b; }
+    button { font:inherit; padding:10px 16px; cursor:pointer; }
+    iframe { display:block; width:100%; height:760px; border:1px solid #bac4d4; margin:20px 0; }
+    table { border-collapse:collapse; width:100%; margin:18px 0; }
+    th,td { border:1px solid #bac4d4; padding:8px; text-align:left; }
+    [data-status="réussi"] { color:#14603d; } [data-status="échoué"] { color:#aa1228; }
+    pre { white-space:pre-wrap; overflow-wrap:anywhere; }
+  </style>
+</head>
+<body>
+  <h1>Vérification de l’API commune 0.2</h1>
+  <p>Ces contrôles agissent sur une vraie page du jeu, dans le cadre ci-dessous, sans modifier de fichier. Ils vérifient l’API et son accord avec l’interface.</p>
+  <button id="run">Lancer les vérifications</button>
+  <p id="summary" role="status">Prêt. Lancez les vérifications.</p>
+  <iframe id="game" title="Jeu Mastermind vérifié"></iframe>
+  <table><thead><tr><th>Contrôle</th><th>Statut</th><th>Détail</th></tr></thead><tbody id="results"></tbody></table>
+  <details><summary>Résultats JSON</summary><pre id="json"></pre></details>
+  <script src="api-contract-checks.js"></script>
+  <script>
+  (()=>{
+    const frame=document.querySelector('#game'), summary=document.querySelector('#summary');
+    const equal=(a,b,message)=>{if(JSON.stringify(a)!==JSON.stringify(b))throw Error(message);};
+    const ok=(v,message)=>{if(!v)throw Error(message);};
+    async function load(search, file='jalon-1.html') {
+      await new Promise((resolve,reject)=>{
+        const timer=setTimeout(()=>reject(Error('Chargement du jeu trop long')),10000);
+        frame.onload=()=>{clearTimeout(timer);resolve();};
+        frame.onerror=()=>{clearTimeout(timer);reject(Error('Chargement du jeu impossible'));};
+        frame.src=file+search;
+      });
+      return frame.contentWindow;
+    }
+    function verifyUI(state) {
+      const d=frame.contentDocument;
+      equal(d.querySelector('#counter').textContent,`${state.attempts} / 10 essais utilisés`,'Compteur affiché conforme');
+      const rows=[...d.querySelectorAll('#history li')];
+      equal(rows.length,state.history.length,'Historique affiché conforme');
+      rows.forEach((row,i)=>{
+        equal([...row.querySelectorAll('.peg')].map(p=>p.dataset.color),state.history[i].guess,'Couleurs affichées identiques à State');
+        const result=state.history[i].result;
+        ok(row.querySelector('.feedback strong').textContent.startsWith(String(result.wellPlaced)+' '),'Bon indice bien placé');
+        ok(row.querySelector('.feedback span').textContent.startsWith(String(result.misplaced)+' '),'Bon indice mal placé');
+      });
+      const disabled=state.status!=='playing';
+      equal(d.querySelector('#submit').disabled,disabled,'Validation désactivée selon statut');
+      [...d.querySelectorAll('select')].forEach(select=>equal(select.disabled,disabled,'Saisie désactivée selon statut'));
+      if(state.status==='playing'||state.status==='not-started') equal(d.querySelectorAll('#secret [data-color]').length,0,'Code caché pendant la partie');
+      if(state.status==='won'||state.status==='lost') equal(d.querySelectorAll('#secret [data-color]').length,4,'Révélation de fin déjà prévue dans le jeu');
+      if(state.lastError) equal(d.querySelector('#status').textContent,state.lastError.message,'Refus affiché');
+      else if(state.status==='won') ok(d.querySelector('#status').textContent.includes('Bravo'),'Victoire affichée');
+      else if(state.status==='lost') ok(d.querySelector('#status').textContent.includes('perdue'),'Défaite affichée');
+    }
+    document.querySelector('#run').addEventListener('click',async()=>{
+      const button=document.querySelector('#run');button.disabled=true;
+      summary.textContent='Vérifications en cours…';document.querySelector('#results').replaceChildren();
+      const results=[];
+      async function test(name,fn){try{await fn();results.push({name,status:'réussi'});}catch(error){results.push({name,status:'échoué',message:error.message});}}
+      try {
+        for(const search of ['', '?test=0','?test=true']) await test('API absente '+(search||'sans paramètre'),async()=>{
+          const win=await load(search);ok(!('codeSecretTest' in win),'API non exposée hors test=1');
+          equal(win.document.querySelector('#counter').textContent,'0 / 10 essais utilisés','Partie normale démarrée');
+          ok(!win.document.querySelector('#submit').disabled,'Partie normale jouable');
+        });
+        const win=await load('?source=verification&test=1&autre=conserve');
+        ok(win.codeSecretTest,'API exposée lorsque test=1');
+        const suite=await window.runCodeSecretContractChecks(win.codeSecretTest,{
+          checkUI:verifyUI,
+          snapshotUI:()=>frame.contentDocument.querySelector('main').innerHTML,
+          async testUserAction({start,api,equal,ok}) {
+            await start({secret:['rouge','rouge','bleu','vert']});
+            const d=frame.contentDocument;
+            [...d.querySelectorAll('select')].forEach(select=>{select.value='rouge';select.dispatchEvent(new win.Event('change',{bubbles:true}));});
+            d.querySelector('#submit').click();
+            let state=api.getState();equal(state.attempts,1,'Le clic consomme un essai dans la même partie');
+            equal(state.lastResult,{wellPlaced:2,misplaced:0},'Le clic utilise le secret imposé par API');verifyUI(state);
+            const snapshot=api.getState();
+            d.querySelector('#new-game').click();state=api.getState();
+            equal(state.attempts,0,'Nouvelle partie visible dans API');equal(state.history,[],'Historique effacé');
+            ok([...d.querySelectorAll('select')].every(select=>select.value===''),'Choix réinitialisés');verifyUI(state);
+            await api.submitGuess(['bleu','bleu','bleu','bleu']);equal(api.getState().attempts,1,'API agit sur la nouvelle partie utilisateur');verifyUI(api.getState());
+            equal(snapshot.attempts,1,'Ancien snapshot indépendant');
+          }
+        });results.push(...suite);
+        await test('Rechargement test=1 : not-started sans code imposé conservé',async()=>{
+          const reloaded=await load('?test=1');
+          equal(reloaded.codeSecretTest.getState(),{status:'not-started',attempts:0,history:[],lastGuess:null,lastResult:null,lastError:null},'État initial propre');
+          verifyUI(reloaded.codeSecretTest.getState());
+        });
+        await test('Redirection index : conservation des paramètres et de l’ancre',async()=>{
+          await load('?source=controle&test=1#essai','index.html');
+          // The redirect can trigger an intermediate load event; wait for its destination.
+          const deadline=Date.now()+5000;
+          while(!frame.contentWindow.codeSecretTest&&Date.now()<deadline) await new Promise(resolve=>setTimeout(resolve,20));
+          const target=frame.contentWindow;
+          equal(target.location.search,'?source=controle&test=1','Paramètres conservés');
+          equal(target.location.hash,'#essai','Ancre conservée');
+          ok(target.codeSecretTest,'API accessible via index');
+          equal(target.codeSecretTest.getState().status,'not-started','Redirection compatible mode test');
+        });
+      } catch(error) { results.push({name:'Chargement ou suite navigateur',status:'échoué',message:error.message}); }
+      const result={date:new Date().toISOString(),type:'automatisé navigateur — API et interface réelles',total:results.length,passed:results.filter(r=>r.status==='réussi').length,failed:results.filter(r=>r.status!=='réussi').length,results};
+      for(const item of results){const row=document.createElement('tr');row.dataset.status=item.status;for(const text of [item.name,item.status,item.message||'Conforme']){const cell=document.createElement('td');cell.textContent=text;row.append(cell);}document.querySelector('#results').append(row);}
+      document.querySelector('#json').textContent=JSON.stringify(result,null,2);
+      summary.textContent=`${result.passed}/${result.total} contrôles réussis ; ${result.failed} échec(s).`;
+      button.disabled=false;
+    });
+  })();
+  </script>
+</body>
+</html>

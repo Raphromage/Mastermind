@@ -238,3 +238,13 @@ Ce document est un suivi manuel : il ne se met pas à jour automatiquement.
 - **Contenu :** nom « Lopes Raphaël », liens actuels du dépôt, du jeu jalon-1.html, du tag jalon-1, du tableau de bord et des tests réalisés. Les anciens liens de remise vers rendu/ sont retirés du document.
 - **Contrôles :** document rendu sur une page et inspecté visuellement ; cinq destinations de liens vérifiées lors de sa recréation, puis nom contrôlé après ajout du prénom. Présence et identité du fichier publié vérifiées lors de la restitution.
 - **Tag :** jalon-1 reste attaché à sa version précédente ; aucun déplacement du tag pour cet ajout documentaire.
+
+## 2 décembre 2026 — API 0.2 préparée localement
+
+- Demande : intégrer le contrat 0.2 au moteur et à la partie de l’interface.
+- jalon-1.html : état centralisé, validation normalisée et API exposée uniquement avec test=1 ; moteur de calcul des indices conservé.
+- index.html : redirection conservant paramètres et ancre.
+- Ajouts : api-contract-checks.js, test-api.cjs, tests-api.html, preuves Node et navigateur ; adaptation des deux scripts de régression existants.
+- README.md : état des lieux, usage, plan de contrôle et limites. Tests réalisés.md : résultats réels datés et version SHA-256.
+- Résultats : 50/50 contrôles moteur, 56/56 contrôles navigateur, 6561 comparaisons indépendantes et sept scénarios ciblés réussis.
+- État : modifications locales, pas encore publiées ; tag jalon-1 historique inchangé.

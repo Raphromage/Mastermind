@@ -105,3 +105,99 @@ Chaque ligne de proposition ci-dessous correspond à une partie indépendante ut
 | Nouvelle proposition après cette victoire | Refus sans ajout à l’historique | Refus ; historique toujours de dix essais | Réussi |
 
 **Portée :** tests automatisés du moteur, exécutés avec `node test-secret.cjs` en local. Il ne s’agit pas d’une partie jouée dans le navigateur. Le code secret du site GitHub Pages n’a pas été modifié.
+
+## 2 décembre 2026 — API commune 0.2 et moteur partagé
+
+**Demande :** lire le contrat fourni, examiner le projet, implémenter l’API sur la même partie que l’interface et exécuter les vérifications disponibles.
+
+**Version testée :** copie locale dérivée du commit 61bf7af4f6991cfa0502786d11106d6615846e92 ; le code modifié n’a pas encore de commit GitHub. L’identifiant SHA-256 ci-dessous désigne exactement le fichier exécuté, sans l’assimiler à un commit.
+
+SHA-256 de jalon-1.html : 8073e5403ffbf14ff9fa628463af6d463e17dfcabbcc2d31112b28556a2427f4
+
+### Résultats attendus définis avant exécution
+
+| Famille | Attendu | Observé | Statut |
+| --- | --- | --- | --- |
+| T01 à T09 | Indices respectifs 1/2, 0/2, 0/4, 2/2, 4/0, 2/0, 2/2, 4/0, 1/2 ; un seul essai et une entrée, victoire seulement T05/T08. | Tous les indices, compteurs, historiques et statuts concordent, dans le moteur et dans le navigateur. | Réussi |
+| Configuration et chargement | Version 0.2, palette et règles exactes, état not-started ; API absente sans test=1. | Valeurs attendues et exposition conditionnelle vérifiées. | Réussi |
+| Refus des propositions | game-not-started ou game-finished prioritaires, puis type, longueur et couleur ; compteur et données inchangés. | Codes attendus sur les cas null, objets, chaînes, trous, éléments non chaînes, longueurs incorrectes et couleurs non exactes. | Réussi |
+| Démarrage invalide | Error rejetée avec code et message ; état complet et écran conservés, lastError compris. | Toutes les formes incorrectes testées sont refusées sans mutation ; DOM comparé dans le navigateur. | Réussi |
+| Copies indépendantes | Modifier arguments, configuration ou snapshots ne modifie pas la partie. | Aucune mutation interne observée. | Réussi |
+| Victoire au dixième et refus à neuf essais | Proposition trop courte refusée au neuvième sans essai ; code exact suivant gagne à dix. | Victoire à dix puis game-finished sans ajout. | Réussi |
+| Défaite et redémarrage | Dix erreurs donnent lost ; propositions bloquées ; redémarrage vide toutes les données et erreurs. | Attendus obtenus dans le moteur et à l’écran. | Réussi |
+| Même partie API/interface | Un secret imposé par API s’applique au clic utilisateur ; Nouvelle partie dans l’interface se lit via getState. | Clic des quatre rouges : 2/0 et un essai ; remise à zéro ensuite ; API continue sur cette nouvelle partie. | Réussi |
+| Redirection et rechargement | index.html conserve les paramètres et l’ancre ; rechargement test=1 revient à not-started. | Paramètres et ancre conservés, nouvel état propre. | Réussi |
+| Régression des indices | Même résultat qu’un oracle indépendant par occurrences sur 6 561 paires. | Toutes les comparaisons passent. | Réussi |
+| Secret rouge–rouge–bleu–vert | Six propositions de référence, puis victoire au dixième et blocage. | Sept scénarios passent. | Réussi |
+
+### Exécutions et preuves
+
+- Automatisé Node.js : node test-api.cjs ; 50/50 contrôles réussis. Preuves : api-node-results.json et preuves-api-node.txt.
+- Automatisé navigateur : tests-api.html sur http://127.0.0.1:8765/ ; 56/56 contrôles réussis, API réelle et interface dans une iframe du même site. Preuve : api-browser-results.json.
+- Régressions : node check-rules.cjs et node test-secret.cjs ; réussies, preuve dans preuves-regression.txt.
+- Le script des tests ciblés a été adapté au nouvel état et ne réécrit plus automatiquement une entrée datée du 20 novembre lors d’une exécution future.
+- Les suites Node et navigateur partagent des cas ; leurs totaux ne s’additionnent pas comme des scénarios distincts.
+
+### Détail des contrôles moteur
+
+| Comportement vérifié | Attendu | Observé | Statut |
+| --- | --- | --- | --- |
+| Chargement : version 0.2 et état not-started | Assertions du scénario définies dans api-contract-checks.js ; voir détail ci-dessous. | Toutes les assertions de ce scénario passent. | réussi |
+| Configuration commune exacte et copies indépendantes | Assertions du scénario définies dans api-contract-checks.js ; voir détail ci-dessous. | Toutes les assertions de ce scénario passent. | réussi |
+| Priorité game-not-started et lecture sans effets | Assertions du scénario définies dans api-contract-checks.js ; voir détail ci-dessous. | Toutes les assertions de ce scénario passent. | réussi |
+| startGame sans options | Assertions du scénario définies dans api-contract-checks.js ; voir détail ci-dessous. | Toutes les assertions de ce scénario passent. | réussi |
+| startGame undefined | Assertions du scénario définies dans api-contract-checks.js ; voir détail ci-dessous. | Toutes les assertions de ce scénario passent. | réussi |
+| startGame objet vide | Assertions du scénario définies dans api-contract-checks.js ; voir détail ci-dessous. | Toutes les assertions de ce scénario passent. | réussi |
+| T01 : indices, compteur et historique | Assertions du scénario définies dans api-contract-checks.js ; voir détail ci-dessous. | Toutes les assertions de ce scénario passent. | réussi |
+| T02 : indices, compteur et historique | Assertions du scénario définies dans api-contract-checks.js ; voir détail ci-dessous. | Toutes les assertions de ce scénario passent. | réussi |
+| T03 : indices, compteur et historique | Assertions du scénario définies dans api-contract-checks.js ; voir détail ci-dessous. | Toutes les assertions de ce scénario passent. | réussi |
+| T04 : indices, compteur et historique | Assertions du scénario définies dans api-contract-checks.js ; voir détail ci-dessous. | Toutes les assertions de ce scénario passent. | réussi |
+| T05 : indices, compteur et historique | Assertions du scénario définies dans api-contract-checks.js ; voir détail ci-dessous. | Toutes les assertions de ce scénario passent. | réussi |
+| T06 : indices, compteur et historique | Assertions du scénario définies dans api-contract-checks.js ; voir détail ci-dessous. | Toutes les assertions de ce scénario passent. | réussi |
+| T07 : indices, compteur et historique | Assertions du scénario définies dans api-contract-checks.js ; voir détail ci-dessous. | Toutes les assertions de ce scénario passent. | réussi |
+| T08 : indices, compteur et historique | Assertions du scénario définies dans api-contract-checks.js ; voir détail ci-dessous. | Toutes les assertions de ce scénario passent. | réussi |
+| T09 : indices, compteur et historique | Assertions du scénario définies dans api-contract-checks.js ; voir détail ci-dessous. | Toutes les assertions de ce scénario passent. | réussi |
+| submitGuess null → invalid-type | Assertions du scénario définies dans api-contract-checks.js ; voir détail ci-dessous. | Toutes les assertions de ce scénario passent. | réussi |
+| submitGuess objet → invalid-type | Assertions du scénario définies dans api-contract-checks.js ; voir détail ci-dessous. | Toutes les assertions de ce scénario passent. | réussi |
+| submitGuess chaîne → invalid-type | Assertions du scénario définies dans api-contract-checks.js ; voir détail ci-dessous. | Toutes les assertions de ce scénario passent. | réussi |
+| submitGuess élément null prioritaire → invalid-type | Assertions du scénario définies dans api-contract-checks.js ; voir détail ci-dessous. | Toutes les assertions de ce scénario passent. | réussi |
+| submitGuess élément numérique → invalid-type | Assertions du scénario définies dans api-contract-checks.js ; voir détail ci-dessous. | Toutes les assertions de ce scénario passent. | réussi |
+| submitGuess tableau creux → invalid-type | Assertions du scénario définies dans api-contract-checks.js ; voir détail ci-dessous. | Toutes les assertions de ce scénario passent. | réussi |
+| submitGuess cinq éléments dont undefined → invalid-type | Assertions du scénario définies dans api-contract-checks.js ; voir détail ci-dessous. | Toutes les assertions de ce scénario passent. | réussi |
+| submitGuess vide → invalid-length | Assertions du scénario définies dans api-contract-checks.js ; voir détail ci-dessous. | Toutes les assertions de ce scénario passent. | réussi |
+| submitGuess une couleur → invalid-length | Assertions du scénario définies dans api-contract-checks.js ; voir détail ci-dessous. | Toutes les assertions de ce scénario passent. | réussi |
+| submitGuess trois couleurs → invalid-length | Assertions du scénario définies dans api-contract-checks.js ; voir détail ci-dessous. | Toutes les assertions de ce scénario passent. | réussi |
+| submitGuess cinq chaînes → invalid-length | Assertions du scénario définies dans api-contract-checks.js ; voir détail ci-dessous. | Toutes les assertions de ce scénario passent. | réussi |
+| submitGuess Violet → invalid-color | Assertions du scénario définies dans api-contract-checks.js ; voir détail ci-dessous. | Toutes les assertions de ce scénario passent. | réussi |
+| submitGuess violet avec espace → invalid-color | Assertions du scénario définies dans api-contract-checks.js ; voir détail ci-dessous. | Toutes les assertions de ce scénario passent. | réussi |
+| submitGuess purple → invalid-color | Assertions du scénario définies dans api-contract-checks.js ; voir détail ci-dessous. | Toutes les assertions de ce scénario passent. | réussi |
+| submitGuess position vide → invalid-color | Assertions du scénario définies dans api-contract-checks.js ; voir détail ci-dessous. | Toutes les assertions de ce scénario passent. | réussi |
+| startGame null rejette sans changement | Assertions du scénario définies dans api-contract-checks.js ; voir détail ci-dessous. | Toutes les assertions de ce scénario passent. | réussi |
+| startGame tableau rejette sans changement | Assertions du scénario définies dans api-contract-checks.js ; voir détail ci-dessous. | Toutes les assertions de ce scénario passent. | réussi |
+| startGame chaîne rejette sans changement | Assertions du scénario définies dans api-contract-checks.js ; voir détail ci-dessous. | Toutes les assertions de ce scénario passent. | réussi |
+| startGame nombre rejette sans changement | Assertions du scénario définies dans api-contract-checks.js ; voir détail ci-dessous. | Toutes les assertions de ce scénario passent. | réussi |
+| startGame fonction rejette sans changement | Assertions du scénario définies dans api-contract-checks.js ; voir détail ci-dessous. | Toutes les assertions de ce scénario passent. | réussi |
+| startGame date rejette sans changement | Assertions du scénario définies dans api-contract-checks.js ; voir détail ci-dessous. | Toutes les assertions de ce scénario passent. | réussi |
+| startGame clé inconnue prioritaire rejette sans changement | Assertions du scénario définies dans api-contract-checks.js ; voir détail ci-dessous. | Toutes les assertions de ce scénario passent. | réussi |
+| startGame secret undefined rejette sans changement | Assertions du scénario définies dans api-contract-checks.js ; voir détail ci-dessous. | Toutes les assertions de ce scénario passent. | réussi |
+| startGame secret null rejette sans changement | Assertions du scénario définies dans api-contract-checks.js ; voir détail ci-dessous. | Toutes les assertions de ce scénario passent. | réussi |
+| startGame secret non tableau rejette sans changement | Assertions du scénario définies dans api-contract-checks.js ; voir détail ci-dessous. | Toutes les assertions de ce scénario passent. | réussi |
+| startGame secret creux rejette sans changement | Assertions du scénario définies dans api-contract-checks.js ; voir détail ci-dessous. | Toutes les assertions de ce scénario passent. | réussi |
+| startGame secret élément invalide rejette sans changement | Assertions du scénario définies dans api-contract-checks.js ; voir détail ci-dessous. | Toutes les assertions de ce scénario passent. | réussi |
+| startGame secret trois couleurs rejette sans changement | Assertions du scénario définies dans api-contract-checks.js ; voir détail ci-dessous. | Toutes les assertions de ce scénario passent. | réussi |
+| startGame secret couleur invalide rejette sans changement | Assertions du scénario définies dans api-contract-checks.js ; voir détail ci-dessous. | Toutes les assertions de ce scénario passent. | réussi |
+| Secret, propositions et résultats indépendants des objets fournis ou retournés | Assertions du scénario définies dans api-contract-checks.js ; voir détail ci-dessous. | Toutes les assertions de ce scénario passent. | réussi |
+| Une proposition valide et un redémarrage effacent lastError | Assertions du scénario définies dans api-contract-checks.js ; voir détail ci-dessous. | Toutes les assertions de ce scénario passent. | réussi |
+| Violet est autorisé et quatre couleurs identiques sont valides | Assertions du scénario définies dans api-contract-checks.js ; voir détail ci-dessous. | Toutes les assertions de ce scénario passent. | réussi |
+| Victoire au dixième avec refus à neuf essais | Assertions du scénario définies dans api-contract-checks.js ; voir détail ci-dessous. | Toutes les assertions de ce scénario passent. | réussi |
+| Défaite à dix, blocage et redémarrage | Assertions du scénario définies dans api-contract-checks.js ; voir détail ci-dessous. | Toutes les assertions de ce scénario passent. | réussi |
+| Getters sans modification de l’état ou de l’écran | Assertions du scénario définies dans api-contract-checks.js ; voir détail ci-dessous. | Toutes les assertions de ce scénario passent. | réussi |
+
+### Prévu mais non exécuté à ce stade
+
+| Contrôle | Attendu | Statut et motif |
+| --- | --- | --- |
+| Nouvelle API sur GitHub Pages | Même bilan depuis l’URL publiée avec test=1. | Non réalisé : implémentation encore locale. |
+| Contexte neuf et caches sur la version publiée | Absence d’ancienne version et état initial propre. | À vérifier après publication. |
+| Outil officiel et deux architectures | Conformité confirmée par l’outil enseignant sur les environnements prévus. | Non réalisé : outil et deux environnements non disponibles. |
+| Autres navigateurs et accessibilité complète | Comportement cohérent et accessible. | Résultat non retrouvé pour cette nouvelle version. |

@@ -253,3 +253,12 @@ Commandes : `node test-pwa.cjs`, `node test-api.cjs`, `node check-rules.cjs`, `n
 | Scan avec appareil photo d’un téléphone | Ouverture du site public et du guide d’installation. | Décodage logiciel vérifié ; scan caméra non réalisé. |
 
 Les compteurs des suites API se recouvrent et ne s’additionnent pas en scénarios distincts.
+
+
+### Publication et contrôle sur GitHub Pages
+
+- **Version publiée :** [4f21ae3](https://github.com/Raphromage/Mastermind/commit/4f21ae34fa9aabea2943a918972da4dd7242228c).
+- **Résultats du 2 décembre 2026 :** 6/6 contrôles PWA publics et 56/56 contrôles API publics réussis, avec service worker actif.
+- **Parcours du QR :** l’adresse publique avec installer=1 redirige vers le jeu, ouvre le guide et affiche le statut hors connexion prêt.
+- **Preuves publiques :** [pwa-published-results.json](pwa-published-results.json) et [pwa-api-published.json](pwa-api-published.json).
+- **Installation sur appareils réels :** non exécutée pendant ce contrôle. Vérifier la confirmation système, le nom, l’icône et le lancement autonome sur les appareils cibles.

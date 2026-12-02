@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-02T10:08:48.413Z",
+  "url": "https://raphromage.github.io/Mastermind/tests-pwa.html",
+  "type": "automatisé navigateur — manifeste, actifs et cache réels",
+  "passed": 6,
+  "failed": 0,
+  "total": 6,
+  "results": [
+    {
+      "name": "Manifeste de la bonne origine et du bon sous-dossier",
+      "status": "réussi"
+    },
+    {
+      "name": "Icônes 192, 512, maskable et Apple décodées",
+      "status": "réussi"
+    },
+    {
+      "name": "QR : guide ouvert, instructions présentes et image lisible",
+      "status": "réussi"
+    },
+    {
+      "name": "Mode normal : partie jouable et API non exposée",
+      "status": "réussi"
+    },
+    {
+      "name": "Service worker actif et fichiers hors connexion précachés",
+      "status": "réussi"
+    },
+    {
+      "name": "Aucune installation lancée sans action explicite",
+      "status": "réussi"
+    }
+  ],
+  "implementationCommit": "4f21ae34fa9aabea2943a918972da4dd7242228c",
+  "gameSha256": "a8547ac634cb83c8f89f63095a3fcf0ddb2bda7cd42acc3410281fb8129222be"
+}

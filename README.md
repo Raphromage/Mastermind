@@ -165,3 +165,12 @@ Lors d’une prochaine modification des fichiers hors connexion, incrémenter la
 Preuves : [pwa-node-results.json](pwa-node-results.json), [pwa-browser-local.json](pwa-browser-local.json), [pwa-api-local.json](pwa-api-local.json), [pwa-offline-local.json](pwa-offline-local.json), [qr-verification.json](qr-verification.json).
 
 Références techniques : [installation PWA, MDN](https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Guides/Making_PWAs_installable), [service workers, MDN](https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API/Using_Service_Workers), [écran d’accueil iPhone, Apple](https://support.apple.com/guide/iphone/bookmark-a-website-iph42ab2f3a7/ios).
+
+
+### Publication et contrôle sur GitHub Pages
+
+- **Version publiée :** [4f21ae3](https://github.com/Raphromage/Mastermind/commit/4f21ae34fa9aabea2943a918972da4dd7242228c).
+- **Résultats du 2 décembre 2026 :** 6/6 contrôles PWA publics et 56/56 contrôles API publics réussis, avec service worker actif.
+- **Parcours du QR :** l’adresse publique avec installer=1 redirige vers le jeu, ouvre le guide et affiche le statut hors connexion prêt.
+- **Preuves publiques :** [pwa-published-results.json](pwa-published-results.json) et [pwa-api-published.json](pwa-api-published.json).
+- **Installation sur appareils réels :** non exécutée pendant ce contrôle. Vérifier la confirmation système, le nom, l’icône et le lancement autonome sur les appareils cibles.

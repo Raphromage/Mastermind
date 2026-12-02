@@ -270,3 +270,7 @@ Ce document est un suivi manuel : il ne se met pas à jour automatiquement.
 - **Documents :** README et Tests réalisés.md complétés, preuves JSON et texte conservées.
 - **Limites :** installation finale dans les lanceurs des appareils physiques et scan caméra à confirmer. Aucun test non exécuté n’est présenté comme réussi.
 - **Publication :** version publique et validations après déploiement consignées à la suite. Le tag jalon-1 historique reste inchangé.
+
+### Publication PWA vérifiée
+
+Publication explicitement autorisée par l’utilisateur après la revue automatique. Commit de l’application : 4f21ae34fa9aabea2943a918972da4dd7242228c. Vérifications réelles sur GitHub Pages : 6/6 PWA et 56/56 API ; guide ouvert depuis le lien du QR et cache prêt. Preuves pwa-published-results.json et pwa-api-published.json. Le tag jalon-1 historique n’est pas déplacé. Aucun changement supplémentaire du moteur du jeu.

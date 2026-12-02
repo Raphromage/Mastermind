@@ -224,7 +224,10 @@ function createGame(random = Math.random) {
         : status === 'won' || status === 'lost' ? 'game-finished'
         : validateColors(guess);
       if (code) {
-        lastError = { code, message: ERROR_MESSAGES[code] };
+        const message = code === 'invalid-color' && guess.includes('')
+          ? 'Choisissez une couleur dans chacune des quatre positions avant de valider.'
+          : ERROR_MESSAGES[code];
+        lastError = { code, message };
         return getState();
       }
       const result = score(secret, guess);

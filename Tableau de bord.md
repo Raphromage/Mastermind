@@ -285,3 +285,11 @@ Publication explicitement autorisée par l’utilisateur après la revue automat
 - **État :** publication autorisée le 2 décembre 2026 et effectuée sur GitHub ; contrôles après déploiement consignés dans Tests réalisés.md. Le tag historique n’a pas été modifié.
 - **Publication vérifiée :** commit 53ad063, déploiement Pages réussi ; contrôles publics API 56/56 et PWA 6/6 réussis. L’adresse du jeu et le parcours du QR sont conservés. Preuves ajoutées dans api/reorganisation-publication.json et pwa/reorganisation-publication.json.
 
+## 2 décembre 2026 — Préciser le message des positions vides
+
+- **Demande :** expliquer qu’il faut remplir les quatre positions plutôt que signaler uniquement une couleur invalide.
+- **Nature :** amélioration du message de validation.
+- **Fichiers :** jalon-1.html distingue une position vide et affiche « Choisissez une couleur dans chacune des quatre positions avant de valider. » ; pwa/sw.js passe au cache v4 pour préparer la mise à jour hors connexion. Le code d’erreur API et les règles restent identiques.
+- **Contrôles :** propositions vide, partielle et complète puis nouvelle partie vérifiées dans le navigateur ; API Node 50/50, PWA Node 10/10 et 6 561 comparaisons des indices réussies. Détails dans Tests réalisés.md.
+- **État :** correction locale, publication non effectuée pour cette demande.
+

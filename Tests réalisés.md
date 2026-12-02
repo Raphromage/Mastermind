@@ -294,3 +294,18 @@ Publication autorisée par l’utilisateur. Version du jeu testée : commit [53a
 
 Preuves : [API publique](api/reorganisation-publication.json), [PWA publique](pwa/reorganisation-publication.json). Les suites publiques reprennent les scénarios locaux. L’installation dans le système sur appareils réels et une nouvelle coupure réelle du réseau ne sont pas réalisées dans ce contrôle.
 
+## Message des positions vides — 2 décembre 2026
+
+Demande : préciser qu’il faut remplir les quatre positions lorsqu’une proposition vide est refusée. Version locale du jeu : SHA-256 `a8f95bf8d75025591eb7f538e113bcbd8a3429487a75fb9e8116ba24a8771153`. Environnement : navigateur Chromium sur localhost et Node.js. Le code d’erreur API reste `invalid-color` ; seul le message des positions vides est précisé. Cache PWA incrémenté à v4.
+
+| Comportement vérifié | Type | Résultat attendu | Résultat observé | Statut |
+|---|---|---|---|---|
+| Valider les quatre positions vides | Manuel via commandes du navigateur | Message demandant les quatre couleurs ; aucun essai consommé, historique vide | « Choisissez une couleur dans chacune des quatre positions avant de valider. » ; compteur 0/10, historique vide | Réussi |
+| Choisir rouge en position 1, puis valider | Manuel via commandes du navigateur | Même explication et aucun essai consommé | Message identique ; compteur 0/10, historique vide | Réussi |
+| Compléter les quatre positions avec rouge et valider | Manuel via commandes du navigateur | Proposition acceptée, un essai et une entrée historique | Compteur 1/10, une entrée et indices affichés | Réussi |
+| Cliquer sur Nouvelle partie | Manuel via commandes du navigateur | Compteur, historique et sélection remis à zéro | Compteur 0/10, historique vide, quatre positions vides | Réussi |
+| Suite API moteur : node api/test-api.cjs | Automatisé Node.js | Contrat et refus préservés | 50/50 contrôles réussis | Réussi |
+| Règles : node api/check-rules.cjs | Automatisé Node.js | Règles et calcul des indices préservés | Contrôles réussis et 6 561 comparaisons conformes | Réussi |
+| Suite PWA : node pwa/test-pwa.cjs | Automatisé Node.js | Ressources et cache conformes | 10/10 contrôles réussis | Réussi |
+
+Limites : correction locale, non publiée sur GitHub Pages. Aucune nouvelle installation sur appareil réel ni nouvelle suite API complète dans le navigateur pour cette correction.

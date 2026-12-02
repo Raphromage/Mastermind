@@ -57,7 +57,7 @@ Chaque ligne de proposition ci-dessous correspond à une partie indépendante ut
 
 ## API commune de test — contrat 0.2
 
-Implémentation locale préparée le **2 décembre 2026**, à partir du document fourni « API commune de test — Code secret en couleurs », contrat 0.2 (édition Google 1.5). L’API ne crée aucun serveur ni service d’IA.
+Implémentation publiée et vérifiée le **2 décembre 2026**, à partir du document fourni « API commune de test — Code secret en couleurs », contrat 0.2 (édition Google 1.5). L’API ne crée aucun serveur ni service d’IA.
 
 ### État du projet avant cet ajout
 
@@ -72,7 +72,7 @@ Implémentation locale préparée le **2 décembre 2026**, à partir du document
 
 ### Utilisation
 
-Ouvrir le **fichier local mis à jour** avec `?test=1`. Après publication autorisée, l’adresse prévue sera `https://raphromage.github.io/Mastermind/jalon-1.html?test=1`.
+Ouvrir [le jeu publié avec ?test=1](https://raphromage.github.io/Mastermind/jalon-1.html?test=1). Le fichier local mis à jour fonctionne aussi avec ce paramètre.
 
 ```javascript
 const api = window.codeSecretTest;
@@ -110,9 +110,21 @@ Preuves : [moteur](api-node-results.json), [sortie Node](preuves-api-node.txt), 
 
 Depuis le dossier du projet : `node test-api.cjs`, `node check-rules.cjs`, `node test-secret.cjs`. Pour les contrôles de navigateur, servir le dossier avec un serveur statique local, ouvrir `tests-api.html` et cliquer sur le bouton. Le jeu seul reste autonome, sans installation et sans serveur obligatoire pour jouer.
 
-### Points restant à vérifier
+### Points restant à vérifier après publication
 
-- Publication de cette implémentation sur GitHub Pages, puis réexécution de la suite depuis l’URL publiée avec test=1. Les résultats ci-dessus concernent la copie locale.
 - Contexte de navigateur neuf et contrôle de caches lors de la publication.
 - Outil enseignant officiel et essais pilotes sur deux architectures, non disponibles dans les fichiers fournis.
 - Tests comparatifs sur d’autres navigateurs et audit complet d’accessibilité.
+
+
+### Vérification sur GitHub Pages — 2 décembre 2026
+
+- **Code publié et testé :** [commit b7228f0](https://github.com/Raphromage/Mastermind/commit/b7228f0ce432f55cec365e260f03de1979494827).
+- **Jeu :** [jalon-1.html?test=1](https://raphromage.github.io/Mastermind/jalon-1.html?test=1).
+- **Page de contrôle :** [tests-api.html](https://raphromage.github.io/Mastermind/tests-api.html).
+- **Résultat effectivement obtenu :** **56/56 contrôles navigateur réussis, zéro échec**, le 2 décembre 2026 à 10:41:12 Europe/Zurich (09:41:12 UTC).
+- **Accord API/interface :** vérifié après les opérations de mutation, y compris l’action utilisateur dans les sélecteurs et le bouton « Nouvelle partie ».
+- **Intégrité :** le fichier servi par GitHub Pages a la même empreinte SHA-256 que celui testé localement : `8073e5403ffbf14ff9fa628463af6d463e17dfcabbcc2d31112b28556a2427f4`.
+- **Preuve :** [api-published-results.json](api-published-results.json), qui conserve chaque contrôle et son statut.
+- Les 56 contrôles en ligne reprennent la suite locale ; ils ne constituent pas 56 nouveaux scénarios distincts. L’outil officiel enseignant et deux architectures ne sont pas disponibles.
+- Le tag historique `jalon-1` conserve le commit `b9c847973197d4c10ad5d805760d2b6a2639661f` ; il ne désigne pas cette nouvelle API.

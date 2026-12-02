@@ -248,3 +248,13 @@ Ce document est un suivi manuel : il ne se met pas à jour automatiquement.
 - README.md : état des lieux, usage, plan de contrôle et limites. Tests réalisés.md : résultats réels datés et version SHA-256.
 - Résultats : 50/50 contrôles moteur, 56/56 contrôles navigateur, 6561 comparaisons indépendantes et sept scénarios ciblés réussis.
 - État : modifications locales, pas encore publiées ; tag jalon-1 historique inchangé.
+
+### 2 décembre 2026 — Publication et vérification de l’API 0.2
+
+- **Autorisation :** l’utilisateur a choisi « Publier et vérifier sur GitHub Pages » après la préparation et les contrôles locaux.
+- **Commit de l’implémentation :** [b7228f0](https://github.com/Raphromage/Mastermind/commit/b7228f0ce432f55cec365e260f03de1979494827).
+- **Publication :** déploiement GitHub Pages terminé avec succès.
+- **Résultat :** 56/56 contrôles de l’API et de l’interface réussis depuis la page de contrôle publiée ; empreinte SHA-256 du jeu servi identique au fichier local testé.
+- **Documents complétés :** README.md, Tests réalisés.md et api-published-results.json, avec les résultats réels et la version concernée.
+- **Tag historique :** jalon-1 reste sur b9c847973197d4c10ad5d805760d2b6a2639661f, sans déplacement.
+- **Restant :** outil officiel enseignant, essais sur deux architectures et contrôle avec caches purgés dans un profil neuf ; aucun résultat inventé pour ces points.

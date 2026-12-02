@@ -193,11 +193,23 @@ SHA-256 de jalon-1.html : 8073e5403ffbf14ff9fa628463af6d463e17dfcabbcc2d31112b28
 | Défaite à dix, blocage et redémarrage | Assertions du scénario définies dans api-contract-checks.js ; voir détail ci-dessous. | Toutes les assertions de ce scénario passent. | réussi |
 | Getters sans modification de l’état ou de l’écran | Assertions du scénario définies dans api-contract-checks.js ; voir détail ci-dessous. | Toutes les assertions de ce scénario passent. | réussi |
 
-### Prévu mais non exécuté à ce stade
+### Contrôles restant après la vérification publiée
 
 | Contrôle | Attendu | Statut et motif |
 | --- | --- | --- |
-| Nouvelle API sur GitHub Pages | Même bilan depuis l’URL publiée avec test=1. | Non réalisé : implémentation encore locale. |
 | Contexte neuf et caches sur la version publiée | Absence d’ancienne version et état initial propre. | À vérifier après publication. |
 | Outil officiel et deux architectures | Conformité confirmée par l’outil enseignant sur les environnements prévus. | Non réalisé : outil et deux environnements non disponibles. |
 | Autres navigateurs et accessibilité complète | Comportement cohérent et accessible. | Résultat non retrouvé pour cette nouvelle version. |
+
+
+### Vérification sur GitHub Pages — 2 décembre 2026
+
+- **Code publié et testé :** [commit b7228f0](https://github.com/Raphromage/Mastermind/commit/b7228f0ce432f55cec365e260f03de1979494827).
+- **Jeu :** [jalon-1.html?test=1](https://raphromage.github.io/Mastermind/jalon-1.html?test=1).
+- **Page de contrôle :** [tests-api.html](https://raphromage.github.io/Mastermind/tests-api.html).
+- **Résultat effectivement obtenu :** **56/56 contrôles navigateur réussis, zéro échec**, le 2 décembre 2026 à 10:41:12 Europe/Zurich (09:41:12 UTC).
+- **Accord API/interface :** vérifié après les opérations de mutation, y compris l’action utilisateur dans les sélecteurs et le bouton « Nouvelle partie ».
+- **Intégrité :** le fichier servi par GitHub Pages a la même empreinte SHA-256 que celui testé localement : `8073e5403ffbf14ff9fa628463af6d463e17dfcabbcc2d31112b28556a2427f4`.
+- **Preuve :** [api-published-results.json](api-published-results.json), qui conserve chaque contrôle et son statut.
+- Les 56 contrôles en ligne reprennent la suite locale ; ils ne constituent pas 56 nouveaux scénarios distincts. L’outil officiel enseignant et deux architectures ne sont pas disponibles.
+- Le tag historique `jalon-1` conserve le commit `b9c847973197d4c10ad5d805760d2b6a2639661f` ; il ne désigne pas cette nouvelle API.

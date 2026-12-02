@@ -183,5 +183,5 @@ Références techniques : [installation PWA, MDN](https://developer.mozilla.org/
 - Le jeu jalon-1.html et sa redirection index.html restent à la racine.
 - Le petit fichier sw.js de la racine charge pwa/sw.js pour conserver la portée du service worker sur tout le jeu. L’identité de l’application et l’adresse publique restent identiques ; le cache passe à v3.
 - Contrôles depuis la racine du projet : node api/test-api.cjs, node api/check-rules.cjs, node api/test-secret.cjs et node pwa/test-pwa.cjs. Pages de vérification : api/tests-api.html et pwa/tests-pwa.html, à ouvrir via un serveur local ou HTTPS.
-- Cette réorganisation a été vérifiée localement. Sa publication sur GitHub et la vérification du déploiement restent à effectuer après autorisation.
+- Cette réorganisation est publiée sur GitHub avec autorisation. Les résultats du contrôle après déploiement figurent dans Tests réalisés.md.
 

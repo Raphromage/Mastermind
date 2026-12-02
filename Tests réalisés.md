@@ -279,5 +279,18 @@ Demande : regrouper les fichiers API et PWA dans deux répertoires distincts. Ve
 
 Preuves : [API Node](api/reorganisation-node.json), [PWA Node](pwa/reorganisation-node.json), [API navigateur](api/reorganisation-navigateur.json), [PWA navigateur](pwa/reorganisation-navigateur.json) et [sortie des commandes](api/reorganisation-commandes.txt).
 
-Limites : pas de nouvelle installation sur appareil réel ni de coupure réelle du réseau pour cette réorganisation ; le repli hors connexion a été vérifié en réseau simulé et le précache réel dans le navigateur. GitHub Pages n’a pas encore été contrôlé pour cette version locale.
+Limites des contrôles locaux : pas de nouvelle installation sur appareil réel ni de coupure réelle du réseau pour cette réorganisation ; le repli hors connexion a été vérifié en réseau simulé et le précache réel dans le navigateur. La publication a ensuite été contrôlée ci-dessous.
+
+### Contrôle après publication — 2 décembre 2026
+
+Publication autorisée par l’utilisateur. Version du jeu testée : commit [53ad063](https://github.com/Raphromage/Mastermind/commit/53ad063863c3e62e5a678698086a6f459703d2f6). Déploiement GitHub Pages réussi, exécution 46860546916. Environnement : navigateur Chromium sur le site public en HTTPS.
+
+| Vérification | Type | Résultat attendu | Résultat observé | Statut |
+|---|---|---|---|---|
+| Nouvelle adresse api/tests-api.html | Automatisé navigateur | API 0.2 et interface conformes après déplacement | 56/56 contrôles, zéro échec, à 11:23:55 Europe/Zurich | Réussi |
+| Nouvelle adresse pwa/tests-pwa.html | Automatisé navigateur | Manifeste, icônes, QR, guide et précache accessibles | 6/6 contrôles, zéro échec, à 11:23:58 Europe/Zurich | Réussi |
+| Adresse publique /Mastermind/?installer=1 | Contrôle visuel navigateur | Redirection vers le jeu et ouverture du guide avec QR lisible | Redirection conservée ; guide ouvert ; image présente ; statut prêt hors connexion affiché | Réussi |
+| Tag historique jalon-1 | Lecture GitHub | Conserver son commit | b9c847973197d4c10ad5d805760d2b6a2639661f inchangé | Réussi |
+
+Preuves : [API publique](api/reorganisation-publication.json), [PWA publique](pwa/reorganisation-publication.json). Les suites publiques reprennent les scénarios locaux. L’installation dans le système sur appareils réels et une nouvelle coupure réelle du réseau ne sont pas réalisées dans ce contrôle.
 

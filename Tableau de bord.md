@@ -282,5 +282,6 @@ Publication explicitement autorisée par l’utilisateur après la revue automat
 - **Nature :** réorganisation des fichiers et adaptation des chemins, sans changement des règles du jeu.
 - **Changements :** scripts, pages de contrôle et preuves API déplacés dans api/ ; manifeste, installation, icônes, QR, worker et preuves PWA déplacés dans pwa/. Liens du jeu, manifeste, cache et documentation adaptés. Petit point d’entrée sw.js conservé à la racine ; version du cache incrémentée à v3.
 - **Contrôles :** API Node 50/50, API navigateur 56/56, PWA Node 10/10, PWA navigateur 6/6, 6 561 comparaisons et 7 scénarios ciblés réussis. Détails dans Tests réalisés.md.
-- **État :** effectué localement ; publication sur GitHub et vérification Pages en attente d’autorisation. Le tag historique n’a pas été modifié.
+- **État :** publication autorisée le 2 décembre 2026 et effectuée sur GitHub ; contrôles après déploiement consignés dans Tests réalisés.md. Le tag historique n’a pas été modifié.
+- **Publication vérifiée :** commit 53ad063, déploiement Pages réussi ; contrôles publics API 56/56 et PWA 6/6 réussis. L’adresse du jeu et le parcours du QR sont conservés. Preuves ajoutées dans api/reorganisation-publication.json et pwa/reorganisation-publication.json.
 

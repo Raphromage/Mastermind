@@ -361,4 +361,18 @@ Demande : remplacer les listes déroulantes par un choix direct des couleurs. Ve
 | PWA | Automatisé Node.js | Ressources et cache conformes | pwa/test-pwa.cjs 10/10 | Réussi |
 | Affichage réel, petit écran, Tab/Entrée/Espace et suite navigateur adaptée | Navigateur | Boutons lisibles et utilisables ; API/interface conformes | Non exécuté : outil navigateur indisponible, erreur de démarrage Windows 1920 | Non réalisé |
 
-Preuve : [api/palette-local-results.json](api/palette-local-results.json). Le contrôle simulé exécute le vrai moteur et le vrai script d’interface avec des événements DOM simulés. Il ne valide ni la mise en page ni le comportement natif du clavier. Les cinq premières lignes du tableau détaillent les dix scénarios de la suite ; elles ne représentent pas des tests supplémentaires. Modification locale, non publiée sur GitHub Pages.
+Preuve : [api/palette-local-results.json](api/palette-local-results.json). Le contrôle simulé exécute le vrai moteur et le vrai script d’interface avec des événements DOM simulés. Il ne valide ni la mise en page ni le comportement natif du clavier. Les cinq premières lignes du tableau détaillent les dix scénarios de la suite ; elles ne représentent pas des tests supplémentaires. La publication a ensuite été vérifiée ci-dessous.
+
+
+### Publication de la palette — 9 décembre 2026
+
+Publication autorisée : [commit a9fecde](https://github.com/Raphromage/Mastermind/commit/a9fecde3483af62808c7abc2a00fbcb2abb21f5f). Déploiement GitHub Pages réussi (exécution 48271913796). Vérification à 10:34 Europe/Zurich.
+
+| Vérification | Type | Résultat attendu | Résultat observé | Statut |
+|---|---|---|---|---|
+| Jeu, worker v6 et trois fichiers de contrôle | HTTP public et comparaison | Réponses 200, contenus identiques à la version locale testée | Cinq réponses 200 et contenus identiques | Réussi |
+| Palette sur la version servie par Pages | Automatisé Node.js, DOM simulé | Remplissage par clics, modification ciblée, refus, validation, blocage et remise à zéro conformes | 10/10 scénarios réussis | Réussi |
+| Historique sur la version servie par Pages | Automatisé Node.js, DOM simulé | Dix lignes permanentes et remplissage conforme aux essais | Contrôles de chargement, progression, fin et redémarrage réussis | Réussi |
+| Apparence et clavier réels sur ordinateur et petit écran | Navigateur | Boutons lisibles et utilisables | Non réalisé : outil navigateur indisponible (erreur Windows 1920) | Non réalisé |
+
+Preuve : [api/palette-publication.json](api/palette-publication.json). Ces scénarios reprennent les contrôles locaux, exécutés cette fois sur les fichiers téléchargés depuis le site public. La simulation ne vérifie pas la mise en page ni l’activation native au clavier.

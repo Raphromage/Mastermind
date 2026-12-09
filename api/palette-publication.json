@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-09T09:34:04.459Z",
+  "base": "https://raphromage.github.io/Mastermind/",
+  "type": "HTTP public et scripts réels servis par Pages exécutés avec DOM simulé",
+  "checks": [
+    {
+      "file": "jalon-1.html",
+      "http": 200,
+      "identicalToLocal": true,
+      "sha256": "579b28f5c40b293d86a8e3caa4a4a96626731f56319d6de817edb0e5f04fca96"
+    },
+    {
+      "file": "pwa/sw.js",
+      "http": 200,
+      "identicalToLocal": true,
+      "sha256": "d96216d2026a519e13ad7799087b2ee2e6fea29fc1ca188093e54ae2736a2c33"
+    },
+    {
+      "file": "api/tests-api.html",
+      "http": 200,
+      "identicalToLocal": true,
+      "sha256": "daeec22a429afb4fecd969440924da06c91cdd100a0b175b21344411d06fc3cf"
+    },
+    {
+      "file": "api/test-history.cjs",
+      "http": 200,
+      "identicalToLocal": true,
+      "sha256": "d905f356566f3c876b58f7823f51a462e7d44b0cf7f79c2879bfdfbd19217926"
+    },
+    {
+      "file": "api/test-palette.cjs",
+      "http": 200,
+      "identicalToLocal": true,
+      "sha256": "7d81a37a74c1279b0d751b1b3b1b37316f69cafca24238fa0994f580aed21c59"
+    }
+  ],
+  "runs": [
+    {
+      "file": "api/test-palette.cjs",
+      "output": "réussi | Quatre positions, six couleurs ordonnées et commandes bloquées avant démarrage\nréussi | Démarrage : choix vides, première position active et libellés accessibles\nréussi | Proposition vide refusée sans essai ni ligne remplie\nréussi | Quatre clics avec répétitions remplissent les positions sans valider automatiquement\nréussi | Modification ciblée : seule la position sélectionnée change\nréussi | Validation : même partie que l’API et dix lignes conservées\nréussi | Après victoire : couleurs et positions désactivées\nréussi | Nouvelle partie : saisie et historique remis à zéro\nréussi | Proposition partielle refusée puis complétée sans perdre le choix existant\nréussi | Défaite au dixième : blocage puis réactivation au redémarrage\nBILAN PALETTE : 10/10 réussis (DOM simulé)"
+    },
+    {
+      "file": "api/test-history.cjs",
+      "output": "Réussi : dix lignes au chargement, refus sans remplissage, dix essais, défaite, victoire anticipée, blocage et nouvelle partie (DOM simulé)."
+    }
+  ],
+  "realBrowser": false,
+  "browserLimitation": "Navigateur automatisé indisponible : erreur Windows 1920. Apparence et activation native au clavier non vérifiées."
+}
+

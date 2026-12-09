@@ -330,4 +330,17 @@ Demande : afficher les dix lignes possibles dès le début, puis remplir une lig
 | PWA, node pwa/test-pwa.cjs | Automatisé Node.js | Manifeste, actifs et cache conformes | 10/10 contrôles réussis | Réussi |
 | Affichage réel, clavier et petit écran ; suite api/tests-api.html adaptée | Navigateur | Dix lignes lisibles et suite conforme | Non exécuté : le navigateur automatisé ne démarre pas (erreur Windows 1920) | Non réalisé |
 
-Le contrôle de rendu emploie le vrai moteur et la vraie fonction de rendu avec un DOM simulé ; il ne vérifie pas la mise en page dans un navigateur. Correction locale, non publiée sur GitHub Pages.
+Le contrôle de rendu emploie le vrai moteur et la vraie fonction de rendu avec un DOM simulé ; il ne vérifie pas la mise en page dans un navigateur. La publication autorisée a ensuite été vérifiée ci-dessous.
+
+
+### Publication des dix lignes — 9 décembre 2026
+
+Publication autorisée : [commit a0986a1](https://github.com/Raphromage/Mastermind/commit/a0986a1040d399a937a10900c6beebd6dc8c1091). Déploiement GitHub Pages réussi (exécution 48269944773). Contrôles du 9 décembre à 10:22 Europe/Zurich.
+
+| Vérification | Type | Résultat attendu | Résultat observé | Statut |
+|---|---|---|---|---|
+| Jeu, worker v5 et deux fichiers de contrôle publiés | Requêtes HTTP publiques et comparaison | Réponses 200 et contenus identiques à la version locale testée | Quatre réponses 200, quatre contenus identiques | Réussi |
+| Dix lignes et remplissage sur le fichier servi par Pages | Automatisé Node.js, DOM simulé | Dix lignes au chargement, refus sans ajout, progression de 1 à 10, blocage après la fin, remise à zéro | Tous les cas conformes sur le fichier public téléchargé | Réussi |
+| Apparence sur ordinateur et petit écran, interaction réelle au clavier | Navigateur | Lignes lisibles et commandes utilisables | Non réalisé : outil navigateur indisponible, erreur Windows 1920 | Non réalisé |
+
+Preuve : [api/dix-lignes-publication.json](api/dix-lignes-publication.json). Le contrôle simulé ne remplace pas une vérification visuelle. Le tag historique reste inchangé.

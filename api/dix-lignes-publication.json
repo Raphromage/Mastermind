@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-09T09:22:56.626Z",
+  "base": "https://raphromage.github.io/Mastermind/",
+  "type": "HTTP public et rendu du fichier servi dans un DOM simulé",
+  "checks": [
+    {
+      "file": "jalon-1.html",
+      "http": 200,
+      "identicalToLocal": true,
+      "sha256": "3f777aebfca302ce9363b4b663ff25f3515c84a09c01437393f8721231073804"
+    },
+    {
+      "file": "pwa/sw.js",
+      "http": 200,
+      "identicalToLocal": true,
+      "sha256": "8ab9faa22d02d02f1edebb2a8cd251a63a426f1e0dc2aeff08c1923214959bd9"
+    },
+    {
+      "file": "api/tests-api.html",
+      "http": 200,
+      "identicalToLocal": true,
+      "sha256": "b7d7b80db479b68daec60bdb962d29c3d3b63ff5bd51d645cbbb50a882cc41a8"
+    },
+    {
+      "file": "api/test-history.cjs",
+      "http": 200,
+      "identicalToLocal": true,
+      "sha256": "bd33e5207d7e0b77738537bcc99d61f6eaf7b4afbf2958b75efd0d93caaa9fe2"
+    }
+  ],
+  "renderResult": "Réussi : dix lignes au chargement, refus sans remplissage, dix essais, défaite, victoire anticipée, blocage et nouvelle partie (DOM simulé).",
+  "realBrowser": false
+}
+

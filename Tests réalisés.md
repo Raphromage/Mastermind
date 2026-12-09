@@ -314,3 +314,20 @@ Limites des contrôles locaux : aucune nouvelle installation sur appareil réel 
 ### Publication du message corrigé — 2 décembre 2026
 
 Correction publiée avec autorisation : [commit aebe4d8](https://github.com/Raphromage/Mastermind/commit/aebe4d88fd4307f25cd604be69d539e81f33030c). Déploiement GitHub Pages réussi (exécution 46863500697). Contrôle manuel dans le navigateur sur le site public HTTPS : validation avec quatre positions vides, puis avec seulement rouge en position 1. Attendu et observé pour les deux cas : « Choisissez une couleur dans chacune des quatre positions avant de valider. », compteur 0/10, historique vide. **Statut : réussi pour les deux cas.** Les contrôles locaux précédents restent valables ; aucune nouvelle installation sur appareil physique n’a été exécutée.
+
+## Dix lignes de propositions permanentes — 9 décembre 2026
+
+Demande : afficher les dix lignes possibles dès le début, puis remplir une ligne par proposition valide. Version locale du jeu : SHA-256 3f777aebfca302ce9363b4b663ff25f3515c84a09c01437393f8721231073804. Environnement : Node.js sous Windows. Le moteur du jeu reste identique ; le cache PWA passe à v5.
+
+| Comportement vérifié | Type | Résultat attendu | Résultat observé | Statut |
+|---|---|---|---|---|
+| Chargement et démarrage | Automatisé, DOM simulé, api/test-history.cjs | Dix lignes numérotées, chacune avec quatre emplacements vides | Dix lignes et quarante emplacements vides | Réussi |
+| Proposition vide | Automatisé, DOM simulé | Aucune ligne remplie | Dix lignes non utilisées | Réussi |
+| Dix propositions valides sans victoire | Automatisé, DOM simulé | Une ligne remplie à chaque essai, avec couleurs et indices | Remplissage progressif de 1 à 10, défaite au dixième essai | Réussi |
+| Victoire anticipée et blocage après la fin | Automatisé, DOM simulé | Garder les dix lignes ; ne pas remplir davantage après la fin | Une ligne remplie et neuf non utilisées après victoire ; blocage après victoire et défaite | Réussi |
+| Nouvelle partie | Automatisé, DOM simulé | Vider les dix lignes | Dix lignes non utilisées et historique remis à zéro | Réussi |
+| API moteur, node api/test-api.cjs | Automatisé Node.js | Contrat API préservé | 50/50 contrôles réussis | Réussi |
+| PWA, node pwa/test-pwa.cjs | Automatisé Node.js | Manifeste, actifs et cache conformes | 10/10 contrôles réussis | Réussi |
+| Affichage réel, clavier et petit écran ; suite api/tests-api.html adaptée | Navigateur | Dix lignes lisibles et suite conforme | Non exécuté : le navigateur automatisé ne démarre pas (erreur Windows 1920) | Non réalisé |
+
+Le contrôle de rendu emploie le vrai moteur et la vraie fonction de rendu avec un DOM simulé ; il ne vérifie pas la mise en page dans un navigateur. Correction locale, non publiée sur GitHub Pages.

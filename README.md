@@ -11,6 +11,8 @@
 
 ## Annexe — Règles communes
 
+L’interface affiche en permanence dix lignes numérotées. Chaque proposition valide remplit la ligne suivante avec ses couleurs et ses indices ; une proposition refusée ne remplit aucune ligne. Les emplacements non utilisés restent visibles, y compris après une victoire anticipée. « Nouvelle partie » vide les dix lignes. Contrôle de ce comportement : `node api/test-history.cjs` (DOM simulé).
+
 Cette variante pédagogique s’inspire du [Mastermind](https://instructions.hasbro.com/fr-fr/instruction/mastermind-board-game-for-families-and-kids-the-classic-code-cracking-game-family-gifts-family-games). Pour le projet, les règles ci-dessous font foi ; elles ne reprennent pas toutes les variantes commerciales.
 
 1. La palette est commune : rouge, bleu, vert, jaune, orange, violet. Ce sont aussi les six identifiants exacts de l’API, en minuscules, dans cet ordre. Au début, l’application choisit au hasard quatre de ces couleurs, avec répétitions possibles. Cette combinaison reste fixe et cachée.

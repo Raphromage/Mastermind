@@ -55,6 +55,8 @@
     .number { color: #aab5cc; font-size: .8rem; width: 24px; }
     .guess { display: flex; gap: 8px; }
     .guess .peg { width: 32px; height: 32px; }
+    .placeholder { width: 32px; height: 32px; border: 1px dashed #66718a; border-radius: 50%; background: #101827; }
+    .pending .feedback { color: #aab5cc; }
     .feedback { margin-left: auto; display: grid; gap: 4px; font-size: .85rem; }
     .feedback strong { color: #d4c8ff; }
     details { color: #c5cfe2; line-height: 1.65; }
@@ -122,7 +124,7 @@
   </section>
   <section class="card" aria-labelledby="history-title">
     <h2 id="history-title">Vos propositions</h2>
-    <p id="empty" class="hint">Votre première proposition apparaîtra ici, avec ses deux indices.</p>
+    <p id="empty" class="hint">Chaque proposition validée remplit une ligne. Les lignes vides indiquent les essais restants.</p>
     <ol id="history" aria-label="Historique des essais"></ol>
   </section>
   <details class="card">
@@ -276,16 +278,27 @@ function createGame(random = Math.random) {
   function render(state) {
     $('#counter').textContent = `${state.attempts} / 10 essais utilisés`;
     $('#history').replaceChildren();
-    for (const [index, entry] of state.history.entries()) {
+    for (let index = 0; index < CONFIG.maxAttempts; index++) {
+      const entry = state.history[index];
       const row = document.createElement('li');
+      row.className = entry ? 'submitted' : 'pending';
       const number = document.createElement('span'); number.className = 'number'; number.textContent = `#${index + 1}`;
+      if (!entry) {
+        row.setAttribute('aria-label', `Proposition ${index + 1} : non utilisée`);
+        const slots = document.createElement('div'); slots.className = 'guess'; slots.setAttribute('aria-hidden', 'true');
+        for (let position = 0; position < CONFIG.secretLength; position++) {
+          const slot = document.createElement('span'); slot.className = 'placeholder'; slots.append(slot);
+        }
+        const pending = document.createElement('span'); pending.className = 'feedback'; pending.textContent = 'Non utilisée';
+        row.append(number, slots, pending); $('#history').append(row);
+        continue;
+      }
       const colors = document.createElement('div'); colors.className = 'guess'; entry.guess.forEach(color => colors.append(peg(color)));
       const feedback = document.createElement('div'); feedback.className = 'feedback';
       const exact = document.createElement('strong'); exact.textContent = `${entry.result.wellPlaced} bien placée${entry.result.wellPlaced > 1 ? 's' : ''}`;
       const other = document.createElement('span'); other.textContent = `${entry.result.misplaced} mal placée${entry.result.misplaced > 1 ? 's' : ''}`;
       feedback.append(exact, other); row.append(number, colors, feedback); $('#history').append(row);
     }
-    $('#empty').hidden = state.history.length > 0;
     const finished = state.status === 'won' || state.status === 'lost';
     const enabled = state.status === 'playing';
     selects.forEach(select => { select.disabled = !enabled; }); $('#submit').disabled = !enabled;

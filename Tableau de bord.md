@@ -293,3 +293,11 @@ Publication explicitement autorisée par l’utilisateur après la revue automat
 - **Contrôles :** propositions vide, partielle et complète puis nouvelle partie vérifiées dans le navigateur ; API Node 50/50, PWA Node 10/10 et 6 561 comparaisons des indices réussies. Détails dans Tests réalisés.md.
 - **État :** correction publiée avec autorisation le 2 décembre 2026 ; déploiement GitHub Pages réussi. Propositions vide et partielle vérifiées en ligne : message précis, compteur à 0/10 et historique vide. Résultats consignés dans Tests réalisés.md.
 
+
+## 9 décembre 2026 — Afficher les dix lignes possibles
+
+- Demande : conserver dix lignes visibles pour matérialiser les essais restants.
+- Nature : amélioration de la présentation de l’historique.
+- Fichiers : jalon-1.html affiche dix lignes numérotées, quatre emplacements vides et un état non utilisée pour chaque ligne en attente ; les propositions valides remplissent les lignes dans l’ordre. Nouvelle partie remet les dix lignes à zéro. api/tests-api.html distingue les lignes remplies et les emplacements ; api/test-history.cjs vérifie le rendu avec un DOM simulé. README et journal des tests adaptés. pwa/sw.js passe au cache v5.
+- Vérification : simulation du rendu réussie (refus, progression jusqu’à dix, victoire, défaite, blocage et réinitialisation), API Node 50/50 et PWA Node 10/10 réussis. Vérification dans le navigateur et sur petit écran non réalisée, outil indisponible.
+- État : effectué localement ; publication sur GitHub non effectuée pour cette demande.

@@ -39,7 +39,10 @@
     function verifyUI(state) {
       const d=frame.contentDocument;
       equal(d.querySelector('#counter').textContent,`${state.attempts} / 10 essais utilisés`,'Compteur affiché conforme');
-      const rows=[...d.querySelectorAll('#history li')];
+      const allRows=[...d.querySelectorAll('#history li')];
+      equal(allRows.length,10,'Dix lignes toujours affichées');
+      equal(d.querySelectorAll('#history li.pending').length,10-state.history.length,'Emplacements non utilisés conformes');
+      const rows=allRows.filter(row=>row.classList.contains('submitted'));
       equal(rows.length,state.history.length,'Historique affiché conforme');
       rows.forEach((row,i)=>{
         equal([...row.querySelectorAll('.peg')].map(p=>p.dataset.color),state.history[i].guess,'Couleurs affichées identiques à State');

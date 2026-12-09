@@ -1,7 +1,7 @@
 'use strict';
 // Increment this version when changing the offline application shell.
 const CACHE_PREFIX = 'mastermind-couleurs:' + new URL('./', self.location.href).pathname + ':';
-const CACHE_NAME = CACHE_PREFIX + 'v5';
+const CACHE_NAME = CACHE_PREFIX + 'v6';
 const BASE = new URL('./', self.location.href);
 const SHELL = [
   './', 'index.html', 'jalon-1.html', 'pwa/manifest.webmanifest', 'pwa/pwa.js',

@@ -344,3 +344,21 @@ Publication autorisée : [commit a0986a1](https://github.com/Raphromage/Mastermi
 | Apparence sur ordinateur et petit écran, interaction réelle au clavier | Navigateur | Lignes lisibles et commandes utilisables | Non réalisé : outil navigateur indisponible, erreur Windows 1920 | Non réalisé |
 
 Preuve : [api/dix-lignes-publication.json](api/dix-lignes-publication.json). Le contrôle simulé ne remplace pas une vérification visuelle. Le tag historique reste inchangé.
+
+## Choisir les couleurs par clic — 9 décembre 2026
+
+Demande : remplacer les listes déroulantes par un choix direct des couleurs. Version locale : SHA-256 579b28f5c40b293d86a8e3caa4a4a96626731f56319d6de817edb0e5f04fca96. Environnement : Node.js sous Windows. Le moteur et le contrat API restent identiques ; le cache PWA passe à v6.
+
+| Comportement vérifié | Type | Résultat attendu | Résultat observé | Statut |
+|---|---|---|---|---|
+| Commandes initiales et démarrage | Automatisé, DOM simulé : api/test-palette.cjs | Quatre positions, six couleurs dans l’ordre commun, boutons bloqués avant démarrage puis activés | Commandes, libellés, position active et activation conformes | Réussi |
+| Clics successifs et répétitions | Automatisé, DOM simulé | Remplir les quatre positions sans valider automatiquement | Rouge, rouge, bleu, vert saisis ; aucun essai consommé avant validation | Réussi |
+| Modification ciblée | Automatisé, DOM simulé | Un clic sur une position puis une couleur ne modifie que cette position | Deuxième position changée puis restaurée, les trois autres conservées | Réussi |
+| Saisie vide et partielle | Automatisé, DOM simulé | Refus sans essai ni ligne remplie ; choix existant conservé | Refus conformes, puis proposition partielle complétée et acceptée | Réussi |
+| Validation, fin et nouvelle partie | Automatisé, DOM simulé | Même partie que l’API, dix lignes conservées, blocage à la fin, remise à zéro | Victoire, défaite au dixième, blocage et redémarrage conformes | Réussi |
+| Suite complète des nouveaux boutons | Automatisé, DOM simulé | Tous les scénarios de api/test-palette.cjs conformes | 10/10 scénarios réussis | Réussi |
+| Historique et API moteur | Automatisé Node.js | Dix lignes et contrat API préservés | api/test-history.cjs réussi et api/test-api.cjs 50/50 | Réussi |
+| PWA | Automatisé Node.js | Ressources et cache conformes | pwa/test-pwa.cjs 10/10 | Réussi |
+| Affichage réel, petit écran, Tab/Entrée/Espace et suite navigateur adaptée | Navigateur | Boutons lisibles et utilisables ; API/interface conformes | Non exécuté : outil navigateur indisponible, erreur de démarrage Windows 1920 | Non réalisé |
+
+Preuve : [api/palette-local-results.json](api/palette-local-results.json). Le contrôle simulé exécute le vrai moteur et le vrai script d’interface avec des événements DOM simulés. Il ne valide ni la mise en page ni le comportement natif du clavier. Les cinq premières lignes du tableau détaillent les dix scénarios de la suite ; elles ne représentent pas des tests supplémentaires. Modification locale, non publiée sur GitHub Pages.

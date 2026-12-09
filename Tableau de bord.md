@@ -301,3 +301,11 @@ Publication explicitement autorisée par l’utilisateur après la revue automat
 - Fichiers : jalon-1.html affiche dix lignes numérotées, quatre emplacements vides et un état non utilisée pour chaque ligne en attente ; les propositions valides remplissent les lignes dans l’ordre. Nouvelle partie remet les dix lignes à zéro. api/tests-api.html distingue les lignes remplies et les emplacements ; api/test-history.cjs vérifie le rendu avec un DOM simulé. README et journal des tests adaptés. pwa/sw.js passe au cache v5.
 - Vérification : simulation du rendu réussie (refus, progression jusqu’à dix, victoire, défaite, blocage et réinitialisation), API Node 50/50 et PWA Node 10/10 réussis. Vérification dans le navigateur et sur petit écran non réalisée, outil indisponible.
 - État : publié sur GitHub et déployé sur GitHub Pages avec autorisation le 9 décembre 2026. Contenus publics identiques à la version testée ; simulation du rendu exécutée sur le fichier servi et réussie. Contrôle visuel restant à faire, outil navigateur indisponible. Preuve : api/dix-lignes-publication.json.
+
+## 9 décembre 2026 — Palette de couleurs cliquables
+
+- Demande : simplifier la composition en remplaçant les listes déroulantes par des clics sur les couleurs.
+- Nature : amélioration des commandes de saisie.
+- Fichiers : jalon-1.html affiche quatre boutons de position, six boutons de couleur, le nom des couleurs et une indication de position active. Le choix avance automatiquement et une position peut être sélectionnée pour correction. La validation reste explicite. Les boutons sont désactivés avant démarrage et après la fin. Palette sur trois colonnes sur petit écran. api/tests-api.html et api/test-history.cjs adaptés ; api/test-palette.cjs et sa preuve ajoutés. README et journal des tests mis à jour ; pwa/sw.js passe au cache v6.
+- Vérification : nouvelle saisie 10/10 en DOM simulé, historique conforme, API moteur 50/50 et PWA 10/10. Navigateur réel, petit écran et activation native au clavier non vérifiés, outil indisponible.
+- État : réalisé localement ; publication sur GitHub non effectuée pour cette demande.

@@ -17,7 +17,7 @@ const $ = selector => {
   return elements.get(selector);
 };
 const context = vm.createContext({
-  document: { createElement: tag => new Element(tag) }, $, selects: Array.from({length:4}, () => ({})),
+  document: { createElement: tag => new Element(tag) }, $, renderChoices() {},
   peg: color => { const peg = new Element('span'); peg.dataset.color = color; return peg; }
 });
 const engine = html.match(/<script id="engine">([\s\S]*?)<\/script>/)[1];

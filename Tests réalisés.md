@@ -457,3 +457,22 @@ Demande : afficher le compteur clairement entre le texte d’aide et les quatre 
 | Nouvelle partie | Souris et écran | Cliquer sur Nouvelle partie après la défaite. | Retour à 0 utilisé, 10 restantes et dix lignes vides. | Conforme | réussi |
 
 Bilan : 8/8 contrôles réussis. Capture à 375 px examinée visuellement. Preuve : [compteur-headless-2026-12-16.json](api/compteur-headless-2026-12-16.json). Les anciennes campagnes restent conservées. Correction locale non publiée ; pas de test sur appareil physique.
+
+
+### Publication du compteur et des couleurs — 16 décembre 2026
+
+Publication autorisée et déploiement GitHub Pages réussi : commit 85ffd624fff553eb9df11d7e6696cdbd8e060ded, exécution 49769513320. Vérification sur le site public en headless avec Edge 159.0.4402.55. Le fichier servi correspond à la version locale corrigée (SHA-256 0a5b2ccca1b3adfe87ab4f80b91f165960459490d3d105472df12ee264e50560). Les mentions locales précédentes décrivent les contrôles avant cette publication.
+
+| Contrôle | Conditions | Méthode | Attendu | Observé | Statut |
+|---|---|---|---|---|---|
+| Compteur placé entre aide et proposition à 1440 px | Écran headless et fenêtre émulée | Fixer la largeur ; comparer les rectangles aide, compteur et positions ; vérifier le débordement et capturer la page. | Un compteur unique, visible, après le texte et avant les quatre positions, sans débordement. | Emplacement conforme, sans débordement ; annonces accessibles activées. | réussi |
+| Compteur placé entre aide et proposition à 375 px | Écran headless et fenêtre émulée | Fixer la largeur ; comparer les rectangles aide, compteur et positions ; vérifier le débordement et capturer la page. | Un compteur unique, visible, après le texte et avant les quatre positions, sans débordement. | Emplacement conforme, sans débordement ; annonces accessibles activées. | réussi |
+| Compteur placé entre aide et proposition à 320 px | Écran headless et fenêtre émulée | Fixer la largeur ; comparer les rectangles aide, compteur et positions ; vérifier le débordement et capturer la page. | Un compteur unique, visible, après le texte et avant les quatre positions, sans débordement. | Emplacement conforme, sans débordement ; annonces accessibles activées. | réussi |
+| Compteur initial | Écran (DOM) | Lire les deux nombres en début de partie. | 0 essai utilisé et 10 tentatives restantes. | Conforme | réussi |
+| Refus sans consommation | Souris et écran | Cliquer sur Valider avec quatre positions vides. | Toujours 0 utilisé et 10 restantes. | Conforme | réussi |
+| Validation au clavier | Souris, clavier et écran | Choisir quatre rouges puis focaliser Valider et appuyer sur Entrée. | 1 essai utilisé et 9 tentatives restantes. | Conforme | réussi |
+| Limite et blocage à dix essais | Souris et écran | Démarrer puis répéter une proposition rouge reconnue fausse jusqu’à dix essais ; cliquer le bouton désactivé par coordonnées. | 10 essais utilisés, 0 restante ; compteur bloqué après la fin. | Conforme | réussi |
+| Nouvelle partie | Souris et écran | Cliquer sur Nouvelle partie après la défaite. | Retour à 0 utilisé, 10 restantes et dix lignes vides. | Conforme | réussi |
+| Contraste des six couleurs | Souris de préparation, écran et styles calculés | Remplir la position 1 pour chaque couleur ; mesurer le nom sur son fond non actif | Minimum 4,5:1 | 8,65:1 pour les six couleurs | réussi |
+
+Bilan public : 8/8 contrôles du compteur réussis et un contrôle de contraste réussi (six mesures). Preuves : [compteur-public-2026-12-16.json](api/compteur-public-2026-12-16.json) et [contraste-public-2026-12-16.json](api/contraste-public-2026-12-16.json). Les mêmes scénarios ont été rejoués sur le site public ; ils ne sont pas de nouveaux scénarios indépendants. Formats mobiles émulés ; aucun appareil physique ni installation système testé.

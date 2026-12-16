@@ -324,3 +324,10 @@ Publication explicitement autorisée par l’utilisateur après la revue automat
 - Modifications : jalon-1.html déplace le compteur dans un encadré contrasté après le texte et avant les positions, agrandit les chiffres et ajoute le nombre de tentatives restantes (non utilisées après victoire). Annonce accessible ; cache PWA v8.
 - Vérification : huit contrôles Playwright headless réussis : emplacement à 1440/375/320 px, état initial, refus, validation au clavier, dixième essai et blocage, nouvelle partie. Conditions et résultats consignés dans Tests réalisés.md.
 - État : modification locale ; publication non effectuée.
+
+
+## 16 décembre 2026 — Publication du compteur et des couleurs
+
+- Publication demandée et effectuée : commit 85ffd624fff553eb9df11d7e6696cdbd8e060ded, déploiement Pages réussi.
+- Vérification headless publique : emplacement du compteur à 1440/375/320 px, refus, validation, dix essais et réinitialisation, 8/8 réussis. Six mesures de contraste à 8,65:1, conformes. Version publique identique à la version locale corrigée.
+- Preuves ajoutées dans api/compteur-public-2026-12-16.json et api/contraste-public-2026-12-16.json ; détails dans Tests réalisés.md.

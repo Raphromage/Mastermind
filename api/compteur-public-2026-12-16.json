@@ -1,0 +1,76 @@
+{
+  "date": "2026-12-16T09:58:53.852Z",
+  "url": "https://raphromage.github.io/Mastermind/",
+  "headless": true,
+  "browser": "159.0.4402.55",
+  "tests": [
+    {
+      "name": "Compteur placé entre aide et proposition à 1440 px",
+      "conditions": "Écran headless et fenêtre émulée",
+      "method": "Fixer la largeur ; comparer les rectangles aide, compteur et positions ; vérifier le débordement et capturer la page.",
+      "expected": "Un compteur unique, visible, après le texte et avant les quatre positions, sans débordement.",
+      "observed": "Emplacement conforme, sans débordement ; annonces accessibles activées.",
+      "status": "réussi"
+    },
+    {
+      "name": "Compteur placé entre aide et proposition à 375 px",
+      "conditions": "Écran headless et fenêtre émulée",
+      "method": "Fixer la largeur ; comparer les rectangles aide, compteur et positions ; vérifier le débordement et capturer la page.",
+      "expected": "Un compteur unique, visible, après le texte et avant les quatre positions, sans débordement.",
+      "observed": "Emplacement conforme, sans débordement ; annonces accessibles activées.",
+      "status": "réussi"
+    },
+    {
+      "name": "Compteur placé entre aide et proposition à 320 px",
+      "conditions": "Écran headless et fenêtre émulée",
+      "method": "Fixer la largeur ; comparer les rectangles aide, compteur et positions ; vérifier le débordement et capturer la page.",
+      "expected": "Un compteur unique, visible, après le texte et avant les quatre positions, sans débordement.",
+      "observed": "Emplacement conforme, sans débordement ; annonces accessibles activées.",
+      "status": "réussi"
+    },
+    {
+      "name": "Compteur initial",
+      "conditions": "Écran (DOM)",
+      "method": "Lire les deux nombres en début de partie.",
+      "expected": "0 essai utilisé et 10 tentatives restantes.",
+      "observed": "Conforme",
+      "status": "réussi"
+    },
+    {
+      "name": "Refus sans consommation",
+      "conditions": "Souris et écran",
+      "method": "Cliquer sur Valider avec quatre positions vides.",
+      "expected": "Toujours 0 utilisé et 10 restantes.",
+      "observed": "Conforme",
+      "status": "réussi"
+    },
+    {
+      "name": "Validation au clavier",
+      "conditions": "Souris, clavier et écran",
+      "method": "Choisir quatre rouges puis focaliser Valider et appuyer sur Entrée.",
+      "expected": "1 essai utilisé et 9 tentatives restantes.",
+      "observed": "Conforme",
+      "status": "réussi"
+    },
+    {
+      "name": "Limite et blocage à dix essais",
+      "conditions": "Souris et écran",
+      "method": "Démarrer puis répéter une proposition rouge reconnue fausse jusqu’à dix essais ; cliquer le bouton désactivé par coordonnées.",
+      "expected": "10 essais utilisés, 0 restante ; compteur bloqué après la fin.",
+      "observed": "Conforme",
+      "status": "réussi"
+    },
+    {
+      "name": "Nouvelle partie",
+      "conditions": "Souris et écran",
+      "method": "Cliquer sur Nouvelle partie après la défaite.",
+      "expected": "Retour à 0 utilisé, 10 restantes et dix lignes vides.",
+      "observed": "Conforme",
+      "status": "réussi"
+    }
+  ],
+  "gameSha256": "0a5b2ccca1b3adfe87ab4f80b91f165960459490d3d105472df12ee264e50560",
+  "passed": 8,
+  "total": 8,
+  "failed": 0
+}

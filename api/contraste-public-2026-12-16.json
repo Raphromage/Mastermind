@@ -1,0 +1,83 @@
+{
+  "date": "2026-12-16T09:58:58.230Z",
+  "headless": true,
+  "browser": "Edge / Chromium 159.0.4402.55",
+  "name": "Contraste du nom des couleurs dans les positions remplies non actives",
+  "expected": "Au moins 4,5:1 pour les petits libellés des commandes actives (WCAG 2.2, 1.4.3).",
+  "status": "réussi",
+  "samples": [
+    {
+      "color": "rouge",
+      "text": "Rouge",
+      "foreground": "rgb(197, 207, 226)",
+      "background": "rgb(36, 46, 68)",
+      "fontSize": "12.8px",
+      "fontWeight": "650",
+      "disabled": false,
+      "contrast": 8.647479546971859,
+      "expectedMinimum": 4.5,
+      "passed": true
+    },
+    {
+      "color": "bleu",
+      "text": "Bleu",
+      "foreground": "rgb(197, 207, 226)",
+      "background": "rgb(36, 46, 68)",
+      "fontSize": "12.8px",
+      "fontWeight": "650",
+      "disabled": false,
+      "contrast": 8.647479546971859,
+      "expectedMinimum": 4.5,
+      "passed": true
+    },
+    {
+      "color": "vert",
+      "text": "Vert",
+      "foreground": "rgb(197, 207, 226)",
+      "background": "rgb(36, 46, 68)",
+      "fontSize": "12.8px",
+      "fontWeight": "650",
+      "disabled": false,
+      "contrast": 8.647479546971859,
+      "expectedMinimum": 4.5,
+      "passed": true
+    },
+    {
+      "color": "jaune",
+      "text": "Jaune",
+      "foreground": "rgb(197, 207, 226)",
+      "background": "rgb(36, 46, 68)",
+      "fontSize": "12.8px",
+      "fontWeight": "650",
+      "disabled": false,
+      "contrast": 8.647479546971859,
+      "expectedMinimum": 4.5,
+      "passed": true
+    },
+    {
+      "color": "orange",
+      "text": "Orange",
+      "foreground": "rgb(197, 207, 226)",
+      "background": "rgb(36, 46, 68)",
+      "fontSize": "12.8px",
+      "fontWeight": "650",
+      "disabled": false,
+      "contrast": 8.647479546971859,
+      "expectedMinimum": 4.5,
+      "passed": true
+    },
+    {
+      "color": "violet",
+      "text": "Violet",
+      "foreground": "rgb(197, 207, 226)",
+      "background": "rgb(36, 46, 68)",
+      "fontSize": "12.8px",
+      "fontWeight": "650",
+      "disabled": false,
+      "contrast": 8.647479546971859,
+      "expectedMinimum": 4.5,
+      "passed": true
+    }
+  ],
+  "scope": "Contrôle ciblé des couleurs CSS calculées, fonds opaques, boutons actifs ; pas un audit intégral d’accessibilité."
+}

@@ -351,3 +351,10 @@ Publication explicitement autorisée par l’utilisateur après la revue automat
 - Vérification : premier test local 8/9, boucle Tab corrigée, puis 9/9 ; vérification publique à suivre.
 
 - Publication confirmée : commit 703d7df7949da4eb1dea6eb687c3160cf8b45e78, déploiement réussi et 9/9 contrôles headless publics conformes (contenu, souris, clavier, focus, partie préservée et mobile émulé). Preuve : api/regles-popup-public-2026-12-16.json.
+
+
+## 16 décembre 2026 — Publier le retrait de l’annexe inférieure
+
+- Demande : retirer le bloc des règles communes en bas de page puis publier.
+- Modification : transfert de son contenu intégral dans la fenêtre de l’en-tête, suppression du bloc inférieur et du code de copie ; cache PWA v12. Publication limitée à cette demande à partir de la version publique.
+- Vérification : transfert du contenu vérifié, styles et moteur publics identiques ; contrôle de fenêtre local 9/9, vérification publique à suivre.

@@ -538,3 +538,8 @@ Commit 703d7df7949da4eb1dea6eb687c3160cf8b45e78, déploiement GitHub Pages réus
 | Fenêtre lisible à 320 px | Souris et écran émulé | Régler 320 × 650 px ; ouvrir, défiler jusqu’au dernier exemple puis fermer. | Fenêtre dans l’écran, contenu défilable et bouton Fermer accessible. | Conforme | réussi |
 
 Bilan : 9/9 contrôles publics réussis. Les scénarios locaux sont rejoués sur la version publique dédiée à cette demande ; ce ne sont pas neuf scénarios nouveaux. Preuve : [regles-popup-public-2026-12-16.json](api/regles-popup-public-2026-12-16.json). Formats mobiles émulés, aucun lecteur d’écran ni appareil physique testé.
+
+
+## Retrait de l’annexe inférieure — 16 décembre 2026
+
+Demande : retirer l’annexe des règles communes située en bas du jeu puis publier. Le contenu HTML complet des sept règles et des deux exemples est transféré directement dans la fenêtre accessible depuis l’en-tête. Le bloc inférieur et son script de copie sont supprimés. Le transfert conserve le texte intégral des règles. Styles publics et moteur inchangés. Cache PWA v12. Contrôle local de la fenêtre : 9/9 réussi sur la version locale, avec absence de l’annexe et conservation du contenu ; contrôle public après déploiement ci-dessous.

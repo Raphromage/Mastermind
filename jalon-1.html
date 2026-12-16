@@ -155,9 +155,15 @@
     <p id="empty" class="hint">Chaque proposition validée remplit une ligne. Les lignes vides indiquent les essais restants.</p>
     <ol id="history" aria-label="Historique des essais"></ol>
   </section>
-  <details class="card" id="rules-annex">
-    <summary>Annexe — Règles communes</summary>
-    <p>Référence : <strong>code-couleurs-1.0</strong>. Cette variante pédagogique s’inspire du <a href="https://instructions.hasbro.com/fr-fr/instruction/mastermind-board-game-for-families-and-kids-the-classic-code-cracking-game-family-gifts-family-games" target="_blank" rel="noopener noreferrer">Mastermind</a>. Pour le projet, les règles ci-dessous font foi ; elles ne reprennent pas toutes les variantes commerciales.</p>
+  <footer>Code couleurs · Version 1.0 · Fonctionne sans connexion</footer>
+</main>
+<dialog id="rules-dialog" class="rules-dialog" aria-labelledby="rules-dialog-title">
+  <div class="rules-dialog-top">
+    <h2 id="rules-dialog-title">Règles du jeu</h2>
+    <form method="dialog"><button type="submit" autofocus>Fermer</button></form>
+  </div>
+  <div id="rules-content" class="rules-content">
+<p>Référence : <strong>code-couleurs-1.0</strong>. Cette variante pédagogique s’inspire du <a href="https://instructions.hasbro.com/fr-fr/instruction/mastermind-board-game-for-families-and-kids-the-classic-code-cracking-game-family-gifts-family-games" target="_blank" rel="noopener noreferrer">Mastermind</a>. Pour le projet, les règles ci-dessous font foi ; elles ne reprennent pas toutes les variantes commerciales.</p>
     <ol>
       <li>La palette est commune : rouge, bleu, vert, jaune, orange, violet. Ce sont aussi les six identifiants exacts de l’API, en minuscules, dans cet ordre. Au début, l’application choisit au hasard quatre de ces couleurs, avec répétitions possibles. Cette combinaison reste fixe et cachée.</li>
       <li>La personne dispose de dix essais. Chaque proposition comporte quatre couleurs ordonnées de gauche à droite, modifiables avant validation.</li>
@@ -170,23 +176,13 @@
     <h3>Deux exemples d’indices</h3>
     <p>Secret : rouge – bleu – vert – jaune.<br>Proposition : rouge – vert – bleu – orange.<br>Résultat : 1 couleur bien placée et 2 mal placées.</p>
     <p>Secret : rouge – rouge – bleu – vert.<br>Proposition : rouge – rouge – rouge – rouge.<br>Résultat : 2 couleurs bien placées et 0 mal placée. Les deux rouges supplémentaires ne comptent pas.</p>
-  </details>
-  <footer>Code couleurs · Version 1.0 · Fonctionne sans connexion</footer>
-</main>
-<dialog id="rules-dialog" class="rules-dialog" aria-labelledby="rules-dialog-title">
-  <div class="rules-dialog-top">
-    <h2 id="rules-dialog-title">Règles du jeu</h2>
-    <form method="dialog"><button type="submit" autofocus>Fermer</button></form>
   </div>
-  <div id="rules-content" class="rules-content"></div>
 </dialog>
 <script id="rules-interface">
 (() => {
   const opener = document.querySelector('#open-rules');
   const dialog = document.querySelector('#rules-dialog');
   const content = document.querySelector('#rules-content');
-  const annex = document.querySelector('#rules-annex');
-  content.append(...Array.from(annex.children).filter(element => element.tagName !== 'SUMMARY').map(element => element.cloneNode(true)));
   opener.addEventListener('click', () => {
     dialog.showModal();
     content.scrollTop = 0;

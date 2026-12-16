@@ -360,3 +360,10 @@ Publication explicitement autorisée par l’utilisateur après la revue automat
 - Vérification : transfert du contenu vérifié, styles et moteur publics identiques ; contrôle de fenêtre local 9/9, vérification publique à suivre.
 
 - Publication vérifiée : commit f2f37d89fec72847a2f1b8e4a582ca2f91c17a1d, Pages déployé, 9/9 contrôles headless publics réussis. Annexe inférieure absente ; règles conservées dans la fenêtre, partie préservée, souris/clavier et mobile émulé conformes. Preuve : api/regles-sans-annexe-public-2026-12-16.json.
+
+
+## 16 décembre 2026 — Restaurer les fonds colorés persistants en ligne
+
+- Demande : retrouver les couleurs correspondant aux touches et positions, conservées après choix et sélection.
+- Restauration ciblée : fonds communs aux touches, positions et pions ; contour de sélection indépendant ; textes contrastés ; couleurs maintenues après validation et fin. Cache PWA v13.
+- Les autres éléments de l’interface publique sont conservés. Publication suivie du contrôle headless des six couleurs et de leurs états.

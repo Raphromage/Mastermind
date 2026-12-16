@@ -562,3 +562,8 @@ Publication autorisée : commit f2f37d89fec72847a2f1b8e4a582ca2f91c17a1d. Déplo
 | Fenêtre lisible à 320 px | Souris et écran émulé | Régler 320 × 650 px ; ouvrir, défiler jusqu’au dernier exemple puis fermer. | Fenêtre dans l’écran, contenu défilable et bouton Fermer accessible. | Conforme | réussi |
 
 9/9 contrôles publics réussis, dont absence du bloc rules-annex et du libellé de l’annexe en bas du jeu, sept règles et deux exemples préservés dans la fenêtre. Les scénarios locaux sont rejoués sur le site public ; ce ne sont pas neuf scénarios supplémentaires. Preuve : [regles-sans-annexe-public-2026-12-16.json](api/regles-sans-annexe-public-2026-12-16.json). Formats 320/375 px émulés ; aucun appareil physique ni lecteur d’écran testé.
+
+
+## Rétablir les couleurs persistantes sur la version publique — 16 décembre 2026
+
+Demande : rétablir les touches et positions dont les fonds correspondent aux couleurs indiquées et restent visibles lorsque choisies ou sélectionnées. Les fonds neutres de la version publique sont remplacés par les mêmes six teintes que les pions. La sélection utilise un contour sans changer le fond. Les textes sont blancs sur rouge/bleu/vert/violet, sombres sur jaune/orange. Opacité conservée en fin de partie, sans réactiver les commandes. Le compteur, la fenêtre des règles et le retrait de l’annexe restent tels que publiés ; seul le style des couleurs change. Cache PWA v13. Vérification publique après déploiement ci-dessous.

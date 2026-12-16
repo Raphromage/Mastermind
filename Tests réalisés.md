@@ -519,3 +519,22 @@ Bilan public : 8/8 réussis, zéro échec. Les scénarios locaux sont rejoués s
 Demande : publier uniquement le résultat de la requête sur les règles (précisée par l’utilisateur comme celle de 11h22). Un bouton à l’aspect de lien dans l’en-tête ouvre une fenêtre native contenant les sept règles et les deux exemples copiés depuis l’annexe. Fermeture par Fermer, Échap et clic extérieur ; boucle Tab/Maj+Tab et retour du focus. Consultation sans modifier la partie. Le contenu peut défiler sur mobile. Cache PWA v11.
 
 Vérification locale préalable : 8/9 au premier contrôle, défaut de boucle Tab corrigé ; 9/9 au contrôle suivant, sur la version locale comprenant aussi les couleurs en attente. Les traces locales sont conservées localement. La présente publication est construite à partir de la version publique et n’inclut que l’ajout des règles. Vérification de la version publique ci-dessous après déploiement. Script : api/test-rules-dialog-headless.cjs.
+
+
+### Vérification publique de la fenêtre de règles — 16 décembre 2026
+
+Commit 703d7df7949da4eb1dea6eb687c3160cf8b45e78, déploiement GitHub Pages réussi (exécution 49776643438). Playwright headless, Edge 159.0.4402.55, URL https://raphromage.github.io/Mastermind/. SHA-256 du jeu servi : 71122ff9b1bb977bb68625110aa54fd6f095bbee69218ddecaac2a0344a08388.
+
+| Contrôle | Conditions | Méthode | Attendu | Observé | Statut |
+|---|---|---|---|---|---|
+| Accès dans l’en-tête | Écran (DOM) | Vérifier le libellé, son emplacement et l’état initial. | Règles du jeu dans le header ; fenêtre initialement fermée. | Conforme | réussi |
+| Ouverture à la souris et contenu | Souris et écran | Cliquer Règles du jeu puis comparer le texte à celui des enfants de l’annexe hors summary. | Fenêtre modale nommée avec les sept règles et les deux exemples exacts. | Conforme | réussi |
+| Focus clavier contenu dans la fenêtre | Clavier Tab et Maj+Tab | Parcourir six fois Tab puis Maj+Tab ; examiner le focus. | Le focus reste dans la fenêtre modale. | Conforme | réussi |
+| Fermeture par Échap | Clavier | Appuyer sur Échap. | Fenêtre fermée et focus rendu au lien de l’en-tête. | Conforme | réussi |
+| Ouverture par Entrée et fermeture par bouton | Clavier et souris | Avec le lien focalisé, appuyer sur Entrée puis cliquer Fermer. | Ouverture au clavier, fermeture et retour du focus. | Conforme | réussi |
+| Ouverture par Espace et clic extérieur | Clavier et souris | Appuyer sur Espace puis cliquer sur le fond hors fenêtre. | Fenêtre ouverte puis refermée sans action sur la partie. | Conforme | réussi |
+| Partie et sélection préservées | Souris et écran | Choisir rouge puis bleu ; ouvrir et fermer les règles ; comparer compteur, saisie et historique. | Aucune remise à zéro ni consommation d’essai. | Conforme | réussi |
+| Fenêtre lisible à 375 px | Souris et écran émulé | Régler 375 × 650 px ; ouvrir, défiler jusqu’au dernier exemple puis fermer. | Fenêtre dans l’écran, contenu défilable et bouton Fermer accessible. | Conforme | réussi |
+| Fenêtre lisible à 320 px | Souris et écran émulé | Régler 320 × 650 px ; ouvrir, défiler jusqu’au dernier exemple puis fermer. | Fenêtre dans l’écran, contenu défilable et bouton Fermer accessible. | Conforme | réussi |
+
+Bilan : 9/9 contrôles publics réussis. Les scénarios locaux sont rejoués sur la version publique dédiée à cette demande ; ce ne sont pas neuf scénarios nouveaux. Preuve : [regles-popup-public-2026-12-16.json](api/regles-popup-public-2026-12-16.json). Formats mobiles émulés, aucun lecteur d’écran ni appareil physique testé.

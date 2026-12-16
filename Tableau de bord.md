@@ -349,3 +349,5 @@ Publication explicitement autorisée par l’utilisateur après la revue automat
 - Modification : lien de l’en-tête, dialogue natif reprenant l’annexe, fermeture et navigation clavier accessibles, défilement mobile ; cache v11.
 - La publication part de la branche publique et ajoute seulement les règles. Le nouveau style de couleurs reste une modification locale distincte.
 - Vérification : premier test local 8/9, boucle Tab corrigée, puis 9/9 ; vérification publique à suivre.
+
+- Publication confirmée : commit 703d7df7949da4eb1dea6eb687c3160cf8b45e78, déploiement réussi et 9/9 contrôles headless publics conformes (contenu, souris, clavier, focus, partie préservée et mobile émulé). Preuve : api/regles-popup-public-2026-12-16.json.

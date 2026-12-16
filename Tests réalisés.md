@@ -512,3 +512,10 @@ Commit publié : fc25e8fbd3b712dd68c973739b41adf3659cec3b. Déploiement Pages r�
 | Nouvelle partie efface les indices | Playwright headless, souris et lecture du rendu/DOM | Cliquer Nouvelle partie après un essai. | Indices masqués et compteur remis à zéro. | Conforme | réussi |
 
 Bilan public : 8/8 réussis, zéro échec. Les scénarios locaux sont rejoués sur le site public ; ils ne constituent pas huit nouveaux scénarios indépendants. Preuve : [indices-public-2026-12-16.json](api/indices-public-2026-12-16.json). Formats 320/375 px émulés, aucun appareil physique.
+
+
+## Fenêtre Règles du jeu depuis l’en-tête — 16 décembre 2026
+
+Demande : publier uniquement le résultat de la requête sur les règles (précisée par l’utilisateur comme celle de 11h22). Un bouton à l’aspect de lien dans l’en-tête ouvre une fenêtre native contenant les sept règles et les deux exemples copiés depuis l’annexe. Fermeture par Fermer, Échap et clic extérieur ; boucle Tab/Maj+Tab et retour du focus. Consultation sans modifier la partie. Le contenu peut défiler sur mobile. Cache PWA v11.
+
+Vérification locale préalable : 8/9 au premier contrôle, défaut de boucle Tab corrigé ; 9/9 au contrôle suivant, sur la version locale comprenant aussi les couleurs en attente. Les traces locales sont conservées localement. La présente publication est construite à partir de la version publique et n’inclut que l’ajout des règles. Vérification de la version publique ci-dessous après déploiement. Script : api/test-rules-dialog-headless.cjs.

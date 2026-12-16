@@ -18,6 +18,16 @@
     body { margin: 0; padding: 36px 18px; }
     main { max-width: 880px; margin: auto; }
     header { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-bottom: 28px; }
+    .header-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .rules-trigger { background: transparent; border-color: transparent; color: #c4b5fd; text-decoration: underline; text-underline-offset: 4px; }
+    .rules-dialog { width: min(760px, calc(100% - 32px)); max-height: 85vh; max-height: 85dvh; padding: 22px; border: 1px solid #66718a; border-radius: 18px; background: #1a2234; color: #edf1fa; }
+    .rules-dialog[open] { display: flex; flex-direction: column; }
+    .rules-dialog::backdrop { background: #000b; }
+    .rules-dialog-top { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-shrink: 0; margin-bottom: 14px; }
+    .rules-dialog-top form { margin: 0; }
+    .rules-content { overflow-y: auto; min-height: 0; line-height: 1.65; }
+    .rules-content li { margin-bottom: 10px; }
+    html.rules-open { overflow: hidden; }
     h1 { font-size: clamp(2rem, 7vw, 3.2rem); margin: 4px 0; letter-spacing: -.06em; }
     .eyebrow { color: #b8a5ff; text-transform: uppercase; font-size: .75rem; letter-spacing: .18em; font-weight: 700; }
     p { line-height: 1.6; }
@@ -90,7 +100,10 @@
 <main>
   <header>
     <div><span class="eyebrow">Le défi des couleurs</span><h1>Mastermind</h1><p class="subtitle">4 couleurs secrètes. 10 essais pour les trouver.</p></div>
-    <button id="new-game" type="button">Nouvelle partie</button>
+    <div class="header-actions">
+      <button id="open-rules" class="rules-trigger" type="button" aria-haspopup="dialog" aria-controls="rules-dialog">Règles du jeu</button>
+      <button id="new-game" type="button">Nouvelle partie</button>
+    </div>
   </header>
   <section class="card" id="install-card" aria-label="Installation et partage">
     <details id="install-guide">
@@ -142,7 +155,7 @@
     <p id="empty" class="hint">Chaque proposition validée remplit une ligne. Les lignes vides indiquent les essais restants.</p>
     <ol id="history" aria-label="Historique des essais"></ol>
   </section>
-  <details class="card">
+  <details class="card" id="rules-annex">
     <summary>Annexe — Règles communes</summary>
     <p>Référence : <strong>code-couleurs-1.0</strong>. Cette variante pédagogique s’inspire du <a href="https://instructions.hasbro.com/fr-fr/instruction/mastermind-board-game-for-families-and-kids-the-classic-code-cracking-game-family-gifts-family-games" target="_blank" rel="noopener noreferrer">Mastermind</a>. Pour le projet, les règles ci-dessous font foi ; elles ne reprennent pas toutes les variantes commerciales.</p>
     <ol>
@@ -160,6 +173,45 @@
   </details>
   <footer>Code couleurs · Version 1.0 · Fonctionne sans connexion</footer>
 </main>
+<dialog id="rules-dialog" class="rules-dialog" aria-labelledby="rules-dialog-title">
+  <div class="rules-dialog-top">
+    <h2 id="rules-dialog-title">Règles du jeu</h2>
+    <form method="dialog"><button type="submit" autofocus>Fermer</button></form>
+  </div>
+  <div id="rules-content" class="rules-content"></div>
+</dialog>
+<script id="rules-interface">
+(() => {
+  const opener = document.querySelector('#open-rules');
+  const dialog = document.querySelector('#rules-dialog');
+  const content = document.querySelector('#rules-content');
+  const annex = document.querySelector('#rules-annex');
+  content.append(...Array.from(annex.children).filter(element => element.tagName !== 'SUMMARY').map(element => element.cloneNode(true)));
+  opener.addEventListener('click', () => {
+    dialog.showModal();
+    content.scrollTop = 0;
+    document.documentElement.classList.add('rules-open');
+  });
+  dialog.addEventListener('close', () => {
+    document.documentElement.classList.remove('rules-open');
+    opener.focus();
+  });
+  dialog.addEventListener('keydown', event => {
+    if (event.key !== 'Tab') return;
+    const controls = Array.from(dialog.querySelectorAll('button:not([disabled]), a[href], [tabindex="0"]'));
+    const first = controls[0], last = controls[controls.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault(); last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault(); first.focus();
+    }
+  });
+  dialog.addEventListener('click', event => {
+    const rect = dialog.getBoundingClientRect();
+    if (event.target === dialog && (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom)) dialog.close();
+  });
+})();
+</script>
 <script id="engine">
 'use strict';
 const PALETTE = Object.freeze(['rouge', 'bleu', 'vert', 'jaune', 'orange', 'violet']);

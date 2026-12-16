@@ -341,3 +341,11 @@ Publication explicitement autorisée par l’utilisateur après la revue automat
 - Publication autorisée ; contrôle du site public à suivre.
 
 - Publication et vérification publiques effectuées : commit fc25e8fbd3b712dd68c973739b41adf3659cec3b, déploiement réussi. Huit contrôles headless publics réussis ; indices dans le compteur, ancienne phrase absente, remise à zéro et affichage mobile conformes. Preuve : api/indices-public-2026-12-16.json.
+
+
+## 16 décembre 2026 — Publication de la fenêtre Règles du jeu
+
+- Demande précisée : publier uniquement l’ajout des règles demandé à 11h22.
+- Modification : lien de l’en-tête, dialogue natif reprenant l’annexe, fermeture et navigation clavier accessibles, défilement mobile ; cache v11.
+- La publication part de la branche publique et ajoute seulement les règles. Le nouveau style de couleurs reste une modification locale distincte.
+- Vérification : premier test local 8/9, boucle Tab corrigée, puis 9/9 ; vérification publique à suivre.

@@ -476,3 +476,21 @@ Publication autorisée et déploiement GitHub Pages réussi : commit 85ffd624fff
 | Contraste des six couleurs | Souris de préparation, écran et styles calculés | Remplir la position 1 pour chaque couleur ; mesurer le nom sur son fond non actif | Minimum 4,5:1 | 8,65:1 pour les six couleurs | réussi |
 
 Bilan public : 8/8 contrôles du compteur réussis et un contrôle de contraste réussi (six mesures). Preuves : [compteur-public-2026-12-16.json](api/compteur-public-2026-12-16.json) et [contraste-public-2026-12-16.json](api/contraste-public-2026-12-16.json). Les mêmes scénarios ont été rejoués sur le site public ; ils ne sont pas de nouveaux scénarios indépendants. Formats mobiles émulés ; aucun appareil physique ni installation système testé.
+
+
+## Indices dans le compteur — 16 décembre 2026
+
+Demande : placer les nombres bien placées et mal placées dans le compteur, supprimer « Vous pouvez modifier votre proposition » et publier. Version locale SHA-256 a582ba874e4e82c8f0c16de964b13375860f4472699f1dea98ddd27dbc427733. Cache PWA v9. Les indices de la dernière proposition restent dans l’encadré après la fin ; une nouvelle partie les efface. Les messages d’erreur et de fin restent affichés sous le bouton.
+
+| Contrôle | Conditions | Méthode | Attendu | Observé | Statut |
+|---|---|---|---|---|---|
+| Début de partie | Playwright headless, souris et lecture du rendu/DOM | Lire le compteur avant toute proposition. | Aucun indice affiché avant la première proposition. | Conforme | réussi |
+| Indices dans le compteur | Playwright headless, souris et lecture du rendu/DOM | Saisir quatre couleurs, valider puis comparer aux indices de la ligne d’historique. | Les deux indices sont visibles dans l’encadré et conformes à l’historique. | Conforme | réussi |
+| Ancienne phrase retirée | Playwright headless, souris et lecture du rendu/DOM | Lire le texte visible et le statut après validation. | Aucune phrase Vous pouvez modifier votre proposition ; aucun indice dupliqué sous le bouton. | Conforme | réussi |
+| Refus d’une proposition vide | Playwright headless, souris et lecture du rendu/DOM | Cliquer Nouvelle partie puis valider les quatre positions vides. | Le refus vide ne crée ni résultat ni essai. | Conforme | réussi |
+| Mise à jour du résultat | Playwright headless, souris et lecture du rendu/DOM | Valider de nouveau une proposition après une nouvelle partie. | Les indices du compteur correspondent à la dernière ligne. | Conforme | réussi |
+| Disposition à 375 px | Playwright headless, souris et lecture du rendu/DOM | Régler la largeur, vérifier l’absence de débordement et prendre une capture. | Compteur et indices lisibles sans débordement horizontal. | Conforme | réussi |
+| Disposition à 320 px | Playwright headless, souris et lecture du rendu/DOM | Régler la largeur, vérifier l’absence de débordement et prendre une capture. | Compteur et indices lisibles sans débordement horizontal. | Conforme | réussi |
+| Nouvelle partie efface les indices | Playwright headless, souris et lecture du rendu/DOM | Cliquer Nouvelle partie après un essai. | Indices masqués et compteur remis à zéro. | Conforme | réussi |
+
+Résultat local : 8/8 réussis. Preuve : [indices-local-2026-12-16.json](api/indices-local-2026-12-16.json). Capture 375 px examinée ; petits écrans émulés, aucun appareil physique. Publication autorisée, vérification publique à suivre.

@@ -1,0 +1,76 @@
+{
+  "date": "2026-12-16T10:04:07.635Z",
+  "url": "http://127.0.0.1:8765/",
+  "headless": true,
+  "browser": "159.0.4402.55",
+  "tests": [
+    {
+      "name": "Début de partie",
+      "conditions": "Playwright headless, souris et lecture du rendu/DOM",
+      "method": "Lire le compteur avant toute proposition.",
+      "expected": "Aucun indice affiché avant la première proposition.",
+      "observed": "Conforme",
+      "status": "réussi"
+    },
+    {
+      "name": "Indices dans le compteur",
+      "conditions": "Playwright headless, souris et lecture du rendu/DOM",
+      "method": "Saisir quatre couleurs, valider puis comparer aux indices de la ligne d’historique.",
+      "expected": "Les deux indices sont visibles dans l’encadré et conformes à l’historique.",
+      "observed": "Conforme",
+      "status": "réussi"
+    },
+    {
+      "name": "Ancienne phrase retirée",
+      "conditions": "Playwright headless, souris et lecture du rendu/DOM",
+      "method": "Lire le texte visible et le statut après validation.",
+      "expected": "Aucune phrase Vous pouvez modifier votre proposition ; aucun indice dupliqué sous le bouton.",
+      "observed": "Conforme",
+      "status": "réussi"
+    },
+    {
+      "name": "Refus d’une proposition vide",
+      "conditions": "Playwright headless, souris et lecture du rendu/DOM",
+      "method": "Cliquer Nouvelle partie puis valider les quatre positions vides.",
+      "expected": "Le refus vide ne crée ni résultat ni essai.",
+      "observed": "Conforme",
+      "status": "réussi"
+    },
+    {
+      "name": "Mise à jour du résultat",
+      "conditions": "Playwright headless, souris et lecture du rendu/DOM",
+      "method": "Valider de nouveau une proposition après une nouvelle partie.",
+      "expected": "Les indices du compteur correspondent à la dernière ligne.",
+      "observed": "Conforme",
+      "status": "réussi"
+    },
+    {
+      "name": "Disposition à 375 px",
+      "conditions": "Playwright headless, souris et lecture du rendu/DOM",
+      "method": "Régler la largeur, vérifier l’absence de débordement et prendre une capture.",
+      "expected": "Compteur et indices lisibles sans débordement horizontal.",
+      "observed": "Conforme",
+      "status": "réussi"
+    },
+    {
+      "name": "Disposition à 320 px",
+      "conditions": "Playwright headless, souris et lecture du rendu/DOM",
+      "method": "Régler la largeur, vérifier l’absence de débordement et prendre une capture.",
+      "expected": "Compteur et indices lisibles sans débordement horizontal.",
+      "observed": "Conforme",
+      "status": "réussi"
+    },
+    {
+      "name": "Nouvelle partie efface les indices",
+      "conditions": "Playwright headless, souris et lecture du rendu/DOM",
+      "method": "Cliquer Nouvelle partie après un essai.",
+      "expected": "Indices masqués et compteur remis à zéro.",
+      "observed": "Conforme",
+      "status": "réussi"
+    }
+  ],
+  "sha256": "a582ba874e4e82c8f0c16de964b13375860f4472699f1dea98ddd27dbc427733",
+  "total": 8,
+  "passed": 8,
+  "failed": 0
+}

@@ -34,6 +34,7 @@
     .attempt-summary { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px 24px; padding: 18px; margin: 20px 0; border: 2px solid #c4b5fd; border-radius: 14px; background: #101827; text-align: center; }
     #counter { color: #edf1fa; font-size: clamp(1.1rem, 4vw, 1.5rem); font-weight: 800; }
     #remaining { color: #c4b5fd; font-size: 1rem; font-weight: 650; }
+    #last-feedback { flex-basis: 100%; margin: 0; padding-top: 12px; border-top: 1px solid #39445c; color: #edf1fa; font-size: 1.05rem; font-weight: 650; }
     .secret { display: flex; justify-content: center; gap: 12px; margin: 24px 0; }
     .hidden { width: 48px; height: 48px; display: grid; place-items: center; border: 1px dashed #66718a; border-radius: 50%; color: #aab5cc; font-size: 1.4rem; }
     .choices { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 24px 0; }
@@ -53,6 +54,7 @@
     .peg[data-color="violet"] { background: #9556d8; }
     .primary { background: #c4b5fd; color: #201637; border-color: transparent; width: 100%; }
     #status { min-height: 3em; margin: 16px 0 0; font-weight: 550; }
+    #status:empty { display: none; }
     #status.error { color: #ffb0b8; }
     #status.success { color: #97e6b5; }
     .hint { font-size: .85rem; }
@@ -125,6 +127,7 @@
     <div class="attempt-summary" role="status" aria-live="polite" aria-atomic="true" aria-label="Nombre de tentatives">
       <span id="counter"></span>
       <span id="remaining"></span>
+      <p id="last-feedback" hidden></p>
     </div>
     <form id="guess-form" novalidate>
       <div id="choices" class="choices" role="group" aria-label="Positions de la proposition"></div>
@@ -320,6 +323,11 @@ function createGame(random = Math.random) {
     $('#counter').textContent = `${state.attempts} / 10 essais utilisés`;
     const remaining = CONFIG.maxAttempts - state.attempts;
     $('#remaining').textContent = `${remaining} tentative${remaining > 1 ? 's' : ''} ${state.status === 'won' ? 'non utilisée' : 'restante'}${remaining > 1 ? 's' : ''}`;
+    const feedback = $('#last-feedback');
+    feedback.hidden = !state.lastResult;
+    feedback.textContent = state.lastResult
+      ? `Dernière proposition : ${state.lastResult.wellPlaced} bien placée${state.lastResult.wellPlaced > 1 ? 's' : ''}, ${state.lastResult.misplaced} mal placée${state.lastResult.misplaced > 1 ? 's' : ''}.`
+      : '';
     $('#history').replaceChildren();
     for (let index = 0; index < CONFIG.maxAttempts; index++) {
       const entry = state.history[index];
@@ -356,7 +364,7 @@ function createGame(random = Math.random) {
     else if (state.status === 'not-started') $('#status').textContent = 'Aucune partie démarrée. Cliquez sur « Nouvelle partie » pour commencer.';
     else if (state.status === 'won') $('#status').textContent = `Bravo ! Code trouvé en ${state.attempts} essai${state.attempts > 1 ? 's' : ''}.`;
     else if (state.status === 'lost') $('#status').textContent = 'Partie perdue : les dix essais sont utilisés. Le code secret est révélé ci-dessus.';
-    else if (state.lastResult) $('#status').textContent = `${state.lastResult.wellPlaced} bien placée(s), ${state.lastResult.misplaced} mal placée(s). Il reste ${10 - state.attempts} essai(s). Vous pouvez modifier votre proposition.`;
+    else if (state.lastResult) $('#status').textContent = '';
     else $('#status').textContent = 'À vous de jouer : composez votre première proposition.';
   }
   function startGame(options) {

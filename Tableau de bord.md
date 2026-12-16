@@ -331,3 +331,11 @@ Publication explicitement autorisée par l’utilisateur après la revue automat
 - Publication demandée et effectuée : commit 85ffd624fff553eb9df11d7e6696cdbd8e060ded, déploiement Pages réussi.
 - Vérification headless publique : emplacement du compteur à 1440/375/320 px, refus, validation, dix essais et réinitialisation, 8/8 réussis. Six mesures de contraste à 8,65:1, conformes. Version publique identique à la version locale corrigée.
 - Preuves ajoutées dans api/compteur-public-2026-12-16.json et api/contraste-public-2026-12-16.json ; détails dans Tests réalisés.md.
+
+
+## 16 décembre 2026 — Placer les indices dans le compteur
+
+- Demande : intégrer bien placées et mal placées au compteur, retirer la phrase Vous pouvez modifier votre proposition puis publier.
+- Fichiers : jalon-1.html ajoute les indices de la dernière proposition à l’encadré du compteur, supprime l’ancien message et son espace vide, conserve les annonces d’erreur/victoire/défaite. pwa/sw.js passe à v9 ; test headless et preuve ajoutés.
+- Vérification locale : 8/8 contrôles headless réussis, dont mise à jour, remise à zéro et formats 320/375 px.
+- Publication autorisée ; contrôle du site public à suivre.

@@ -1,0 +1,92 @@
+{
+  "date": "2026-12-16T10:50:39.277Z",
+  "url": "https://raphromage.github.io/Mastermind/",
+  "browser": "159.0.4402.55",
+  "headless": true,
+  "tests": [
+    {
+      "name": "Couleur persistante : Rouge",
+      "conditions": "Playwright headless, souris/clavier selon méthode, écran et styles calculés",
+      "method": "Comparer la touche au pion ; choisir la couleur ; sélectionner, survoler, focaliser puis désélectionner la position. Mesurer le contraste du nom.",
+      "expected": "Même fond nommé dans la touche, le pion et la position, y compris active ; texte au moins 4,5:1.",
+      "observed": "Rouge : fond exact conservé ; contraste 4.57:1.",
+      "status": "réussi"
+    },
+    {
+      "name": "Couleur persistante : Bleu",
+      "conditions": "Playwright headless, souris/clavier selon méthode, écran et styles calculés",
+      "method": "Comparer la touche au pion ; choisir la couleur ; sélectionner, survoler, focaliser puis désélectionner la position. Mesurer le contraste du nom.",
+      "expected": "Même fond nommé dans la touche, le pion et la position, y compris active ; texte au moins 4,5:1.",
+      "observed": "Bleu : fond exact conservé ; contraste 4.57:1.",
+      "status": "réussi"
+    },
+    {
+      "name": "Couleur persistante : Vert",
+      "conditions": "Playwright headless, souris/clavier selon méthode, écran et styles calculés",
+      "method": "Comparer la touche au pion ; choisir la couleur ; sélectionner, survoler, focaliser puis désélectionner la position. Mesurer le contraste du nom.",
+      "expected": "Même fond nommé dans la touche, le pion et la position, y compris active ; texte au moins 4,5:1.",
+      "observed": "Vert : fond exact conservé ; contraste 4.62:1.",
+      "status": "réussi"
+    },
+    {
+      "name": "Couleur persistante : Jaune",
+      "conditions": "Playwright headless, souris/clavier selon méthode, écran et styles calculés",
+      "method": "Comparer la touche au pion ; choisir la couleur ; sélectionner, survoler, focaliser puis désélectionner la position. Mesurer le contraste du nom.",
+      "expected": "Même fond nommé dans la touche, le pion et la position, y compris active ; texte au moins 4,5:1.",
+      "observed": "Jaune : fond exact conservé ; contraste 10.63:1.",
+      "status": "réussi"
+    },
+    {
+      "name": "Couleur persistante : Orange",
+      "conditions": "Playwright headless, souris/clavier selon méthode, écran et styles calculés",
+      "method": "Comparer la touche au pion ; choisir la couleur ; sélectionner, survoler, focaliser puis désélectionner la position. Mesurer le contraste du nom.",
+      "expected": "Même fond nommé dans la touche, le pion et la position, y compris active ; texte au moins 4,5:1.",
+      "observed": "Orange : fond exact conservé ; contraste 6.52:1.",
+      "status": "réussi"
+    },
+    {
+      "name": "Couleur persistante : Violet",
+      "conditions": "Playwright headless, souris/clavier selon méthode, écran et styles calculés",
+      "method": "Comparer la touche au pion ; choisir la couleur ; sélectionner, survoler, focaliser puis désélectionner la position. Mesurer le contraste du nom.",
+      "expected": "Même fond nommé dans la touche, le pion et la position, y compris active ; texte au moins 4,5:1.",
+      "observed": "Violet : fond exact conservé ; contraste 4.56:1.",
+      "status": "réussi"
+    },
+    {
+      "name": "Choix au clavier et conservation après validation",
+      "conditions": "Playwright headless, souris/clavier selon méthode, écran et styles calculés",
+      "method": "Nouvelle partie, Tab jusqu’à rouge, Espace quatre fois puis Valider.",
+      "expected": "Quatre positions rouges ; la couleur reste après la proposition.",
+      "observed": "Conforme",
+      "status": "réussi"
+    },
+    {
+      "name": "Couleurs sur petit écran 375 px",
+      "conditions": "Playwright headless, souris/clavier selon méthode, écran et styles calculés",
+      "method": "Régler la largeur puis saisir quatre couleurs différentes et capturer le rendu.",
+      "expected": "Fonds exacts conservés, absence de débordement horizontal.",
+      "observed": "Conforme",
+      "status": "réussi"
+    },
+    {
+      "name": "Couleurs sur petit écran 320 px",
+      "conditions": "Playwright headless, souris/clavier selon méthode, écran et styles calculés",
+      "method": "Régler la largeur puis saisir quatre couleurs différentes et capturer le rendu.",
+      "expected": "Fonds exacts conservés, absence de débordement horizontal.",
+      "observed": "Conforme",
+      "status": "réussi"
+    },
+    {
+      "name": "Fin de partie et remise à zéro",
+      "conditions": "Playwright headless, souris/clavier selon méthode, écran et styles calculés",
+      "method": "Valider dix propositions rouges reconnues fausses, vérifier les couleurs des commandes désactivées puis recommencer.",
+      "expected": "Les couleurs restent visibles à la fin ; nouvelle partie vide les positions.",
+      "observed": "Conforme",
+      "status": "réussi"
+    }
+  ],
+  "sha256": "e1d4e98e0ed780e2d42109b33566ef7973475668dadda118ee9c67eb22532061",
+  "total": 10,
+  "passed": 10,
+  "failed": 0
+}

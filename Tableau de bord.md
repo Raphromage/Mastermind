@@ -367,3 +367,5 @@ Publication explicitement autorisée par l’utilisateur après la revue automat
 - Demande : retrouver les couleurs correspondant aux touches et positions, conservées après choix et sélection.
 - Restauration ciblée : fonds communs aux touches, positions et pions ; contour de sélection indépendant ; textes contrastés ; couleurs maintenues après validation et fin. Cache PWA v13.
 - Les autres éléments de l’interface publique sont conservés. Publication suivie du contrôle headless des six couleurs et de leurs états.
+
+- Publication explicitement autorisée et effectuée : commit d8da5f684bed5a2d8723b4787f5692dd45d20e62, Pages déployé. Contrôle public headless 10/10 réussi, six fonds exacts et persistants, contrastes des noms au moins 4,56:1, conservation après validation et fin, clavier et mobile émulé. Preuve : api/couleurs-retablies-public-2026-12-16.json.

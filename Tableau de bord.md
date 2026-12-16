@@ -358,3 +358,5 @@ Publication explicitement autorisée par l’utilisateur après la revue automat
 - Demande : retirer le bloc des règles communes en bas de page puis publier.
 - Modification : transfert de son contenu intégral dans la fenêtre de l’en-tête, suppression du bloc inférieur et du code de copie ; cache PWA v12. Publication limitée à cette demande à partir de la version publique.
 - Vérification : transfert du contenu vérifié, styles et moteur publics identiques ; contrôle de fenêtre local 9/9, vérification publique à suivre.
+
+- Publication vérifiée : commit f2f37d89fec72847a2f1b8e4a582ca2f91c17a1d, Pages déployé, 9/9 contrôles headless publics réussis. Annexe inférieure absente ; règles conservées dans la fenêtre, partie préservée, souris/clavier et mobile émulé conformes. Preuve : api/regles-sans-annexe-public-2026-12-16.json.

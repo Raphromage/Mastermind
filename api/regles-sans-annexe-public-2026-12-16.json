@@ -1,0 +1,84 @@
+{
+  "date": "2026-12-16T10:43:12.390Z",
+  "url": "https://raphromage.github.io/Mastermind/",
+  "headless": true,
+  "browser": "159.0.4402.55",
+  "tests": [
+    {
+      "name": "Accès dans l’en-tête",
+      "conditions": "Écran (DOM)",
+      "method": "Vérifier le libellé, son emplacement et l’état initial.",
+      "expected": "Règles du jeu dans le header ; fenêtre initialement fermée.",
+      "observed": "Conforme",
+      "status": "réussi"
+    },
+    {
+      "name": "Ouverture à la souris et contenu",
+      "conditions": "Souris et écran",
+      "method": "Cliquer Règles du jeu ; vérifier les sept règles et les deux exemples conservés, sans annexe au bas de page.",
+      "expected": "Fenêtre modale nommée avec les sept règles et les deux exemples exacts.",
+      "observed": "Conforme",
+      "status": "réussi"
+    },
+    {
+      "name": "Focus clavier contenu dans la fenêtre",
+      "conditions": "Clavier Tab et Maj+Tab",
+      "method": "Parcourir six fois Tab puis Maj+Tab ; examiner le focus.",
+      "expected": "Le focus reste dans la fenêtre modale.",
+      "observed": "Conforme",
+      "status": "réussi"
+    },
+    {
+      "name": "Fermeture par Échap",
+      "conditions": "Clavier",
+      "method": "Appuyer sur Échap.",
+      "expected": "Fenêtre fermée et focus rendu au lien de l’en-tête.",
+      "observed": "Conforme",
+      "status": "réussi"
+    },
+    {
+      "name": "Ouverture par Entrée et fermeture par bouton",
+      "conditions": "Clavier et souris",
+      "method": "Avec le lien focalisé, appuyer sur Entrée puis cliquer Fermer.",
+      "expected": "Ouverture au clavier, fermeture et retour du focus.",
+      "observed": "Conforme",
+      "status": "réussi"
+    },
+    {
+      "name": "Ouverture par Espace et clic extérieur",
+      "conditions": "Clavier et souris",
+      "method": "Appuyer sur Espace puis cliquer sur le fond hors fenêtre.",
+      "expected": "Fenêtre ouverte puis refermée sans action sur la partie.",
+      "observed": "Conforme",
+      "status": "réussi"
+    },
+    {
+      "name": "Partie et sélection préservées",
+      "conditions": "Souris et écran",
+      "method": "Choisir rouge puis bleu ; ouvrir et fermer les règles ; comparer compteur, saisie et historique.",
+      "expected": "Aucune remise à zéro ni consommation d’essai.",
+      "observed": "Conforme",
+      "status": "réussi"
+    },
+    {
+      "name": "Fenêtre lisible à 375 px",
+      "conditions": "Souris et écran émulé",
+      "method": "Régler 375 × 650 px ; ouvrir, défiler jusqu’au dernier exemple puis fermer.",
+      "expected": "Fenêtre dans l’écran, contenu défilable et bouton Fermer accessible.",
+      "observed": "Conforme",
+      "status": "réussi"
+    },
+    {
+      "name": "Fenêtre lisible à 320 px",
+      "conditions": "Souris et écran émulé",
+      "method": "Régler 320 × 650 px ; ouvrir, défiler jusqu’au dernier exemple puis fermer.",
+      "expected": "Fenêtre dans l’écran, contenu défilable et bouton Fermer accessible.",
+      "observed": "Conforme",
+      "status": "réussi"
+    }
+  ],
+  "sha256": "c6ba5bcbeb77c82946a7bbcb21fdc477df4774da41273947a7b95f57f8c15902",
+  "total": 9,
+  "passed": 9,
+  "failed": 0
+}

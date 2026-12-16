@@ -543,3 +543,22 @@ Bilan : 9/9 contrôles publics réussis. Les scénarios locaux sont rejoués sur
 ## Retrait de l’annexe inférieure — 16 décembre 2026
 
 Demande : retirer l’annexe des règles communes située en bas du jeu puis publier. Le contenu HTML complet des sept règles et des deux exemples est transféré directement dans la fenêtre accessible depuis l’en-tête. Le bloc inférieur et son script de copie sont supprimés. Le transfert conserve le texte intégral des règles. Styles publics et moteur inchangés. Cache PWA v12. Contrôle local de la fenêtre : 9/9 réussi sur la version locale, avec absence de l’annexe et conservation du contenu ; contrôle public après déploiement ci-dessous.
+
+
+### Vérification publique après retrait de l’annexe — 16 décembre 2026
+
+Publication autorisée : commit f2f37d89fec72847a2f1b8e4a582ca2f91c17a1d. Déploiement GitHub Pages réussi, exécution 49777665490. Playwright headless, Edge 159.0.4402.55, URL https://raphromage.github.io/Mastermind/. SHA-256 du fichier servi : c6ba5bcbeb77c82946a7bbcb21fdc477df4774da41273947a7b95f57f8c15902.
+
+| Contrôle | Conditions | Méthode | Attendu | Observé | Statut |
+|---|---|---|---|---|---|
+| Accès dans l’en-tête | Écran (DOM) | Vérifier le libellé, son emplacement et l’état initial. | Règles du jeu dans le header ; fenêtre initialement fermée. | Conforme | réussi |
+| Ouverture à la souris et contenu | Souris et écran | Cliquer Règles du jeu ; vérifier les sept règles et les deux exemples conservés, sans annexe au bas de page. | Fenêtre modale nommée avec les sept règles et les deux exemples exacts. | Conforme | réussi |
+| Focus clavier contenu dans la fenêtre | Clavier Tab et Maj+Tab | Parcourir six fois Tab puis Maj+Tab ; examiner le focus. | Le focus reste dans la fenêtre modale. | Conforme | réussi |
+| Fermeture par Échap | Clavier | Appuyer sur Échap. | Fenêtre fermée et focus rendu au lien de l’en-tête. | Conforme | réussi |
+| Ouverture par Entrée et fermeture par bouton | Clavier et souris | Avec le lien focalisé, appuyer sur Entrée puis cliquer Fermer. | Ouverture au clavier, fermeture et retour du focus. | Conforme | réussi |
+| Ouverture par Espace et clic extérieur | Clavier et souris | Appuyer sur Espace puis cliquer sur le fond hors fenêtre. | Fenêtre ouverte puis refermée sans action sur la partie. | Conforme | réussi |
+| Partie et sélection préservées | Souris et écran | Choisir rouge puis bleu ; ouvrir et fermer les règles ; comparer compteur, saisie et historique. | Aucune remise à zéro ni consommation d’essai. | Conforme | réussi |
+| Fenêtre lisible à 375 px | Souris et écran émulé | Régler 375 × 650 px ; ouvrir, défiler jusqu’au dernier exemple puis fermer. | Fenêtre dans l’écran, contenu défilable et bouton Fermer accessible. | Conforme | réussi |
+| Fenêtre lisible à 320 px | Souris et écran émulé | Régler 320 × 650 px ; ouvrir, défiler jusqu’au dernier exemple puis fermer. | Fenêtre dans l’écran, contenu défilable et bouton Fermer accessible. | Conforme | réussi |
+
+9/9 contrôles publics réussis, dont absence du bloc rules-annex et du libellé de l’annexe en bas du jeu, sept règles et deux exemples préservés dans la fenêtre. Les scénarios locaux sont rejoués sur le site public ; ce ne sont pas neuf scénarios supplémentaires. Preuve : [regles-sans-annexe-public-2026-12-16.json](api/regles-sans-annexe-public-2026-12-16.json). Formats 320/375 px émulés ; aucun appareil physique ni lecteur d’écran testé.

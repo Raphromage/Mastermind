@@ -339,3 +339,5 @@ Publication explicitement autorisée par l’utilisateur après la revue automat
 - Fichiers : jalon-1.html ajoute les indices de la dernière proposition à l’encadré du compteur, supprime l’ancien message et son espace vide, conserve les annonces d’erreur/victoire/défaite. pwa/sw.js passe à v9 ; test headless et preuve ajoutés.
 - Vérification locale : 8/8 contrôles headless réussis, dont mise à jour, remise à zéro et formats 320/375 px.
 - Publication autorisée ; contrôle du site public à suivre.
+
+- Publication et vérification publiques effectuées : commit fc25e8fbd3b712dd68c973739b41adf3659cec3b, déploiement réussi. Huit contrôles headless publics réussis ; indices dans le compteur, ancienne phrase absente, remise à zéro et affichage mobile conformes. Preuve : api/indices-public-2026-12-16.json.

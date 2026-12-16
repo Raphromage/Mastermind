@@ -494,3 +494,21 @@ Demande : placer les nombres bien placées et mal placées dans le compteur, sup
 | Nouvelle partie efface les indices | Playwright headless, souris et lecture du rendu/DOM | Cliquer Nouvelle partie après un essai. | Indices masqués et compteur remis à zéro. | Conforme | réussi |
 
 Résultat local : 8/8 réussis. Preuve : [indices-local-2026-12-16.json](api/indices-local-2026-12-16.json). Capture 375 px examinée ; petits écrans émulés, aucun appareil physique. Publication autorisée, vérification publique à suivre.
+
+
+### Vérification publique des indices dans le compteur — 16 décembre 2026
+
+Commit publié : fc25e8fbd3b712dd68c973739b41adf3659cec3b. Déploiement Pages réussi, exécution 49770840581. Fichier servi identique à la version locale testée (SHA-256 a582ba874e4e82c8f0c16de964b13375860f4472699f1dea98ddd27dbc427733). Playwright headless, Edge 159.0.4402.55, site public https://raphromage.github.io/Mastermind/.
+
+| Contrôle | Conditions | Méthode | Attendu | Observé | Statut |
+|---|---|---|---|---|---|
+| Début de partie | Playwright headless, souris et lecture du rendu/DOM | Lire le compteur avant toute proposition. | Aucun indice affiché avant la première proposition. | Conforme | réussi |
+| Indices dans le compteur | Playwright headless, souris et lecture du rendu/DOM | Saisir quatre couleurs, valider puis comparer aux indices de la ligne d’historique. | Les deux indices sont visibles dans l’encadré et conformes à l’historique. | Conforme | réussi |
+| Ancienne phrase retirée | Playwright headless, souris et lecture du rendu/DOM | Lire le texte visible et le statut après validation. | Aucune phrase Vous pouvez modifier votre proposition ; aucun indice dupliqué sous le bouton. | Conforme | réussi |
+| Refus d’une proposition vide | Playwright headless, souris et lecture du rendu/DOM | Cliquer Nouvelle partie puis valider les quatre positions vides. | Le refus vide ne crée ni résultat ni essai. | Conforme | réussi |
+| Mise à jour du résultat | Playwright headless, souris et lecture du rendu/DOM | Valider de nouveau une proposition après une nouvelle partie. | Les indices du compteur correspondent à la dernière ligne. | Conforme | réussi |
+| Disposition à 375 px | Playwright headless, souris et lecture du rendu/DOM | Régler la largeur, vérifier l’absence de débordement et prendre une capture. | Compteur et indices lisibles sans débordement horizontal. | Conforme | réussi |
+| Disposition à 320 px | Playwright headless, souris et lecture du rendu/DOM | Régler la largeur, vérifier l’absence de débordement et prendre une capture. | Compteur et indices lisibles sans débordement horizontal. | Conforme | réussi |
+| Nouvelle partie efface les indices | Playwright headless, souris et lecture du rendu/DOM | Cliquer Nouvelle partie après un essai. | Indices masqués et compteur remis à zéro. | Conforme | réussi |
+
+Bilan public : 8/8 réussis, zéro échec. Les scénarios locaux sont rejoués sur le site public ; ils ne constituent pas huit nouveaux scénarios indépendants. Preuve : [indices-public-2026-12-16.json](api/indices-public-2026-12-16.json). Formats 320/375 px émulés, aucun appareil physique.

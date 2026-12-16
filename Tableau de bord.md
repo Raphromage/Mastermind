@@ -309,3 +309,18 @@ Publication explicitement autorisée par l’utilisateur après la revue automat
 - Fichiers : jalon-1.html affiche quatre boutons de position, six boutons de couleur, le nom des couleurs et une indication de position active. Le choix avance automatiquement et une position peut être sélectionnée pour correction. La validation reste explicite. Les boutons sont désactivés avant démarrage et après la fin. Palette sur trois colonnes sur petit écran. api/tests-api.html et api/test-history.cjs adaptés ; api/test-palette.cjs et sa preuve ajoutés. README et journal des tests mis à jour ; pwa/sw.js passe au cache v6.
 - Vérification : nouvelle saisie 10/10 en DOM simulé, historique conforme, API moteur 50/50 et PWA 10/10. Navigateur réel, petit écran et activation native au clavier non vérifiés, outil indisponible.
 - État : publié avec autorisation le 9 décembre 2026 et déployé sur GitHub Pages. Fichiers publics identiques à la version testée ; palette 10/10 et historique réussis en simulation sur les fichiers servis. Apparence et clavier réels restent à vérifier. Preuve : api/palette-publication.json.
+
+## 16 décembre 2026 — Corriger le contraste des couleurs
+
+- Demande : appliquer les corrections du test Playwright relatives à la lisibilité et aux couleurs.
+- Changements : jalon-1.html limite les styles de couleur aux pions et conserve un fond sombre sous les libellés ; le survol ne modifie plus la luminosité des commandes de couleur. pwa/sw.js passe à v7. Les scripts headless acceptent une URL locale et un dossier de résultats distinct, sans écraser les preuves historiques.
+- Vérification : 49 parcours fonctionnels headless réussis et contrôle de contraste réussi sur les six couleurs (8,65:1). Conditions, méthodes et résultats consignés dans Tests réalisés.md ; nouvelle preuve JSON ajoutée.
+- État : correction locale, sans publication GitHub ; rapport Word historique conservé.
+
+
+## 16 décembre 2026 — Compteur de tentatives visible
+
+- Demande : placer clairement le nombre de tentatives entre le texte d’aide et la saisie du code.
+- Modifications : jalon-1.html déplace le compteur dans un encadré contrasté après le texte et avant les positions, agrandit les chiffres et ajoute le nombre de tentatives restantes (non utilisées après victoire). Annonce accessible ; cache PWA v8.
+- Vérification : huit contrôles Playwright headless réussis : emplacement à 1440/375/320 px, état initial, refus, validation au clavier, dixième essai et blocage, nouvelle partie. Conditions et résultats consignés dans Tests réalisés.md.
+- État : modification locale ; publication non effectuée.

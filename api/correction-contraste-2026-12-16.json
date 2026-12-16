@@ -1,0 +1,1009 @@
+{
+  "startedAt": "2026-12-16T09:40:20.450Z",
+  "url": "http://127.0.0.1:8765/",
+  "headless": true,
+  "mode": "Interactions souris, clavier et lecture du DOM visible sur le site public ; aucun accès au secret avant sa révélation normale.",
+  "tests": [
+    {
+      "name": "Adresse publique et redirection",
+      "expected": "Le jeu se charge en HTTPS et affiche Mastermind.",
+      "type": "Automatisé Playwright headless",
+      "startedAt": "2026-12-16T09:40:21.102Z",
+      "observed": "http://127.0.0.1:8765/jalon-1.html",
+      "status": "réussi",
+      "endedAt": "2026-12-16T09:40:21.104Z",
+      "conditions": "Autre : navigation HTTPS ; écran (DOM)",
+      "method": "Ouvrir l’URL racine, attendre les boutons de la palette, lire la réponse HTTP, le titre et l’adresse finale."
+    },
+    {
+      "name": "État initial",
+      "expected": "0/10, quatre positions vides et bouton de validation actif.",
+      "type": "Automatisé Playwright headless",
+      "startedAt": "2026-12-16T09:40:21.105Z",
+      "observed": "Conforme",
+      "status": "réussi",
+      "endedAt": "2026-12-16T09:40:21.141Z",
+      "conditions": "Écran (DOM)",
+      "method": "Lire le compteur, les quatre positions et l’état du bouton Valider."
+    },
+    {
+      "name": "Dix lignes numérotées",
+      "expected": "Dix lignes de #1 à #10 et quarante emplacements vides.",
+      "type": "Automatisé Playwright headless",
+      "startedAt": "2026-12-16T09:40:21.142Z",
+      "observed": "Conforme",
+      "status": "réussi",
+      "endedAt": "2026-12-16T09:40:21.428Z",
+      "conditions": "Écran (DOM et capture)",
+      "method": "Compter les lignes, lire les numéros et compter les emplacements vides ; prendre une capture complète."
+    },
+    {
+      "name": "Palette et noms des couleurs",
+      "expected": "Six boutons dans l’ordre rouge, bleu, vert, jaune, orange, violet, sans liste déroulante.",
+      "type": "Automatisé Playwright headless",
+      "startedAt": "2026-12-16T09:40:21.429Z",
+      "observed": "Conforme",
+      "status": "réussi",
+      "endedAt": "2026-12-16T09:40:21.443Z",
+      "conditions": "Écran (DOM)",
+      "method": "Lire l’ordre des six boutons et compter les positions ainsi que les listes déroulantes."
+    },
+    {
+      "name": "Proposition entièrement vide à la souris",
+      "expected": "Refus explicite, compteur 0 et historique intact.",
+      "type": "Automatisé Playwright headless",
+      "startedAt": "2026-12-16T09:40:21.444Z",
+      "observed": "Conforme",
+      "status": "réussi",
+      "endedAt": "2026-12-16T09:40:21.509Z",
+      "conditions": "Souris ; écran (DOM)",
+      "method": "Cliquer sur Valider ; lire le message, le compteur et les lignes remplies."
+    },
+    {
+      "name": "Choisir Rouge à la souris",
+      "expected": "Le premier emplacement prend la bonne couleur et la position 2 devient active.",
+      "type": "Automatisé Playwright headless",
+      "startedAt": "2026-12-16T09:40:21.510Z",
+      "observed": "Conforme",
+      "status": "réussi",
+      "endedAt": "2026-12-16T09:40:21.593Z",
+      "conditions": "Souris ; écran (DOM)",
+      "method": "Cliquer sur Nouvelle partie puis sur Choisir Rouge ; lire les quatre valeurs et la position active."
+    },
+    {
+      "name": "Choisir Bleu à la souris",
+      "expected": "Le premier emplacement prend la bonne couleur et la position 2 devient active.",
+      "type": "Automatisé Playwright headless",
+      "startedAt": "2026-12-16T09:40:21.593Z",
+      "observed": "Conforme",
+      "status": "réussi",
+      "endedAt": "2026-12-16T09:40:21.689Z",
+      "conditions": "Souris ; écran (DOM)",
+      "method": "Cliquer sur Nouvelle partie puis sur Choisir Bleu ; lire les quatre valeurs et la position active."
+    },
+    {
+      "name": "Choisir Vert à la souris",
+      "expected": "Le premier emplacement prend la bonne couleur et la position 2 devient active.",
+      "type": "Automatisé Playwright headless",
+      "startedAt": "2026-12-16T09:40:21.690Z",
+      "observed": "Conforme",
+      "status": "réussi",
+      "endedAt": "2026-12-16T09:40:21.776Z",
+      "conditions": "Souris ; écran (DOM)",
+      "method": "Cliquer sur Nouvelle partie puis sur Choisir Vert ; lire les quatre valeurs et la position active."
+    },
+    {
+      "name": "Choisir Jaune à la souris",
+      "expected": "Le premier emplacement prend la bonne couleur et la position 2 devient active.",
+      "type": "Automatisé Playwright headless",
+      "startedAt": "2026-12-16T09:40:21.777Z",
+      "observed": "Conforme",
+      "status": "réussi",
+      "endedAt": "2026-12-16T09:40:21.872Z",
+      "conditions": "Souris ; écran (DOM)",
+      "method": "Cliquer sur Nouvelle partie puis sur Choisir Jaune ; lire les quatre valeurs et la position active."
+    },
+    {
+      "name": "Choisir Orange à la souris",
+      "expected": "Le premier emplacement prend la bonne couleur et la position 2 devient active.",
+      "type": "Automatisé Playwright headless",
+      "startedAt": "2026-12-16T09:40:21.873Z",
+      "observed": "Conforme",
+      "status": "réussi",
+      "endedAt": "2026-12-16T09:40:21.976Z",
+      "conditions": "Souris ; écran (DOM)",
+      "method": "Cliquer sur Nouvelle partie puis sur Choisir Orange ; lire les quatre valeurs et la position active."
+    },
+    {
+      "name": "Choisir Violet à la souris",
+      "expected": "Le premier emplacement prend la bonne couleur et la position 2 devient active.",
+      "type": "Automatisé Playwright headless",
+      "startedAt": "2026-12-16T09:40:21.977Z",
+      "observed": "Conforme",
+      "status": "réussi",
+      "endedAt": "2026-12-16T09:40:22.054Z",
+      "conditions": "Souris ; écran (DOM)",
+      "method": "Cliquer sur Nouvelle partie puis sur Choisir Violet ; lire les quatre valeurs et la position active."
+    },
+    {
+      "name": "Refuser une proposition de 1 couleur(s)",
+      "expected": "Aucun essai ni ligne rempli ; sélection conservée.",
+      "type": "Automatisé Playwright headless",
+      "startedAt": "2026-12-16T09:40:22.055Z",
+      "observed": "Conforme",
+      "status": "réussi",
+      "endedAt": "2026-12-16T09:40:22.175Z",
+      "conditions": "Souris ; écran (DOM)",
+      "method": "Cliquer sur rouge, mémoriser la saisie puis cliquer sur Valider ; comparer saisie, compteur et historique."
+    },
+    {
+      "name": "Refuser une proposition de 2 couleur(s)",
+      "expected": "Aucun essai ni ligne rempli ; sélection conservée.",
+      "type": "Automatisé Playwright headless",
+      "startedAt": "2026-12-16T09:40:22.176Z",
+      "observed": "Conforme",
+      "status": "réussi",
+      "endedAt": "2026-12-16T09:40:22.342Z",
+      "conditions": "Souris ; écran (DOM)",
+      "method": "Cliquer sur rouge puis bleu, mémoriser la saisie puis cliquer sur Valider ; comparer saisie, compteur et historique."
+    },
+    {
+      "name": "Refuser une proposition de 3 couleur(s)",
+      "expected": "Aucun essai ni ligne rempli ; sélection conservée.",
+      "type": "Automatisé Playwright headless",
+      "startedAt": "2026-12-16T09:40:22.342Z",
+      "observed": "Conforme",
+      "status": "réussi",
+      "endedAt": "2026-12-16T09:40:22.562Z",
+      "conditions": "Souris ; écran (DOM)",
+      "method": "Cliquer sur rouge, bleu puis vert, mémoriser la saisie puis cliquer sur Valider ; comparer saisie, compteur et historique."
+    },
+    {
+      "name": "Avance automatique et répétitions",
+      "expected": "Quatre clics sur rouge remplissent les quatre positions sans validation.",
+      "type": "Automatisé Playwright headless",
+      "startedAt": "2026-12-16T09:40:22.563Z",
+      "observed": "Conforme",
+      "status": "réussi",
+      "endedAt": "2026-12-16T09:40:22.756Z",
+      "conditions": "Souris ; écran (DOM)",
+      "method": "Cliquer quatre fois sur rouge, sans cliquer sur Valider ; lire les positions et le compteur."
+    },
+    {
+      "name": "Boucle après la quatrième position",
+      "expected": "Le cinquième choix remplace la première position uniquement.",
+      "type": "Automatisé Playwright headless",
+      "startedAt": "2026-12-16T09:40:22.756Z",
+      "observed": "Conforme",
+      "status": "réussi",
+      "endedAt": "2026-12-16T09:40:22.799Z",
+      "conditions": "Souris ; écran (DOM)",
+      "method": "Cliquer sur violet puis comparer les quatre positions."
+    },
+    {
+      "name": "Correction de chacune des quatre positions",
+      "expected": "Cliquer sur une position puis une couleur ne change que cette position.",
+      "type": "Automatisé Playwright headless",
+      "startedAt": "2026-12-16T09:40:22.800Z",
+      "observed": "Conforme",
+      "status": "réussi",
+      "endedAt": "2026-12-16T09:40:23.454Z",
+      "conditions": "Souris ; écran (DOM)",
+      "method": "Pour chacune des quatre positions, cliquer sur cette position puis sur orange ; comparer les autres valeurs avant et après."
+    },
+    {
+      "name": "Sélection sans modification",
+      "expected": "Cliquer sur une position et survoler une couleur ne consomme pas d’essai.",
+      "type": "Automatisé Playwright headless",
+      "startedAt": "2026-12-16T09:40:23.455Z",
+      "observed": "Conforme",
+      "status": "réussi",
+      "endedAt": "2026-12-16T09:40:23.589Z",
+      "conditions": "Souris (clic et survol) ; écran (DOM)",
+      "method": "Mémoriser la saisie, sélectionner la position 2, survoler violet puis comparer la saisie et le compteur."
+    },
+    {
+      "name": "Validation à la souris",
+      "expected": "Une proposition complète remplit une seule ligne avec quatre couleurs et deux indices.",
+      "type": "Automatisé Playwright headless",
+      "startedAt": "2026-12-16T09:40:23.589Z",
+      "observed": "Conforme",
+      "status": "réussi",
+      "endedAt": "2026-12-16T09:40:23.784Z",
+      "conditions": "Souris ; écran (DOM et capture)",
+      "method": "Mémoriser les couleurs puis cliquer sur Valider ; lire la première ligne, les deux indices et le nombre de lignes."
+    },
+    {
+      "name": "Historique conservé pendant la correction",
+      "expected": "Changer la saisie ne modifie pas une proposition déjà validée.",
+      "type": "Automatisé Playwright headless",
+      "startedAt": "2026-12-16T09:40:23.785Z",
+      "observed": "Conforme",
+      "status": "réussi",
+      "endedAt": "2026-12-16T09:40:24.317Z",
+      "conditions": "Souris ; écran (DOM)",
+      "method": "Mémoriser l’historique ; si la partie n’est pas terminée, modifier la position 1 en violet ; comparer l’historique."
+    },
+    {
+      "name": "Nouvelle partie depuis une partie entamée",
+      "expected": "Compteur, dix lignes et choix remis à zéro ; première position active et focalisée.",
+      "type": "Automatisé Playwright headless",
+      "startedAt": "2026-12-16T09:40:24.318Z",
+      "observed": "Conforme",
+      "status": "réussi",
+      "endedAt": "2026-12-16T09:40:24.401Z",
+      "conditions": "Souris ; écran (DOM et focus)",
+      "method": "Cliquer sur Nouvelle partie ; lire la saisie, la position active, le focus, le compteur et les lignes en attente."
+    },
+    {
+      "name": "Navigation Tab et Maj+Tab",
+      "expected": "Les positions et couleurs sont atteignables dans un ordre cohérent.",
+      "type": "Automatisé Playwright headless",
+      "startedAt": "2026-12-16T09:40:24.402Z",
+      "observed": "Conforme",
+      "status": "réussi",
+      "endedAt": "2026-12-16T09:40:24.467Z",
+      "conditions": "Clavier : Tab et Maj+Tab ; écran (focus)",
+      "method": "Appuyer sur Tab, Maj+Tab puis quatre fois sur Tab ; vérifier l’élément focalisé après chaque étape."
+    },
+    {
+      "name": "Focus visible au clavier",
+      "expected": "La commande focalisée affiche une bordure de focus visible.",
+      "type": "Automatisé Playwright headless",
+      "startedAt": "2026-12-16T09:40:24.468Z",
+      "observed": "{\"style\":\"solid\",\"width\":\"3px\"}",
+      "status": "réussi",
+      "endedAt": "2026-12-16T09:40:24.477Z",
+      "conditions": "Clavier (état hérité) ; écran (style calculé)",
+      "method": "Lire la largeur et le style de la bordure de focus du bouton focalisé."
+    },
+    {
+      "name": "Saisie par Espace et Entrée",
+      "expected": "Le clavier remplit rouge, rouge, bleu, vert sans envoyer la proposition.",
+      "type": "Automatisé Playwright headless",
+      "startedAt": "2026-12-16T09:40:24.478Z",
+      "observed": "Conforme",
+      "status": "réussi",
+      "endedAt": "2026-12-16T09:40:24.526Z",
+      "conditions": "Clavier : Espace, Entrée et Tab ; écran (DOM)",
+      "method": "Appuyer deux fois sur Espace, Tab, Entrée, Tab puis Espace ; lire la proposition et le compteur."
+    },
+    {
+      "name": "Validation par Entrée",
+      "expected": "Atteindre Valider avec Tab puis Entrée ajoute un essai.",
+      "type": "Automatisé Playwright headless",
+      "startedAt": "2026-12-16T09:40:24.527Z",
+      "observed": "Conforme",
+      "status": "réussi",
+      "endedAt": "2026-12-16T09:40:24.588Z",
+      "conditions": "Clavier : Tab et Entrée ; écran (DOM)",
+      "method": "Appuyer quatre fois sur Tab pour atteindre Valider puis sur Entrée ; lire le compteur et les dix lignes."
+    },
+    {
+      "name": "Sélection de position par Entrée",
+      "expected": "Entrée sur une position permet de la sélectionner sans soumettre la proposition.",
+      "type": "Automatisé Playwright headless",
+      "startedAt": "2026-12-16T09:40:24.588Z",
+      "observed": "Conforme",
+      "status": "réussi",
+      "endedAt": "2026-12-16T09:40:24.644Z",
+      "conditions": "Souris de préparation ; clavier : Tab et Entrée ; écran (DOM)",
+      "method": "Cliquer sur Nouvelle partie, appuyer sur Tab puis Entrée et lire la position active et le compteur."
+    },
+    {
+      "name": "Refus au clavier",
+      "expected": "Entrée sur Valider refuse les quatre positions vides sans consommer d’essai.",
+      "type": "Automatisé Playwright headless",
+      "startedAt": "2026-12-16T09:40:24.644Z",
+      "observed": "Conforme",
+      "status": "réussi",
+      "endedAt": "2026-12-16T09:40:24.673Z",
+      "conditions": "Clavier : Entrée ; autre : focus placé par Playwright ; écran (DOM)",
+      "method": "Placer le focus sur Valider avec Playwright, appuyer sur Entrée puis lire le message et le compteur."
+    },
+    {
+      "name": "Règles accessibles à la souris",
+      "expected": "L’annexe s’ouvre et contient les sept règles et deux exemples.",
+      "type": "Automatisé Playwright headless",
+      "startedAt": "2026-12-16T09:40:24.674Z",
+      "observed": "Conforme",
+      "status": "réussi",
+      "endedAt": "2026-12-16T09:40:24.734Z",
+      "conditions": "Souris ; écran (DOM)",
+      "method": "Cliquer sur le titre de l’annexe ; vérifier son ouverture, les sept éléments de règles et le texte du second exemple."
+    },
+    {
+      "name": "Règles accessibles au clavier",
+      "expected": "Entrée ferme puis Espace ouvre l’annexe.",
+      "type": "Automatisé Playwright headless",
+      "startedAt": "2026-12-16T09:40:24.735Z",
+      "observed": "Conforme",
+      "status": "réussi",
+      "endedAt": "2026-12-16T09:40:24.765Z",
+      "conditions": "Clavier : Entrée et Espace ; autre : focus placé par Playwright ; écran (DOM)",
+      "method": "Focaliser son titre avec Playwright ; appuyer sur Entrée puis Espace et lire l’état ouvert/fermé."
+    },
+    {
+      "name": "Guide d’installation et QR",
+      "expected": "Le guide est ouvrable, contient les trois plateformes et un QR lisible.",
+      "type": "Automatisé Playwright headless",
+      "startedAt": "2026-12-16T09:40:24.766Z",
+      "observed": "Conforme",
+      "status": "réussi",
+      "endedAt": "2026-12-16T09:40:25.048Z",
+      "conditions": "Souris ; écran (DOM, image et capture)",
+      "method": "Cliquer sur le guide ; vérifier les titres Android, iPhone et iPad, Ordinateur, puis le chargement de l’image QR."
+    },
+    {
+      "name": "Téléchargement du QR",
+      "expected": "Le lien produit un fichier PNG non vide.",
+      "type": "Automatisé Playwright headless",
+      "startedAt": "2026-12-16T09:40:25.049Z",
+      "observed": "Conforme",
+      "status": "réussi",
+      "endedAt": "2026-12-16T09:40:25.307Z",
+      "conditions": "Souris ; autre : téléchargement de fichier",
+      "method": "Cliquer sur le lien, attendre l’événement de téléchargement puis enregistrer le fichier et vérifier sa taille."
+    },
+    {
+      "name": "Victoire par déduction",
+      "expected": "Une partie est gagnée avant dix essais en utilisant seulement les indices visibles.",
+      "type": "Automatisé Playwright headless",
+      "startedAt": "2026-12-16T09:40:25.308Z",
+      "observed": "5 essai(s), indices contrôlés après révélation normale.",
+      "status": "réussi",
+      "endedAt": "2026-12-16T09:40:27.599Z",
+      "conditions": "Souris ; écran (indices et révélation) ; autre : déduction indépendante",
+      "method": "Composer et valider des propositions par clics ; filtrer les codes possibles d’après les seuls indices affichés ; après victoire, recalculer les indices du journal à partir du code normalement révélé."
+    },
+    {
+      "name": "Blocage après victoire",
+      "expected": "Un clic réel sur une couleur désactivée ne modifie ni la saisie ni l’historique.",
+      "type": "Automatisé Playwright headless",
+      "startedAt": "2026-12-16T09:40:27.600Z",
+      "observed": "Conforme",
+      "status": "réussi",
+      "endedAt": "2026-12-16T09:40:27.635Z",
+      "conditions": "Souris (clic par coordonnées) ; écran (DOM)",
+      "method": "Mémoriser saisie et historique ; cliquer au centre du bouton rouge désactivé avec le pointeur ; comparer les valeurs."
+    },
+    {
+      "name": "Nouvelle partie après victoire",
+      "expected": "Le jeu redevient jouable avec dix lignes vides et code caché.",
+      "type": "Automatisé Playwright headless",
+      "startedAt": "2026-12-16T09:40:27.636Z",
+      "observed": "Conforme",
+      "status": "réussi",
+      "endedAt": "2026-12-16T09:40:27.696Z",
+      "conditions": "Souris ; écran (DOM)",
+      "method": "Cliquer sur Nouvelle partie ; vérifier les quatre points d’interrogation, les dix lignes et les dix commandes de saisie."
+    },
+    {
+      "name": "Victoire au dixième essai",
+      "expected": "Neuf propositions sans victoire puis code déduit au dixième donnent la victoire.",
+      "type": "Automatisé Playwright headless",
+      "startedAt": "2026-12-16T09:40:27.697Z",
+      "observed": "Victoire au dixième ; tous les indices concordent avec le code révélé.",
+      "status": "réussi",
+      "endedAt": "2026-12-16T09:40:31.910Z",
+      "conditions": "Souris ; écran (indices et révélation) ; autre : déduction indépendante",
+      "method": "Déduire le code par les indices, utiliser des propositions différentes du code déduit jusqu’au neuvième essai puis soumettre le code au dixième ; comparer tous les indices après révélation."
+    },
+    {
+      "name": "Défaite après dix essais et code fixe",
+      "expected": "Répéter une proposition reconnue fausse conduit à la défaite au dixième essai.",
+      "type": "Automatisé Playwright headless",
+      "startedAt": "2026-12-16T09:40:31.911Z",
+      "observed": "Défaite à 10/10 ; dix indices identiques et conformes au secret révélé.",
+      "status": "réussi",
+      "endedAt": "2026-12-16T09:40:33.030Z",
+      "conditions": "Souris ; écran (indices et révélation) ; autre : recalcul indépendant",
+      "method": "Soumettre quatre rouges puis répéter cette proposition fausse jusqu’à dix essais ; lire le message, les commandes et le code révélé, puis recalculer les dix indices."
+    },
+    {
+      "name": "Blocage après défaite",
+      "expected": "Une couleur désactivée ne remplit pas une onzième ligne.",
+      "type": "Automatisé Playwright headless",
+      "startedAt": "2026-12-16T09:40:33.031Z",
+      "observed": "Conforme",
+      "status": "réussi",
+      "endedAt": "2026-12-16T09:40:33.068Z",
+      "conditions": "Souris (clic par coordonnées) ; écran (DOM)",
+      "method": "Mémoriser l’historique puis cliquer au centre du bouton violet désactivé ; comparer les lignes et le compteur."
+    },
+    {
+      "name": "Nouvelle partie après défaite",
+      "expected": "La partie et la saisie sont réinitialisées, toutes les couleurs redeviennent utilisables.",
+      "type": "Automatisé Playwright headless",
+      "startedAt": "2026-12-16T09:40:33.070Z",
+      "observed": "Conforme",
+      "status": "réussi",
+      "endedAt": "2026-12-16T09:40:33.118Z",
+      "conditions": "Souris ; écran (DOM)",
+      "method": "Cliquer sur Nouvelle partie ; lire les quatre choix, les six boutons de couleur et les emplacements vides."
+    },
+    {
+      "name": "Rechargement de la page",
+      "expected": "Une nouvelle ouverture démarre une partie neuve, conformément au guide.",
+      "type": "Automatisé Playwright headless",
+      "startedAt": "2026-12-16T09:40:33.119Z",
+      "observed": "Conforme",
+      "status": "réussi",
+      "endedAt": "2026-12-16T09:40:33.565Z",
+      "conditions": "Souris ; autre : rechargement Playwright ; écran (DOM)",
+      "method": "Recharger la page avec Playwright puis relire le compteur, la saisie et les dix lignes."
+    },
+    {
+      "name": "Redirection avec paramètres et ancre",
+      "expected": "L’adresse d’entrée conserve les paramètres et l’ancre.",
+      "type": "Automatisé Playwright headless",
+      "startedAt": "2026-12-16T09:40:33.566Z",
+      "observed": "Conforme",
+      "status": "réussi",
+      "endedAt": "2026-12-16T09:40:33.680Z",
+      "conditions": "Autre : navigation URL ; écran (DOM)",
+      "method": "Ouvrir cette URL, attendre la palette et lire les paramètres et l’ancre de l’adresse finale."
+    },
+    {
+      "name": "Erreurs JavaScript pendant les parcours en ligne",
+      "expected": "Aucune exception JavaScript non interceptée.",
+      "type": "Automatisé Playwright headless",
+      "startedAt": "2026-12-16T09:40:33.681Z",
+      "observed": "0 erreur JavaScript non interceptée.",
+      "status": "réussi",
+      "endedAt": "2026-12-16T09:40:33.681Z",
+      "conditions": "Autre : écoute des erreurs JavaScript",
+      "method": "Recueillir les événements pageerror pendant la campagne et vérifier que la liste est vide à ce stade."
+    },
+    {
+      "name": "Affichage à 320 px",
+      "expected": "Aucun débordement horizontal, dix lignes et boutons suffisamment grands.",
+      "type": "Automatisé Playwright headless",
+      "startedAt": "2026-12-16T09:40:33.682Z",
+      "observed": "{\"viewport\":320,\"document\":320,\"body\":320}",
+      "status": "réussi",
+      "endedAt": "2026-12-16T09:40:34.063Z",
+      "conditions": "Écran émulé ; souris de préparation ; autre : mesures de mise en page",
+      "method": "Fixer la largeur, réinitialiser la partie, comparer les largeurs du document et du corps à la fenêtre ; mesurer les dix boutons et compter les lignes ; capturer la page entière."
+    },
+    {
+      "name": "Affichage à 375 px",
+      "expected": "Aucun débordement horizontal, dix lignes et boutons suffisamment grands.",
+      "type": "Automatisé Playwright headless",
+      "startedAt": "2026-12-16T09:40:34.064Z",
+      "observed": "{\"viewport\":375,\"document\":375,\"body\":375}",
+      "status": "réussi",
+      "endedAt": "2026-12-16T09:40:34.306Z",
+      "conditions": "Écran émulé ; souris de préparation ; autre : mesures de mise en page",
+      "method": "Fixer la largeur, réinitialiser la partie, comparer les largeurs du document et du corps à la fenêtre ; mesurer les dix boutons et compter les lignes ; capturer la page entière."
+    },
+    {
+      "name": "Affichage à 768 px",
+      "expected": "Aucun débordement horizontal, dix lignes et boutons suffisamment grands.",
+      "type": "Automatisé Playwright headless",
+      "startedAt": "2026-12-16T09:40:34.308Z",
+      "observed": "{\"viewport\":768,\"document\":768,\"body\":768}",
+      "status": "réussi",
+      "endedAt": "2026-12-16T09:40:34.567Z",
+      "conditions": "Écran émulé ; souris de préparation ; autre : mesures de mise en page",
+      "method": "Fixer la largeur, réinitialiser la partie, comparer les largeurs du document et du corps à la fenêtre ; mesurer les dix boutons et compter les lignes ; capturer la page entière."
+    },
+    {
+      "name": "Affichage à 1440 px",
+      "expected": "Aucun débordement horizontal, dix lignes et boutons suffisamment grands.",
+      "type": "Automatisé Playwright headless",
+      "startedAt": "2026-12-16T09:40:34.568Z",
+      "observed": "{\"viewport\":1440,\"document\":1440,\"body\":1440}",
+      "status": "réussi",
+      "endedAt": "2026-12-16T09:40:34.882Z",
+      "conditions": "Écran émulé ; souris de préparation ; autre : mesures de mise en page",
+      "method": "Fixer la largeur, réinitialiser la partie, comparer les largeurs du document et du corps à la fenêtre ; mesurer les dix boutons et compter les lignes ; capturer la page entière."
+    },
+    {
+      "name": "Parcours tactile émulé à 375 px",
+      "expected": "Quatre touches sur les couleurs puis Valider remplissent une ligne.",
+      "type": "Automatisé Playwright headless",
+      "startedAt": "2026-12-16T09:40:34.884Z",
+      "observed": "Conforme",
+      "status": "réussi",
+      "endedAt": "2026-12-16T09:40:35.572Z",
+      "conditions": "Autre : tactile émulé ; écran mobile émulé",
+      "method": "Ouvrir le jeu ; toucher rouge, rouge, bleu, vert puis Valider avec la méthode tap de Playwright ; vérifier les choix, le compteur et les lignes."
+    },
+    {
+      "name": "Préparation hors connexion visible",
+      "expected": "Le guide indique que le jeu est prêt hors connexion.",
+      "type": "Automatisé Playwright headless",
+      "startedAt": "2026-12-16T09:40:35.574Z",
+      "observed": "Conforme",
+      "status": "réussi",
+      "endedAt": "2026-12-16T09:40:35.758Z",
+      "conditions": "Écran (statut et guide) ; autre : navigation et préparation du cache",
+      "method": "Ouvrir l’URL avec installer=1 ; attendre le texte Jeu prêt hors connexion et vérifier l’ouverture du guide."
+    },
+    {
+      "name": "Rechargement et jeu hors connexion",
+      "expected": "Après préparation, le jeu se recharge sans réseau et accepte une proposition.",
+      "type": "Automatisé Playwright headless",
+      "startedAt": "2026-12-16T09:40:35.759Z",
+      "observed": "Conforme",
+      "status": "réussi",
+      "endedAt": "2026-12-16T09:40:36.451Z",
+      "conditions": "Souris ; écran (DOM et capture) ; autre : coupure réseau Playwright",
+      "method": "Couper le réseau avec setOffline(true), recharger réellement la page, choisir rouge, rouge, bleu, vert par clics puis valider ; rétablir le réseau en fin de contrôle."
+    },
+    {
+      "name": "Retour en ligne",
+      "expected": "Le jeu se recharge et reste utilisable après rétablissement du réseau.",
+      "type": "Automatisé Playwright headless",
+      "startedAt": "2026-12-16T09:40:36.452Z",
+      "observed": "Conforme",
+      "status": "réussi",
+      "endedAt": "2026-12-16T09:40:36.614Z",
+      "conditions": "Souris ; écran (DOM) ; autre : rétablissement réseau",
+      "method": "Recharger le jeu, cliquer sur Nouvelle partie puis lire le compteur et les boutons de couleur activés."
+    },
+    {
+      "name": "Contraste du nom des couleurs dans les positions remplies non actives",
+      "conditions": "Souris de préparation ; écran et styles calculés ; calcul de contraste",
+      "method": "Nouvelle partie pour chaque couleur ; remplir la première position, laisser la sélection avancer, mesurer les couleurs du libellé et du fond opaque ; comparer au seuil de 4,5:1.",
+      "expected": "Au moins 4,5:1 pour les petits libellés des commandes actives (WCAG 2.2, 1.4.3).",
+      "observed": "Rouge 8.65:1, Bleu 8.65:1, Vert 8.65:1, Jaune 8.65:1, Orange 8.65:1, Violet 8.65:1",
+      "status": "réussi"
+    }
+  ],
+  "games": [
+    {
+      "label": "Victoire par déduction des indices",
+      "secretRevealedByUI": [
+        "violet",
+        "orange",
+        "vert",
+        "rouge"
+      ],
+      "attempts": 5,
+      "history": [
+        {
+          "guess": [
+            "rouge",
+            "rouge",
+            "bleu",
+            "bleu"
+          ],
+          "feedback": [
+            0,
+            1
+          ]
+        },
+        {
+          "guess": [
+            "bleu",
+            "vert",
+            "jaune",
+            "jaune"
+          ],
+          "feedback": [
+            0,
+            1
+          ]
+        },
+        {
+          "guess": [
+            "vert",
+            "orange",
+            "rouge",
+            "violet"
+          ],
+          "feedback": [
+            1,
+            3
+          ]
+        },
+        {
+          "guess": [
+            "orange",
+            "violet",
+            "rouge",
+            "vert"
+          ],
+          "feedback": [
+            0,
+            4
+          ]
+        },
+        {
+          "guess": [
+            "violet",
+            "orange",
+            "vert",
+            "rouge"
+          ],
+          "feedback": [
+            4,
+            0
+          ]
+        }
+      ],
+      "allFeedbackMatchesIndependentScoring": true
+    },
+    {
+      "label": "Victoire au dixième essai",
+      "secretRevealedByUI": [
+        "rouge",
+        "rouge",
+        "violet",
+        "rouge"
+      ],
+      "attempts": 10,
+      "history": [
+        {
+          "guess": [
+            "rouge",
+            "rouge",
+            "bleu",
+            "bleu"
+          ],
+          "feedback": [
+            2,
+            0
+          ]
+        },
+        {
+          "guess": [
+            "rouge",
+            "bleu",
+            "vert",
+            "jaune"
+          ],
+          "feedback": [
+            1,
+            0
+          ]
+        },
+        {
+          "guess": [
+            "rouge",
+            "vert",
+            "rouge",
+            "orange"
+          ],
+          "feedback": [
+            1,
+            1
+          ]
+        },
+        {
+          "guess": [
+            "rouge",
+            "rouge",
+            "rouge",
+            "rouge"
+          ],
+          "feedback": [
+            3,
+            0
+          ]
+        },
+        {
+          "guess": [
+            "rouge",
+            "rouge",
+            "rouge",
+            "rouge"
+          ],
+          "feedback": [
+            3,
+            0
+          ]
+        },
+        {
+          "guess": [
+            "rouge",
+            "rouge",
+            "rouge",
+            "rouge"
+          ],
+          "feedback": [
+            3,
+            0
+          ]
+        },
+        {
+          "guess": [
+            "rouge",
+            "rouge",
+            "rouge",
+            "rouge"
+          ],
+          "feedback": [
+            3,
+            0
+          ]
+        },
+        {
+          "guess": [
+            "rouge",
+            "rouge",
+            "rouge",
+            "rouge"
+          ],
+          "feedback": [
+            3,
+            0
+          ]
+        },
+        {
+          "guess": [
+            "rouge",
+            "rouge",
+            "rouge",
+            "rouge"
+          ],
+          "feedback": [
+            3,
+            0
+          ]
+        },
+        {
+          "guess": [
+            "rouge",
+            "rouge",
+            "violet",
+            "rouge"
+          ],
+          "feedback": [
+            4,
+            0
+          ]
+        }
+      ],
+      "allFeedbackMatchesIndependentScoring": true
+    },
+    {
+      "label": "Défaite après dix répétitions",
+      "secretRevealedByUI": [
+        "orange",
+        "rouge",
+        "jaune",
+        "vert"
+      ],
+      "attempts": 10,
+      "history": [
+        {
+          "guess": [
+            "rouge",
+            "rouge",
+            "rouge",
+            "rouge"
+          ],
+          "feedback": [
+            1,
+            0
+          ]
+        },
+        {
+          "guess": [
+            "rouge",
+            "rouge",
+            "rouge",
+            "rouge"
+          ],
+          "feedback": [
+            1,
+            0
+          ]
+        },
+        {
+          "guess": [
+            "rouge",
+            "rouge",
+            "rouge",
+            "rouge"
+          ],
+          "feedback": [
+            1,
+            0
+          ]
+        },
+        {
+          "guess": [
+            "rouge",
+            "rouge",
+            "rouge",
+            "rouge"
+          ],
+          "feedback": [
+            1,
+            0
+          ]
+        },
+        {
+          "guess": [
+            "rouge",
+            "rouge",
+            "rouge",
+            "rouge"
+          ],
+          "feedback": [
+            1,
+            0
+          ]
+        },
+        {
+          "guess": [
+            "rouge",
+            "rouge",
+            "rouge",
+            "rouge"
+          ],
+          "feedback": [
+            1,
+            0
+          ]
+        },
+        {
+          "guess": [
+            "rouge",
+            "rouge",
+            "rouge",
+            "rouge"
+          ],
+          "feedback": [
+            1,
+            0
+          ]
+        },
+        {
+          "guess": [
+            "rouge",
+            "rouge",
+            "rouge",
+            "rouge"
+          ],
+          "feedback": [
+            1,
+            0
+          ]
+        },
+        {
+          "guess": [
+            "rouge",
+            "rouge",
+            "rouge",
+            "rouge"
+          ],
+          "feedback": [
+            1,
+            0
+          ]
+        },
+        {
+          "guess": [
+            "rouge",
+            "rouge",
+            "rouge",
+            "rouge"
+          ],
+          "feedback": [
+            1,
+            0
+          ]
+        }
+      ],
+      "allFeedbackMatchesIndependentScoring": true
+    }
+  ],
+  "screenshots": [
+    "01-desktop-initial.png",
+    "02-proposition-validee.png",
+    "03-guide-installation.png",
+    "04-victoire.png",
+    "05-victoire-dixieme.png",
+    "06-defaite.png",
+    "07-largeur-320.png",
+    "07-largeur-375.png",
+    "07-largeur-768.png",
+    "07-largeur-1440.png",
+    "08-mobile-tactile.png",
+    "09-hors-connexion.png"
+  ],
+  "limitations": [
+    "Edge/Chromium uniquement : Firefox, WebKit/Safari et Chrome distinct ne sont pas installés.",
+    "Émulation de formats et du tactile : aucun smartphone physique ni installation PWA par le système.",
+    "Les deux exemples exacts de secret du README ne sont pas imposés : le code reste aléatoire et caché pendant chaque partie.",
+    "Les indices des parties terminées sont comparés à un calcul indépendant après la révélation normale du secret.",
+    "Pas de test exhaustif de toutes les combinaisons possibles ni audit complet de lecteur d’écran/contraste.",
+    "Aucun nouveau graphisme appliqué et aucun fichier applicatif modifié pendant cette campagne."
+  ],
+  "browser": "Microsoft Edge / Chromium 159.0.4402.55",
+  "playwrightVersion": "1.62.1",
+  "gameSha256": "81a81296d3d35b7a8ecfd9bca13db3fb92ed2db9533e2a939528c04355665f7d",
+  "endedAt": "2026-12-16T09:40:37.370Z",
+  "total": 50,
+  "passed": 50,
+  "failed": 0,
+  "scope": "Version locale corrigée sur http://127.0.0.1:8765/ ; aucun contrôle de la version actuellement publiée. Le libellé historique Adresse publique du premier scénario ne change pas cette portée locale.",
+  "contrast": {
+    "date": "2026-12-16T09:40:40.239Z",
+    "headless": true,
+    "browser": "Edge / Chromium 159.0.4402.55",
+    "name": "Contraste du nom des couleurs dans les positions remplies non actives",
+    "expected": "Au moins 4,5:1 pour les petits libellés des commandes actives (WCAG 2.2, 1.4.3).",
+    "status": "réussi",
+    "samples": [
+      {
+        "color": "rouge",
+        "text": "Rouge",
+        "foreground": "rgb(197, 207, 226)",
+        "background": "rgb(36, 46, 68)",
+        "fontSize": "12.8px",
+        "fontWeight": "650",
+        "disabled": false,
+        "contrast": 8.647479546971859,
+        "expectedMinimum": 4.5,
+        "passed": true
+      },
+      {
+        "color": "bleu",
+        "text": "Bleu",
+        "foreground": "rgb(197, 207, 226)",
+        "background": "rgb(36, 46, 68)",
+        "fontSize": "12.8px",
+        "fontWeight": "650",
+        "disabled": false,
+        "contrast": 8.647479546971859,
+        "expectedMinimum": 4.5,
+        "passed": true
+      },
+      {
+        "color": "vert",
+        "text": "Vert",
+        "foreground": "rgb(197, 207, 226)",
+        "background": "rgb(36, 46, 68)",
+        "fontSize": "12.8px",
+        "fontWeight": "650",
+        "disabled": false,
+        "contrast": 8.647479546971859,
+        "expectedMinimum": 4.5,
+        "passed": true
+      },
+      {
+        "color": "jaune",
+        "text": "Jaune",
+        "foreground": "rgb(197, 207, 226)",
+        "background": "rgb(36, 46, 68)",
+        "fontSize": "12.8px",
+        "fontWeight": "650",
+        "disabled": false,
+        "contrast": 8.647479546971859,
+        "expectedMinimum": 4.5,
+        "passed": true
+      },
+      {
+        "color": "orange",
+        "text": "Orange",
+        "foreground": "rgb(197, 207, 226)",
+        "background": "rgb(36, 46, 68)",
+        "fontSize": "12.8px",
+        "fontWeight": "650",
+        "disabled": false,
+        "contrast": 8.647479546971859,
+        "expectedMinimum": 4.5,
+        "passed": true
+      },
+      {
+        "color": "violet",
+        "text": "Violet",
+        "foreground": "rgb(197, 207, 226)",
+        "background": "rgb(36, 46, 68)",
+        "fontSize": "12.8px",
+        "fontWeight": "650",
+        "disabled": false,
+        "contrast": 8.647479546971859,
+        "expectedMinimum": 4.5,
+        "passed": true
+      }
+    ],
+    "scope": "Contrôle ciblé des couleurs CSS calculées, fonds opaques, boutons actifs ; pas un audit intégral d’accessibilité."
+  }
+}

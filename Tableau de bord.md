@@ -369,3 +369,9 @@ Publication explicitement autorisée par l’utilisateur après la revue automat
 - Les autres éléments de l’interface publique sont conservés. Publication suivie du contrôle headless des six couleurs et de leurs états.
 
 - Publication explicitement autorisée et effectuée : commit d8da5f684bed5a2d8723b4787f5692dd45d20e62, Pages déployé. Contrôle public headless 10/10 réussi, six fonds exacts et persistants, contrastes des noms au moins 4,56:1, conservation après validation et fin, clavier et mobile émulé. Preuve : api/couleurs-retablies-public-2026-12-16.json.
+
+## 16 décembre 2026 — Retirer la documentation de l’API commune du README
+
+- Demande : retirer du README les passages sur l’API commune de test, puis publier la modification sur GitHub.
+- Changement : retrait de la section du contrat de test et des mentions associées. Règles du jeu, exemples d’indices et guide d’installation conservés.
+- Vérification : comparaison du README préparé à la version GitHub et contrôle des passages conservés. Modification documentaire.

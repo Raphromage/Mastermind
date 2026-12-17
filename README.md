@@ -55,4 +55,4 @@ Les tableaux détaillés, dont le test du moteur avec le secret rouge–rouge–
 
 Ouvrez le [guide d’installation avec son QR code](https://raphromage.github.io/Mastermind/?installer=1). Une première ouverture en ligne prépare le cache pour jouer hors connexion. Les résultats des contrôles de l’installation et du cache sont dans [`pwa/`](pwa/).
 
-- **Smartphone.** Affichage et saisie tactile vérifiés avec Playwright sur écran émulé. Le modèle et le résultat d’un essai sur un smartphone physique restent à documenter.
+- **Smartphone.** Le test réalisé sur un Samsung Galaxy A16 a été concluant. L’affichage et la saisie tactile ont également été vérifiés avec Playwright sur écran émulé.

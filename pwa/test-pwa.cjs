@@ -24,8 +24,8 @@ async function test(name,fn){try{await fn();reports.push({name,status:'réussi'}
     assert.ok(fs.statSync(path.join(root,'pwa/qr-mastermind.png')).size>100);assert.ok(fs.statSync(path.join(root,'pwa/qr-mastermind.svg')).size>100);
   });
   await test('Jeu : manifeste, icône Apple, guide et script PWA',()=>{
-    const html=fs.readFileSync(path.join(root,'rendu jalon1/jalon-1.html'),'utf8');
-    for(const marker of ['<base href="../">','rel="manifest"','apple-touch-icon','id="install-guide"','id="install-app"','qr-mastermind.png','src="./pwa/pwa.js"'])assert.ok(html.includes(marker),marker);
+    const html=fs.readFileSync(path.join(root,'Jeu_Mastermind.html'),'utf8');
+    for(const marker of ['rel="manifest"','apple-touch-icon','id="install-guide"','id="install-app"','qr-mastermind.png','src="./pwa/pwa.js"'])assert.ok(html.includes(marker),marker);
     assert.ok(html.includes('iPhone et iPad'));assert.ok(html.includes('Android'));assert.ok(html.includes('Ordinateur'));
   });
   const handlers={}, stores=new Map();let online=true;const networkCalls=[];
@@ -53,20 +53,20 @@ async function test(name,fn){try{await fn();reports.push({name,status:'réussi'}
   });
   await test('Jeu et icônes disponibles depuis le cache après coupure réseau',async()=>{
     online=false;
-    for(const rel of ['?source=pwa','rendu%20jalon1/jalon-1.html?source=pwa','index.html?installer=1','pwa/pwa.js','pwa/manifest.webmanifest','pwa/icons/icon-192.png','pwa/qr-mastermind.png']){
+    for(const rel of ['?source=pwa','Jeu_Mastermind.html?source=pwa','index.html?installer=1','pwa/pwa.js','pwa/manifest.webmanifest','pwa/icons/icon-192.png','pwa/qr-mastermind.png']){
       const response=await request(base+rel);assert.equal(response.status,200,rel);assert.ok((await response.arrayBuffer()).byteLength>0,rel);
     }
   });
   await test('API test=1 : échec réseau sans repli vers une ancienne page cachée',async()=>{
-    await assert.rejects(()=>request(base+'rendu%20jalon1/jalon-1.html?test=1'),/Réseau indisponible/);
+    await assert.rejects(()=>request(base+'Jeu_Mastermind.html?test=1'),/Réseau indisponible/);
     assert.equal(networkCalls.at(-1).cache,'no-store');
   });
   await test('Ressources des tests : aucun cache hors ligne',async()=>{
     for(const file of ['api/tests-api.html','api/api-contract-checks.js'])await assert.rejects(()=>request(base+file),/Réseau indisponible/);
   });
   await test('Réseau revenu : version actuelle reçue et requêtes hors périmètre ignorées',async()=>{
-    online=true;const response=await request(base+'rendu%20jalon1/jalon-1.html?test=1');assert.equal(response.status,200);assert.equal(networkCalls.at(-1).cache,'no-store');
-    assert.equal(await request('https://example.org/autre'),null);assert.equal(await request('https://raphromage.github.io/autre-site/index.html'),null);assert.equal(await request(base+'rendu%20jalon1/jalon-1.html','POST'),null);
+    online=true;const response=await request(base+'Jeu_Mastermind.html?test=1');assert.equal(response.status,200);assert.equal(networkCalls.at(-1).cache,'no-store');
+    assert.equal(await request('https://example.org/autre'),null);assert.equal(await request('https://raphromage.github.io/autre-site/index.html'),null);assert.equal(await request(base+'Jeu_Mastermind.html','POST'),null);
   });
   const summary={date:new Date().toISOString(),type:'automatisé Node.js — manifeste, actifs et service worker en réseau simulé',passed:reports.filter(r=>r.status==='réussi').length,failed:reports.filter(r=>r.status!=='réussi').length,total:reports.length,results:reports};
   for(const r of reports)console.log(r.status+' | '+r.name+(r.message?' | '+r.message:''));

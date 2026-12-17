@@ -14,13 +14,13 @@ document.querySelector('#run').addEventListener('click',async()=>{
  await test('Icônes 192, 512, maskable et Apple décodées',async()=>{
   for(const icon of [...manifest.icons,{src:'icons/apple-touch-icon.png',sizes:'180x180'}]){const image=new Image();image.src=new URL(icon.src,manifestURL);await image.decode();const [w,h]=icon.sizes.split('x').map(Number);ok(image.naturalWidth===w&&image.naturalHeight===h,'Dimensions '+icon.src);}
  });
- await new Promise(resolve=>{frame.onload=resolve;frame.src=new URL('rendu%20jalon1/jalon-1.html?installer=1',base).href;});
+ await new Promise(resolve=>{frame.onload=resolve;frame.src=new URL('Jeu_Mastermind.html?installer=1',base).href;});
  await test('QR : guide ouvert, instructions présentes et image lisible',()=>{const d=frame.contentDocument;ok(d.querySelector('#install-guide').open,'Guide ouvert');for(const text of ['Android','iPhone et iPad','Ordinateur'])ok(d.body.textContent.includes(text),text);const qr=d.querySelector('.install-qr');ok(qr.complete&&qr.naturalWidth>0,'QR affiché');});
  await test('Mode normal : partie jouable et API non exposée',()=>{ok(!frame.contentWindow.codeSecretTest,'API absente');ok(!frame.contentDocument.querySelector('#submit').disabled,'Partie jouable');});
  await test('Service worker actif et fichiers hors connexion précachés',async()=>{
   const registration=await Promise.race([navigator.serviceWorker.ready,new Promise((_,reject)=>setTimeout(()=>reject(Error('Service worker non prêt')),12000))]);ok(registration.scope===base.href,'Portée du worker');
   const names=(await caches.keys()).filter(k=>k.startsWith('mastermind-couleurs:'+base.pathname+':'));ok(names.length>0,'Cache présent');
-  const cache=await caches.open(names.at(-1));for(const file of ['rendu%20jalon1/jalon-1.html','pwa/pwa.js','pwa/manifest.webmanifest','pwa/icons/icon-192.png','pwa/qr-mastermind.png'])ok(await cache.match(new URL(file,base).href),'Précache '+file);
+  const cache=await caches.open(names.at(-1));for(const file of ['Jeu_Mastermind.html','pwa/pwa.js','pwa/manifest.webmanifest','pwa/icons/icon-192.png','pwa/qr-mastermind.png'])ok(await cache.match(new URL(file,base).href),'Précache '+file);
  });
  await test('Aucune installation lancée sans action explicite',()=>{ok(frame.contentDocument.querySelector('#install-status').textContent.length>0,'Guide toujours proposé');});
  const result={date:new Date().toISOString(),url:location.href,type:'automatisé navigateur — manifeste, actifs et cache réels',passed:results.filter(r=>r.status==='réussi').length,failed:results.filter(r=>r.status!=='réussi').length,total:results.length,results};

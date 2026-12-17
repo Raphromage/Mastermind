@@ -593,3 +593,9 @@ Bilan public : 10/10 réussis. Les fonds correspondent exactement aux six couleu
 Contrôle local avec Edge/Chromium 159 en mode headless, sur la version préparée pour GitHub. La page d’entrée mène au jeu dans `rendu jalon1/` avec ses paramètres et son ancre. Les deux anciens fichiers sont absents de la racine et le document Word reste accessible dans le dossier de remise. Le guide et son QR se chargent. Une proposition vide est refusée sans essai, une proposition complète ajoute une ligne et le redémarrage remet le compteur à zéro. Après coupure du réseau, le service worker permet l’ouverture depuis la page principale et redirige l’ancienne adresse de lancement. Tous ces contrôles ont réussi.
 
 Contrôles Node réussis : PWA 10/10, contrat de test 50/50, choix de couleurs 10/10, sept scénarios ciblés, historique et 6 561 comparaisons d’indices. La coupure réseau a été vérifiée dans le navigateur de test, sans installation sur un appareil physique.
+
+## 17 décembre 2026 — Vérifier le retour du jeu à la racine
+
+Edge/Chromium 159 en mode headless. L’adresse principale ouvre Jeu_Mastermind.html avec ses paramètres et son ancre. Le guide et son QR se chargent. Une proposition valide remplit l’historique et Nouvelle partie le réinitialise. Le lancement hors connexion réussit depuis l’adresse principale et depuis le raccourci PWA d’origine après activation du cache.
+
+La copie HTML et le document Word restent accessibles dans le dossier de remise. Les suites Node du cache, du moteur, des règles, de la palette et de l’historique réussissent.

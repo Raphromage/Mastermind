@@ -1,14 +1,14 @@
 'use strict';
 // Increment this version when changing the offline application shell.
 const CACHE_PREFIX = 'mastermind-couleurs:' + new URL('./', self.location.href).pathname + ':';
-const CACHE_NAME = CACHE_PREFIX + 'v14';
+const CACHE_NAME = CACHE_PREFIX + 'v15';
 const BASE = new URL('./', self.location.href);
 const SHELL = [
-  './', 'index.html', 'rendu%20jalon1/jalon-1.html', 'pwa/manifest.webmanifest', 'pwa/pwa.js',
+  './', 'index.html', 'Jeu_Mastermind.html', 'pwa/manifest.webmanifest', 'pwa/pwa.js',
   'pwa/icons/mastermind.svg', 'pwa/icons/icon-192.png', 'pwa/icons/icon-512.png',
   'pwa/icons/icon-maskable-512.png', 'pwa/icons/apple-touch-icon.png', 'pwa/qr-mastermind.png'
 ].map(path => new URL(path, BASE).href);
-const GAME_URL = new URL('rendu%20jalon1/jalon-1.html', BASE);
+const GAME_URL = new URL('Jeu_Mastermind.html', BASE);
 const PREVIOUS_GAME_PATH = new URL('jalon-1.html', BASE).pathname;
 const ALLOWED = new Set(SHELL.map(url => new URL(url).pathname));
 self.addEventListener('install', event => {

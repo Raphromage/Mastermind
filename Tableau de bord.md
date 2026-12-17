@@ -391,3 +391,7 @@ Publication explicitement autorisée par l’utilisateur après la revue automat
 ## 17 décembre 2026 — Retirer les deux fichiers de la racine
 
 Les fichiers `jalon-1.html` et `jalon1_lopes.docx` sont regroupés dans `rendu jalon1/`. La redirection, le cache hors connexion et les chemins des contrôles suivent le nouvel emplacement du jeu.
+
+## 17 décembre 2026 — Rétablir le jeu à la racine
+
+`Jeu_Mastermind.html` devient le fichier du jeu à la racine. L’adresse principale et le cache hors connexion ouvrent ce fichier. La copie de remise et le document Word restent dans `rendu jalon1/`.

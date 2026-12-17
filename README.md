@@ -2,9 +2,9 @@
 
 ## Fichiers du jalon 1
 
-- Le fichier du jeu et le document de remise sont dans le [dossier rendu jalon1](rendu%20jalon1/). [Jouer au Mastermind](https://raphromage.github.io/Mastermind/).
+- La copie du jeu et le document de remise sont dans le [dossier rendu jalon1](rendu%20jalon1/). [Jouer au Mastermind](https://raphromage.github.io/Mastermind/).
 - `index.html` conserve l’accès par l’adresse habituelle en redirigeant vers le jeu renommé.
-- Pour jouer hors connexion, ouvrir `rendu jalon1/jalon-1.html` directement depuis une copie du dépôt.
+- Pour jouer hors connexion, ouvrir `Jeu_Mastermind.html` directement depuis une copie du dépôt.
 - Dans les consignes, `jalon-1` est le nom d’un tag Git qui doit repérer un commit précis. Le renommage du fichier demandé ici est une opération distincte.
 - [Tags du dépôt](https://github.com/Raphromage/Mastermind/tags) : vérifier que le tag `jalon-1` pointe sur la version de la racine à remettre. Le résultat de la création est indiqué dans la restitution de cette demande.
 - Le dossier `rendu/` conserve sa copie indépendante et n’est pas modifié par ce renommage.
@@ -106,7 +106,7 @@ Références techniques : [installation PWA, MDN](https://developer.mozilla.org/
 
 - api/ : scripts et résultats des tests du jeu.
 - pwa/ : manifeste, installation, icônes, QR code, service worker et contrôles PWA.
-- Le jeu se trouve dans `rendu jalon1/jalon-1.html`. Sa page d’entrée `index.html` reste à la racine.
+- Le jeu se trouve à la racine dans `Jeu_Mastermind.html`. Sa page d’entrée `index.html` reste à la racine.
 - Le petit fichier sw.js de la racine charge pwa/sw.js pour conserver la portée du service worker sur tout le jeu. L’identité de l’application et l’adresse publique restent identiques ; le cache passe à v3.
 - Contrôles depuis la racine du projet : node api/check-rules.cjs, node api/test-secret.cjs et node pwa/test-pwa.cjs. La page pwa/tests-pwa.html est accessible via un serveur local ou HTTPS.
 - Cette réorganisation est publiée sur GitHub avec autorisation. Les résultats du contrôle après déploiement figurent dans Tests réalisés.md.

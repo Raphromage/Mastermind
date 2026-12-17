@@ -55,10 +55,4 @@ Les tableaux détaillés, dont le test du moteur avec le secret rouge–rouge–
 
 Ouvrez le [guide d’installation avec son QR code](https://raphromage.github.io/Mastermind/?installer=1). Une première ouverture en ligne prépare le cache pour jouer hors connexion. Les résultats des contrôles de l’installation et du cache sont dans [`pwa/`](pwa/).
 
-- **Smartphone.** Affichage et saisie tactile vérifiés avec Playwright sur écran émulé. Le modèle et le résultat d’un essai sur un smartphone physique restent à documenter. L’ajout à l’écran d’accueil et le lancement autonome sur un appareil réel restent à vérifier.
-- **Jeu d’un camarade.** Le journal du projet ne contient pas d’observation d’un test croisé. [Journal des tests](Tests%20r%C3%A9alis%C3%A9s.md).
-
-## Fichiers de remise
-
-- [Dossier de remise du jalon 1](rendu%20jalon1/) et [version du tag `jalon-1`](https://github.com/Raphromage/Mastermind/tree/jalon-1).
-- [Journal de bord](Tableau%20de%20bord.md), [preuves de tests de l’API](api/) et [maquettes jouables](maquette/).
+- **Smartphone.** Affichage et saisie tactile vérifiés avec Playwright sur écran émulé. Le modèle et le résultat d’un essai sur un smartphone physique restent à documenter.

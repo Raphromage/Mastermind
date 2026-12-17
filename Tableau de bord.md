@@ -382,3 +382,8 @@ Publication explicitement autorisée par l’utilisateur après la revue automat
 - Demande de créer le dossier `maquette/` sur GitHub et d’y rassembler les visuels demandés.
 - Ajout des six PNG originaux sous des noms descriptifs. Les styles sont gothique, dieselpunk, steampunk, cyberpunk, Art déco et biomécanique.
 - Les empreintes des six copies correspondent à celles des images d’origine.
+
+## 17 décembre 2026 — Regrouper les fichiers de remise du jalon 1
+
+- Demande de créer `rendu jalon1/` à la racine du dépôt et d’y placer `jalon-1.html` et `jalon1_lopes.docx`.
+- Les deux copies réutilisent les mêmes contenus Git que les fichiers d’origine à la racine.

@@ -375,3 +375,10 @@ Publication explicitement autorisée par l’utilisateur après la revue automat
 - Demande : retirer du README les passages sur l’API commune de test, puis publier la modification sur GitHub.
 - Changement : retrait de la section du contrat de test et des mentions associées. Règles du jeu, exemples d’indices et guide d’installation conservés.
 - Vérification : comparaison du README préparé à la version GitHub et contrôle des passages conservés. Modification documentaire.
+
+
+## 17 décembre 2026 — Ajouter les maquettes au dépôt
+
+- Demande de créer le dossier `maquette/` sur GitHub et d’y rassembler les visuels demandés.
+- Ajout des six PNG originaux sous des noms descriptifs. Les styles sont gothique, dieselpunk, steampunk, cyberpunk, Art déco et biomécanique.
+- Les empreintes des six copies correspondent à celles des images d’origine.

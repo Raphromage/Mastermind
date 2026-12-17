@@ -4,7 +4,7 @@
   "short_name": "Mastermind",
   "description": "Trouvez le code de quatre couleurs en dix essais. Jouez aussi hors connexion après une première ouverture en ligne.",
   "lang": "fr",
-  "start_url": "../jalon-1.html?source=pwa",
+  "start_url": "../?source=pwa",
   "scope": "../",
   "display": "standalone",
   "background_color": "#101522",

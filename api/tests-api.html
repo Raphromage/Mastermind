@@ -27,7 +27,7 @@
     const frame=document.querySelector('#game'), summary=document.querySelector('#summary');
     const equal=(a,b,message)=>{if(JSON.stringify(a)!==JSON.stringify(b))throw Error(message);};
     const ok=(v,message)=>{if(!v)throw Error(message);};
-    async function load(search, file='../jalon-1.html') {
+    async function load(search, file='../rendu%20jalon1/jalon-1.html') {
       await new Promise((resolve,reject)=>{
         const timer=setTimeout(()=>reject(Error('Chargement du jeu trop long')),10000);
         frame.onload=()=>{clearTimeout(timer);resolve();};

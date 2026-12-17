@@ -6,7 +6,7 @@ const out=path.resolve(process.env.MASTERMIND_REPORT_DIR || 'output/mastermind-c
  await fs.mkdir(out,{recursive:true});
  const browser=await chromium.launch({headless:true,channel:'msedge'});
  const page=await browser.newPage({viewport:{width:1440,height:1000}});
- const report={date:new Date().toISOString(),url:process.env.MASTERMIND_BASE_URL || 'http://127.0.0.1:8765/jalon-1.html',headless:true,browser:browser.version(),tests:[]};
+ const report={date:new Date().toISOString(),url:process.env.MASTERMIND_BASE_URL || 'http://127.0.0.1:8765/',headless:true,browser:browser.version(),tests:[]};
  async function test(name,conditions,method,expected,fn){const t={name,conditions,method,expected};try{t.observed=await fn()||'Conforme';t.status='réussi';}catch(e){t.observed=e.message;t.status='échoué';}report.tests.push(t);console.log(t.status+' | '+name);}
  const summary=()=>page.locator('.attempt-summary');
  const reset=()=>page.getByRole('button',{name:'Nouvelle partie',exact:true}).click();

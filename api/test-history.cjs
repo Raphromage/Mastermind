@@ -4,7 +4,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 const assert = require('node:assert/strict');
-const html = fs.readFileSync(path.join(__dirname, '../jalon-1.html'), 'utf8');
+const html = fs.readFileSync(path.join(__dirname, '../rendu jalon1/jalon-1.html'), 'utf8');
 class Element {
   constructor(tag) { this.tagName = tag; this.children = []; this.attributes = {}; this.dataset = {}; this.className = ''; this.textContent = ''; }
   append(...items) { this.children.push(...items); }

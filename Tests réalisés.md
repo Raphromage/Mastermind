@@ -587,3 +587,9 @@ L’utilisateur a explicitement autorisé la publication après le refus automat
 | Fin de partie et remise à zéro | Playwright headless, souris/clavier selon méthode, écran et styles calculés | Valider dix propositions rouges reconnues fausses, vérifier les couleurs des commandes désactivées puis recommencer. | Les couleurs restent visibles à la fin ; nouvelle partie vide les positions. | Conforme | réussi |
 
 Bilan public : 10/10 réussis. Les fonds correspondent exactement aux six couleurs et restent identiques lorsque la position est active, survolée, focalisée ou désélectionnée ; conservation après validation et fin de partie. Contraste minimal des noms : 4,56:1. Capture 375 px publique examinée. Preuve : [couleurs-retablies-public-2026-12-16.json](api/couleurs-retablies-public-2026-12-16.json). Écrans mobiles émulés ; aucun appareil physique ni audit complet d’accessibilité. Ces dix scénarios reprennent ceux du contrôle local, sans les compter comme de nouveaux scénarios indépendants.
+
+## 17 décembre 2026 — Accès au jeu après déplacement des fichiers de remise
+
+Contrôle local avec Edge/Chromium 159 en mode headless, sur la version préparée pour GitHub. La page d’entrée mène au jeu dans `rendu jalon1/` avec ses paramètres et son ancre. Les deux anciens fichiers sont absents de la racine et le document Word reste accessible dans le dossier de remise. Le guide et son QR se chargent. Une proposition vide est refusée sans essai, une proposition complète ajoute une ligne et le redémarrage remet le compteur à zéro. Après coupure du réseau, le service worker permet l’ouverture depuis la page principale et redirige l’ancienne adresse de lancement. Tous ces contrôles ont réussi.
+
+Contrôles Node réussis : PWA 10/10, contrat de test 50/50, choix de couleurs 10/10, sept scénarios ciblés, historique et 6 561 comparaisons d’indices. La coupure réseau a été vérifiée dans le navigateur de test, sans installation sur un appareil physique.

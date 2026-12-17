@@ -387,3 +387,7 @@ Publication explicitement autorisée par l’utilisateur après la revue automat
 
 - Demande de créer `rendu jalon1/` à la racine du dépôt et d’y placer `jalon-1.html` et `jalon1_lopes.docx`.
 - Les deux copies réutilisent les mêmes contenus Git que les fichiers d’origine à la racine.
+
+## 17 décembre 2026 — Retirer les deux fichiers de la racine
+
+Les fichiers `jalon-1.html` et `jalon1_lopes.docx` sont regroupés dans `rendu jalon1/`. La redirection, le cache hors connexion et les chemins des contrôles suivent le nouvel emplacement du jeu.

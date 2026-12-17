@@ -94,9 +94,9 @@ async function solve(delayUntilTen=false){
   page=await context.newPage();page.setDefaultTimeout(8000);
   page.on('pageerror',error=>errors.push(error.message));
   const response=await page.goto(BASE,{waitUntil:'load'});await page.locator('#palette button').first().waitFor();
-  const source=await context.request.get(BASE+'jalon-1.html?verification=headless');assert.equal(source.status(),200);
+  const source=await context.request.get(new URL('?verification=headless', page.url()).href);assert.equal(source.status(),200);
   result.gameSha256=crypto.createHash('sha256').update(await source.body()).digest('hex');
-  await check('Adresse publique et redirection','Le jeu se charge en HTTPS et affiche Mastermind.',async()=>{assert.equal(response.status(),200);assert.equal(await page.title(),'Mastermind — Code couleurs');assert.ok(page.url().endsWith('/jalon-1.html'));return page.url();});
+  await check('Adresse publique et redirection','Le jeu se charge en HTTPS et affiche Mastermind.',async()=>{assert.equal(response.status(),200);assert.equal(await page.title(),'Mastermind — Code couleurs');assert.ok(page.url().endsWith('/rendu%20jalon1/jalon-1.html'));return page.url();});
   await check('État initial','0/10, quatre positions vides et bouton de validation actif.',async()=>{assert.equal(await attempts(),0);assert.deepEqual(await values(),['','','','']);assert.equal(await page.locator('#submit').isEnabled(),true);});
   await check('Dix lignes numérotées','Dix lignes de #1 à #10 et quarante emplacements vides.',async()=>{await assertTen();assert.deepEqual(await page.locator('#history .number').allTextContents(),Array.from({length:10},(_,i)=>'#'+(i+1)));assert.equal(await page.locator('#history .placeholder').count(),40);await shot('01-desktop-initial');});
   await check('Palette et noms des couleurs','Six boutons dans l’ordre rouge, bleu, vert, jaune, orange, violet, sans liste déroulante.',async()=>{assert.deepEqual(await palette(page).evaluateAll(bs=>bs.map(b=>b.dataset.color)),COLORS);assert.equal(await page.locator('select').count(),0);assert.equal(await positions(page).count(),4);});
